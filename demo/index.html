@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#000000" />
   <title>Book a demo - FITLYTIX</title>
   <meta name="description" content="A walkthrough of Fitlytix on a call. We show you a demo gym we have set up, so you can see every screen working before you decide." />
 
@@ -38,7 +39,10 @@
     @media (max-width: 520px) { .field-row { grid-template-columns: 1fr; } }
 
     /* Flags a field the page pre-filled, so the visitor notices we set it */
-    .select.is-prefilled { border-color: var(--accent); background-color: rgba(212,168,67,0.08); }
+    .select.is-prefilled { border-color: var(--accent); background-color: var(--accent-dim); }
+
+    .demo-grid .hero-sub { margin-bottom: 22px; }
+    .form-title { font-family: var(--font-display); font-size: 26px; letter-spacing: 1px; font-weight: 400; margin-bottom: 6px; }
   </style>
 </head>
 <body class="has-nav">
@@ -55,7 +59,7 @@
     <a class="nav-link" href="/faq/">FAQ</a>
   </div>
   <div class="nav-actions">
-    <a class="btn btn-whatsapp btn-sm" href="https://wa.me/917448474828?text=Hi%20Fitlytix!%20I%27d%20like%20to%20know%20more%20about%20Fitlytix%20for%20my%20gym.%0A%0AGym%20name%3A%20%0ACity%3A%20%0ANumber%20of%20trainers%3A%20" target="_blank" rel="noopener" aria-label="Message us on WhatsApp"><svg class="wa-ico" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 21.5h-.01a9.45 9.45 0 01-4.82-1.32l-.35-.21-3.58.94.96-3.49-.23-.36a9.43 9.43 0 01-1.45-5.03c0-5.22 4.25-9.47 9.48-9.47 2.53 0 4.91.99 6.7 2.78a9.4 9.4 0 012.77 6.7c0 5.22-4.25 9.47-9.47 9.47zm8.06-17.53A11.33 11.33 0 0012.04.63C5.76.63.64 5.74.64 12.03c0 2.01.52 3.97 1.52 5.7L.55 23.62l6.03-1.58a11.37 11.37 0 005.45 1.39h.01c6.28 0 11.4-5.11 11.4-11.4 0-3.05-1.19-5.91-3.34-8.06z"/></svg><span class="btn-label">WhatsApp</span></a>
+    <a class="btn btn-whatsapp btn-sm" href="https://wa.me/917448474828?text=Hi%20Fitlytix!%20I%27d%20like%20to%20know%20more%20about%20Fitlytix%20for%20my%20gym.%0A%0AGym%20name%3A%20%0ACity%3A%20%0ANumber%20of%20trainers%3A%20" target="_blank" rel="noopener" aria-label="Message us on WhatsApp"><svg class="wa-ico" width="16" height="16" aria-hidden="true"><use href="/assets/icons.svg#whatsapp"/></svg><span class="btn-label">WhatsApp</span></a>
     <a class="btn btn-primary btn-sm" href="/demo/">Book a demo</a>
   </div>
   <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
@@ -69,13 +73,13 @@
 
       <div>
         <div class="kicker">Book a demo</div>
-        <h1 class="hero-h" style="margin-top:0">See the whole<br>thing <em>working</em></h1>
-        <p class="hero-sub" style="margin-bottom:22px">
+        <h1 class="hero-h mt-0">See the whole<br>thing <em>working</em></h1>
+        <p class="hero-sub">
           A walkthrough on a call. We show you a demo gym we have already set
           up, with realistic trainers, clients and sessions already in it.
         </p>
 
-        <ul class="who-col" style="background:none;border:none;padding:0;list-style:none">
+        <ul class="check-list mt-0">
           <li>The trainer view, building a plan and running a session</li>
           <li>The client view, what your members actually see</li>
           <li>The owner view, everything across the floor</li>
@@ -83,7 +87,7 @@
           <li>Straight answers on pricing for a gym your size</li>
         </ul>
 
-        <div class="alert alert-info" style="margin-top:26px">
+        <div class="alert alert-info mt-5">
           No slides and no sales script. If Fitlytix is not right for your gym
           we will say so on the call.
         </div>
@@ -91,7 +95,7 @@
 
       <div class="card">
         <div id="form-state">
-          <h2 style="font-family:var(--font-display);font-size:26px;letter-spacing:1px;font-weight:400;margin-bottom:6px">
+          <h2 class="form-title">
             TELL US ABOUT YOUR GYM
           </h2>
           <p class="card-desc mb-5">We reply within two working days.</p>
@@ -119,8 +123,8 @@
             </div>
 
             <div class="field">
-              <label class="field-label" for="phone">Phone or WhatsApp</label>
-              <input class="input" type="tel" id="phone" inputmode="tel" autocomplete="tel" />
+              <label class="field-label" for="phone">Phone or WhatsApp *</label>
+              <input class="input" type="tel" id="phone" inputmode="tel" autocomplete="tel" placeholder="98765 43210" required />
             </div>
 
             <div class="field">
@@ -162,7 +166,7 @@
         <div id="sent-state" class="auth-result" hidden>
           <div class="result-icon result-icon-success">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M5 12L10 17L20 7" stroke="#27AE60" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M5 12L10 17L20 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </div>
           <h2 class="auth-title">Request received</h2>
@@ -190,12 +194,12 @@
         <li><a href="/features/">Features</a></li>
         <li><a href="/pricing/">Pricing</a></li>
         <li><a href="/for-gyms/">Who it's for</a></li>
+        <li><a href="/demo/">Book a demo</a></li>
       </ul>
     </div>
     <div>
-      <div class="footer-col-title">Company</div>
+      <div class="footer-col-title">Help</div>
       <ul class="footer-links">
-        <li><a href="/demo/">Book a demo</a></li>
         <li><a href="/support/">Support</a></li>
         <li><a href="/faq/">FAQ</a></li>
         <li><a href="https://wa.me/917448474828?text=Hi%20Fitlytix!%20I%27d%20like%20to%20know%20more%20about%20Fitlytix%20for%20my%20gym.%0A%0AGym%20name%3A%20%0ACity%3A%20%0ANumber%20of%20trainers%3A%20" target="_blank" rel="noopener">WhatsApp us</a></li>
@@ -211,52 +215,19 @@
     </div>
   </div>
   <div class="footer-bottom">
-    <p class="footer-text">&copy; <span data-year></span> FITLYTIX. All rights reserved.</p>
+    <p class="footer-text">&copy; <span data-year></span> FITLYTIX LABS LLP. All rights reserved.</p>
     <p class="footer-text">Made for gyms in India.</p>
   </div>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<!-- Pinned to the version the app uses. Changing it means updating the integrity hash too. -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.107.0/dist/umd/supabase.js" integrity="sha384-CQbEv3UOeYwlaBLdPF5KqEagCP39Q1KpvJC6Gwa3UGjZAwMvpA+0TFxSSnrgb4MX" crossorigin="anonymous"></script>
 <script src="/assets/config.js"></script>
 <script src="/assets/auth.js"></script>
 <script src="/assets/site.js"></script>
 <script>
-/* ============================================================================
-   SETUP REQUIRED. This form writes straight into Supabase and never opens a
-   mail client. Until the table below exists the form shows an error and points
-   people at support@fitlytix.in, so create it before going live.
-
-   Run this in the Supabase SQL editor:
-
-     create table public.demo_requests (
-       id          uuid primary key default gen_random_uuid(),
-       created_at  timestamptz not null default now(),
-       gym         text not null,
-       name        text not null,
-       email       text not null,
-       phone       text,
-       city        text,
-       trainers    text,
-       message     text
-     );
-
-     alter table public.demo_requests enable row level security;
-
-     -- Anyone may submit. Nobody may read it back from the browser.
-     create policy "anon can submit demo requests"
-       on public.demo_requests for insert to anon with check (true);
-
-   Emailing support@fitlytix.in on each request is handled by the edge function
-   `notify-demo-request`, which lives in the Thal app repo alongside the other
-   functions, not here:
-
-     Thal/supabase/functions/notify-demo-request/index.ts
-
-   It is wired up by a Database Webhook on Insert into demo_requests. Without
-   that webhook the requests still arrive safely, you just read them in the
-   Supabase table editor instead of your inbox.
-   ============================================================================ */
-
+// Writes to the demo_requests table (schema in the app repo). An insert
+// trigger emails support@fitlytix.in through the notify-demo-request function.
 (function () {
   'use strict';
 
@@ -289,6 +260,12 @@
     else errorBox.scrollIntoView({ block: 'center', behavior: 'smooth' });
   }
 
+  // An Indian mobile, with or without +91 or a leading 0, or any number
+  // written in international form. Spaces, dashes and brackets are ignored.
+  function isPhone(value) {
+    var digits = value.replace(/[\s\-().]/g, '');
+    return /^(\+?91|0)?[6-9]\d{9}$/.test(digits) || /^\+\d{8,15}$/.test(digits);
+  }
   function resetButton() {
     button.disabled = false;
     button.classList.remove('is-loading');
@@ -312,6 +289,7 @@
     if (!lead.gym) return fail('Tell us your gym name.', 'gym');
     if (!lead.name) return fail('Tell us your name.', 'name');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email)) return fail('Enter a valid email address.', 'email');
+    if (!isPhone(lead.phone)) return fail('Enter a phone number we can call or WhatsApp, like 98765 43210.', 'phone');
     if (!document.getElementById('consent').checked) return fail('Tick the box so we can reply to you.', 'consent');
 
     button.disabled = true;

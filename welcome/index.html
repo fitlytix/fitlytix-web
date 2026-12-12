@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Set Your Password - FITLYTIX</title>
+  <meta name="theme-color" content="#000000" />
+  <title>Set your password - FITLYTIX</title>
   <meta name="description" content="Set your FITLYTIX password and activate your account." />
 
   <!-- Auth pages carry one-time tokens and must never be indexed. -->
@@ -29,7 +30,7 @@
     <!-- State 1: verifying the token from the email link -->
     <div id="state-loading" class="auth-loading">
       <div class="spinner" role="status" aria-label="Verifying your link"></div>
-      <p class="auth-loading-text">VERIFYING</p>
+      <p class="auth-loading-text">Checking your link</p>
     </div>
 
     <!-- State 2: the password form -->
@@ -59,12 +60,12 @@
         </div>
 
         <div class="field">
-          <label class="field-label" for="password">New Password</label>
+          <label class="field-label" for="password">New password</label>
           <div class="field-wrap">
             <input class="input input-with-action" type="password" id="password" name="new-password"
                    autocomplete="new-password" placeholder="Minimum 8 characters"
                    aria-describedby="pw-rules" required />
-            <button class="field-action" type="button" data-toggle-password="password">SHOW</button>
+            <button class="field-action" type="button" data-toggle-password="password" aria-label="Show password">Show</button>
           </div>
           <ul class="pw-rules" id="pw-rules">
             <li class="pw-rule" data-rule="length">At least 8 characters</li>
@@ -74,17 +75,17 @@
         </div>
 
         <div class="field">
-          <label class="field-label" for="password-confirm">Confirm Password</label>
+          <label class="field-label" for="password-confirm">Confirm password</label>
           <div class="field-wrap">
             <input class="input input-with-action" type="password" id="password-confirm"
                    autocomplete="new-password" placeholder="Re-enter your password" required />
-            <button class="field-action" type="button" data-toggle-password="password-confirm">SHOW</button>
+            <button class="field-action" type="button" data-toggle-password="password-confirm" aria-label="Show password">Show</button>
           </div>
         </div>
 
         <button class="btn btn-primary btn-block mt-4" type="submit" id="submit-btn">
           <span class="btn-spinner"></span>
-          <span id="submit-text">SET PASSWORD</span>
+          <span id="submit-text">Set password</span>
         </button>
       </form>
     </div>
@@ -93,10 +94,10 @@
     <div id="state-success" class="auth-result" hidden>
       <div class="result-icon result-icon-success">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M5 12L10 17L20 7" stroke="#27AE60" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M5 12L10 17L20 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
-      <h1 class="auth-title">Password Set</h1>
+      <h1 class="auth-title">Password set</h1>
       <p class="auth-desc" id="success-desc">Your account is ready.</p>
       <ol class="steps" id="success-steps"></ol>
     </div>
@@ -105,12 +106,12 @@
     <div id="state-error" class="auth-result" hidden>
       <div class="result-icon result-icon-warning">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M12 8v5" stroke="#E67E22" stroke-width="2" stroke-linecap="round"/>
-          <circle cx="12" cy="16.5" r="1.2" fill="#E67E22"/>
-          <path d="M12 3L22 20H2L12 3z" stroke="#E67E22" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M12 8v5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="12" cy="16.5" r="1.2" fill="currentColor"/>
+          <path d="M12 3L22 20H2L12 3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
         </svg>
       </div>
-      <h1 class="auth-title" id="error-title">Link Expired</h1>
+      <h1 class="auth-title" id="error-title">Link expired</h1>
       <p class="auth-desc" id="error-desc">
         This invitation link has expired or has already been used.
       </p>
@@ -126,7 +127,8 @@
   </p>
 </main>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<!-- Pinned to the version the app uses. Changing it means updating the integrity hash too. -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.107.0/dist/umd/supabase.js" integrity="sha384-CQbEv3UOeYwlaBLdPF5KqEagCP39Q1KpvJC6Gwa3UGjZAwMvpA+0TFxSSnrgb4MX" crossorigin="anonymous"></script>
 <script src="/assets/config.js"></script>
 <script src="/assets/auth.js"></script>
 <script>
@@ -151,9 +153,9 @@
 
   var COPY = {
     recovery: {
-      title: 'Reset Your Password',
+      title: 'Reset your password',
       desc: 'Choose a new password for your FITLYTIX account.',
-      button: 'UPDATE PASSWORD',
+      button: 'Update password',
       successDesc: 'Your password has been updated. Log in to the FITLYTIX app with your new password.',
       steps: [
         'Open the FITLYTIX app on your phone',
@@ -162,9 +164,9 @@
       ],
     },
     client: {
-      title: 'Your Fitness Account',
+      title: 'Set up your account',
       desc: 'Set your password to view your workouts, sessions and progress on FITLYTIX.',
-      button: 'SET PASSWORD',
+      button: 'Set password',
       successDesc: 'Your account is ready. Open the FITLYTIX app and log in to view your fitness data.',
       steps: [
         'Open the FITLYTIX app on your phone',
@@ -175,7 +177,7 @@
     trainer: {
       title: "You've been invited",
       desc: 'Set your password to start training on FITLYTIX.',
-      button: 'SET PASSWORD',
+      button: 'Set password',
       successDesc: 'Your account is ready. Open the FITLYTIX app and log in with your email and new password.',
       steps: [
         'Open the FITLYTIX app on your phone',
@@ -196,9 +198,11 @@
 
     if (!result.ok) {
       if (result.reason === 'missing') {
-        document.getElementById('error-title').textContent = 'Trainer Access';
+        // Opened without a link. Nothing here says who the visitor is, and
+        // finding out would need a sign-in, so the copy fits everyone.
+        document.getElementById('error-title').textContent = 'Open the link from your email';
         document.getElementById('error-desc').textContent =
-          'Open the invitation link sent to your email to set your password and access FITLYTIX.';
+          'This page sets your password. Open it from the invitation or reset email we sent you. If that link has expired, request a new one below.';
       } else {
         document.getElementById('error-desc').textContent = result.message;
       }
@@ -236,7 +240,7 @@
       var input = document.getElementById(button.dataset.togglePassword);
       var reveal = input.type === 'password';
       input.type = reveal ? 'text' : 'password';
-      button.textContent = reveal ? 'HIDE' : 'SHOW';
+      button.textContent = reveal ? 'Hide' : 'Show';
       button.setAttribute('aria-label', reveal ? 'Hide password' : 'Show password');
     });
   });
@@ -272,7 +276,7 @@
 
     button.disabled = true;
     button.classList.add('is-loading');
-    label.textContent = 'SAVING...';
+    label.textContent = 'Saving';
 
     var response = await FitlytixAuth.client.auth.updateUser({ password: password });
 

@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#000000" />
   <title>Pricing - FITLYTIX</title>
   <meta name="description" content="Priced per gym, not per client. Add as many members as you want and your bill stays the same. No setup fee." />
 
@@ -36,12 +37,13 @@
     .plan-flag {
       position: absolute; top: -11px; left: 28px;
       background: var(--accent); color: #000;
-      font-size: 9px; font-weight: 500; letter-spacing: 1.5px;
+      font-size: 11px; font-weight: 500; letter-spacing: 1.5px;
       text-transform: uppercase; padding: 4px 10px; border-radius: 999px;
     }
     .plan-name { font-family: var(--font-display); font-size: 26px; letter-spacing: 1px; margin-bottom: 8px; }
     .plan-for { font-size: 13px; color: var(--text-muted); line-height: 1.5; margin-bottom: 22px; min-height: 40px; }
     .plan-price { font-family: var(--font-display); font-size: 40px; color: var(--accent); letter-spacing: 1px; line-height: 1; }
+    .plan-from { display: block; font-family: var(--font-body); font-size: 12px; color: var(--text-muted); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 6px; }
     .plan-period { font-size: 12px; color: var(--text-muted); margin-top: 8px; }
     .plan-feats { list-style: none; margin: 24px 0; flex: 1; }
     .plan-feats li {
@@ -69,7 +71,7 @@
     <a class="nav-link" href="/faq/">FAQ</a>
   </div>
   <div class="nav-actions">
-    <a class="btn btn-whatsapp btn-sm" href="https://wa.me/917448474828?text=Hi%20Fitlytix!%20I%27d%20like%20to%20know%20more%20about%20Fitlytix%20for%20my%20gym.%0A%0AGym%20name%3A%20%0ACity%3A%20%0ANumber%20of%20trainers%3A%20" target="_blank" rel="noopener" aria-label="Message us on WhatsApp"><svg class="wa-ico" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 21.5h-.01a9.45 9.45 0 01-4.82-1.32l-.35-.21-3.58.94.96-3.49-.23-.36a9.43 9.43 0 01-1.45-5.03c0-5.22 4.25-9.47 9.48-9.47 2.53 0 4.91.99 6.7 2.78a9.4 9.4 0 012.77 6.7c0 5.22-4.25 9.47-9.47 9.47zm8.06-17.53A11.33 11.33 0 0012.04.63C5.76.63.64 5.74.64 12.03c0 2.01.52 3.97 1.52 5.7L.55 23.62l6.03-1.58a11.37 11.37 0 005.45 1.39h.01c6.28 0 11.4-5.11 11.4-11.4 0-3.05-1.19-5.91-3.34-8.06z"/></svg><span class="btn-label">WhatsApp</span></a>
+    <a class="btn btn-whatsapp btn-sm" href="https://wa.me/917448474828?text=Hi%20Fitlytix!%20I%27d%20like%20to%20know%20more%20about%20Fitlytix%20for%20my%20gym.%0A%0AGym%20name%3A%20%0ACity%3A%20%0ANumber%20of%20trainers%3A%20" target="_blank" rel="noopener" aria-label="Message us on WhatsApp"><svg class="wa-ico" width="16" height="16" aria-hidden="true"><use href="/assets/icons.svg#whatsapp"/></svg><span class="btn-label">WhatsApp</span></a>
     <a class="btn btn-primary btn-sm" href="/demo/">Book a demo</a>
   </div>
   <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
@@ -93,21 +95,21 @@
   </div>
 
   <!-- ============ PLANS ============ -->
-  <div class="wrap" style="padding-bottom:20px">
+  <div class="wrap pb-5">
     <div class="plans">
 
       <div class="plan">
         <div class="plan-name">Studio</div>
         <p class="plan-for">One or two trainers. Good for a small studio or a trainer going solo.</p>
-        <div class="plan-price" data-price="studio">&nbsp;</div>
-        <p class="plan-period" data-period="studio"></p>
+        <div class="plan-price"><span class="plan-from">From</span>&#8377;999</div>
+        <p class="plan-period">per month</p>
         <ul class="plan-feats">
           <li>Up to 2 trainer accounts</li>
           <li>Unlimited clients</li>
           <li>Sessions and attendance</li>
           <li>Workout and meal plans</li>
           <li>Progress tracking</li>
-          <li>Email support</li>
+          <li>Email and WhatsApp support</li>
         </ul>
         <a class="btn btn-secondary btn-block" href="/demo/">Book a demo</a>
       </div>
@@ -116,8 +118,8 @@
         <span class="plan-flag">Most gyms</span>
         <div class="plan-name">Gym</div>
         <p class="plan-for">A floor team and an owner who wants to see what is going on.</p>
-        <div class="plan-price" data-price="gym">&nbsp;</div>
-        <p class="plan-period" data-period="gym"></p>
+        <div class="plan-price"><span class="plan-from">From</span>&#8377;2,499</div>
+        <p class="plan-period">per month</p>
         <ul class="plan-feats">
           <li>Up to 10 trainer accounts</li>
           <li>Unlimited clients</li>
@@ -127,7 +129,7 @@
           <li>Move clients between trainers</li>
           <li>Reports and leaderboard</li>
           <li>We set you up and train your team</li>
-          <li>WhatsApp support</li>
+          <li>Priority support on WhatsApp</li>
         </ul>
         <a class="btn btn-primary btn-block" href="/demo/">Book a demo</a>
       </div>
@@ -135,8 +137,8 @@
       <div class="plan">
         <div class="plan-name">Multi site</div>
         <p class="plan-for">More than one branch under the same name.</p>
-        <div class="plan-price" data-price="multi">&nbsp;</div>
-        <p class="plan-period" data-period="multi"></p>
+        <div class="plan-price"><span class="plan-from">From</span>&#8377;1,999</div>
+        <p class="plan-period">per location, per month</p>
         <ul class="plan-feats">
           <li>Unlimited trainer accounts</li>
           <li>More than one location</li>
@@ -150,7 +152,7 @@
 
     </div>
 
-    <p class="reassure center" style="margin-top:24px">
+    <p class="reassure center mt-5">
       Prices are before GST. Pay monthly or yearly.
       <a href="/demo/">Ask about the launch rate</a> if you are one of our first gyms.
     </p>
@@ -182,8 +184,8 @@
           <p>Android and iPhone. No computer needed anywhere in the gym.</p>
         </div>
         <div class="feat">
-          <h3>Export any time</h3>
-          <p>Ask and we send you everything. Including if you decide to leave.</p>
+          <h3>Your records stay yours</h3>
+          <p>If you leave, we agree a handover of your records with you before anything is deleted.</p>
         </div>
         <div class="feat">
           <h3>No long contract</h3>
@@ -215,11 +217,11 @@
       </details>
       <details class="faq">
         <summary>Can we cancel?</summary>
-        <div class="faq-body">Yes, at the end of any billing period. Ask for your export first. See the <a href="/terms/">terms</a>.</div>
+        <div class="faq-body">Yes, at the end of any billing period. We agree a handover of your records with you before anything is deleted. See the <a href="/terms/">terms</a>.</div>
       </details>
       <details class="faq">
         <summary>How do we pay?</summary>
-        <div class="faq-body">We are still finalising payment options. Ask us on your demo call and we will tell you exactly where this stands.</div>
+        <div class="faq-body">Nothing is charged during the 3 month trial. Before it ends we set up monthly or yearly billing with you, and you get a GST invoice for every period.</div>
       </details>
       <p class="more-q">More questions? <a href="/faq/#pricing">Read the full FAQ</a>.</p>
     </div>
@@ -229,13 +231,13 @@
   <div class="wrap band">
     <div class="final">
       <h2>NOT SURE WHICH<br>PLAN FITS?</h2>
-      <p class="lede center" style="margin-inline:auto">
+      <p class="lede center">
         Tell us how many trainers you have and we will point you at the right
         one. No pressure either way.
       </p>
-      <div class="row row-center" style="margin-top:26px">
+      <div class="row row-center">
         <a class="btn btn-primary" href="/demo/">Book a demo</a>
-        <a class="btn btn-secondary" href="/features/">See features</a>
+        <a class="btn btn-whatsapp" href="https://wa.me/917448474828?text=Hi%20Fitlytix!%20I%27d%20like%20to%20know%20more%20about%20Fitlytix%20for%20my%20gym.%0A%0AGym%20name%3A%20%0ACity%3A%20%0ANumber%20of%20trainers%3A%20" target="_blank" rel="noopener"><svg class="wa-ico" width="16" height="16" aria-hidden="true"><use href="/assets/icons.svg#whatsapp"/></svg>Ask on WhatsApp</a>
       </div>
       <div class="risk">
         <span>3 months free</span>
@@ -259,12 +261,12 @@
         <li><a href="/features/">Features</a></li>
         <li><a href="/pricing/">Pricing</a></li>
         <li><a href="/for-gyms/">Who it's for</a></li>
+        <li><a href="/demo/">Book a demo</a></li>
       </ul>
     </div>
     <div>
-      <div class="footer-col-title">Company</div>
+      <div class="footer-col-title">Help</div>
       <ul class="footer-links">
-        <li><a href="/demo/">Book a demo</a></li>
         <li><a href="/support/">Support</a></li>
         <li><a href="/faq/">FAQ</a></li>
         <li><a href="https://wa.me/917448474828?text=Hi%20Fitlytix!%20I%27d%20like%20to%20know%20more%20about%20Fitlytix%20for%20my%20gym.%0A%0AGym%20name%3A%20%0ACity%3A%20%0ANumber%20of%20trainers%3A%20" target="_blank" rel="noopener">WhatsApp us</a></li>
@@ -280,50 +282,11 @@
     </div>
   </div>
   <div class="footer-bottom">
-    <p class="footer-text">&copy; <span data-year></span> FITLYTIX. All rights reserved.</p>
+    <p class="footer-text">&copy; <span data-year></span> FITLYTIX LABS LLP. All rights reserved.</p>
     <p class="footer-text">Made for gyms in India.</p>
   </div>
 </footer>
 
 <script src="/assets/site.js"></script>
-<script>
-/* ============================================================================
-   SET YOUR PRICES HERE.
-
-   Give a tier an `amount` (a number) to show a figure. Leave it null and the
-   tier reads "Talk to us" instead, which is a fine state to ship in while the
-   numbers are still being decided. That is how the page renders today.
-
-     studio: { amount: 1499, period: 'per month' }
-   ============================================================================ */
-
-var PRICING = {
-  currency: '₹',
-  tiers: {
-    studio: { amount: null, period: 'per month' },
-    gym:    { amount: null, period: 'per month' },
-    multi:  { amount: null, period: 'per location, per month' },
-  },
-};
-
-(function () {
-  Object.keys(PRICING.tiers).forEach(function (key) {
-    var tier = PRICING.tiers[key];
-    var priceEl = document.querySelector('[data-price="' + key + '"]');
-    var periodEl = document.querySelector('[data-period="' + key + '"]');
-    if (!priceEl) return;
-
-    if (typeof tier.amount === 'number') {
-      priceEl.textContent = PRICING.currency + tier.amount.toLocaleString('en-IN');
-      periodEl.textContent = tier.period;
-    } else {
-      priceEl.textContent = 'Talk to us';
-      priceEl.style.fontSize = '28px';
-      periodEl.textContent = 'Priced to your gym';
-    }
-  });
-})();
-</script>
-
 </body>
 </html>
