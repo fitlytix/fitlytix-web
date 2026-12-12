@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Account Deleted - FITLYTIX</title>
+  <meta name="theme-color" content="#000000" />
+  <title>Account deletion - FITLYTIX</title>
   <meta name="description" content="Confirmation that your Fitlytix account has been deleted." />
   <meta name="robots" content="noindex, nofollow" />
 
@@ -51,21 +52,21 @@
   'use strict';
 
   var TICK = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
-    '<path d="M5 12L10 17L20 7" stroke="#27AE60" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    '<path d="M5 12L10 17L20 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
   var WARN = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
-    '<circle cx="12" cy="12" r="9" stroke="#E2703A" stroke-width="1.8"/>' +
-    '<path d="M12 7v5.5l3.5 2" stroke="#E2703A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    '<circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/>' +
+    '<path d="M12 7v5.5l3.5 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
   var CROSS = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
-    '<path d="M7 7l10 10M17 7L7 17" stroke="#e74c3c" stroke-width="2" stroke-linecap="round"/></svg>';
+    '<path d="M7 7l10 10M17 7L7 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 
   var STATES = {
     done: {
       icon: TICK, tone: 'result-icon-success',
-      title: 'Account deleted',
-      desc: 'Your account and personal details have been removed. You will not be able to log in again, and we have not kept a copy.',
-      extra: '<div class="alert alert-info mt-4" style="text-align:left">Your gym keeps a count of sessions that took place, for its own records. Those counts are no longer linked to you or to any of your details.</div>',
+      title: 'Request complete',
+      desc: 'Done. Member accounts you picked are deleted. If you picked a trainer role, your access to that gym has ended.',
+      extra: '<div class="alert alert-info text-left mt-4">Your gym keeps its record of sessions that took place, with your name removed. Deleted data clears from our provider\'s backups on their normal cycle and is never restored.</div>',
     },
     already: {
       icon: TICK, tone: 'result-icon-success',

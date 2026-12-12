@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Delete Your Account - FITLYTIX</title>
+  <meta name="theme-color" content="#000000" />
+  <title>Delete your account - FITLYTIX</title>
   <meta name="description" content="Request deletion of your FITLYTIX account and associated data. No login required." />
 
-  <meta property="og:title" content="Delete Your FITLYTIX Account" />
+  <meta property="og:title" content="Delete your FITLYTIX account" />
   <meta property="og:description" content="Request deletion of your FITLYTIX account and data." />
   <meta property="og:url" content="https://fitlytix.in/delete-account/" />
   <meta property="og:type" content="website" />
@@ -41,8 +42,10 @@
     <a class="nav-link" href="/pricing/">Pricing</a>
     <a class="nav-link" href="/for-gyms/">Who it's for</a>
     <a class="nav-link" href="/support/">Support</a>
+    <a class="nav-link" href="/faq/">FAQ</a>
   </div>
   <div class="nav-actions">
+    <a class="btn btn-whatsapp btn-sm" href="https://wa.me/917448474828?text=Hi%20Fitlytix!%20I%27d%20like%20to%20know%20more%20about%20Fitlytix%20for%20my%20gym.%0A%0AGym%20name%3A%20%0ACity%3A%20%0ANumber%20of%20trainers%3A%20" target="_blank" rel="noopener" aria-label="Message us on WhatsApp"><svg class="wa-ico" width="16" height="16" aria-hidden="true"><use href="/assets/icons.svg#whatsapp"/></svg><span class="btn-label">WhatsApp</span></a>
     <a class="btn btn-primary btn-sm" href="/demo/">Book a demo</a>
   </div>
   <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
@@ -52,7 +55,7 @@
 
 <main id="main">
   <header class="page-header">
-    <h1 class="page-title">Delete Your Account</h1>
+    <h1 class="page-title">Delete your account</h1>
     <p class="page-meta">Applies to the FITLYTIX app and fitlytix.in</p>
   </header>
 
@@ -60,27 +63,25 @@
     <div class="prose">
 
       <p>
-        You can delete your FITLYTIX account and the personal data attached to it
-        at any time. There are two ways to do it.
+        You can ask us to delete your FITLYTIX account at any time, from the app
+        or from this page. What happens depends on your role at the gym.
       </p>
 
-      <h2>Option 1: In the app</h2>
-      <ol>
-        <li>Open FITLYTIX and go to <strong>Profile</strong></li>
-        <li>Tap <strong>Settings</strong>, then <strong>Delete Account</strong></li>
-        <li>Confirm. Your account is scheduled for deletion immediately</li>
-      </ol>
+      <h2>In the app</h2>
+      <ul>
+        <li><strong>Members:</strong> open <strong>My Profile</strong> and tap <strong>Delete Account</strong>. Pick the gyms you are leaving, then confirm from the email we send you.</li>
+        <li><strong>Trainers:</strong> open your profile and tap <strong>Leave This Gym</strong>. Your access ends straight away and the gym is told.</li>
+        <li><strong>Gym owners and admins:</strong> email us. A gym cannot be left without an admin, so we handle this with you directly.</li>
+      </ul>
 
-      <h2>Option 2: Request it here</h2>
+      <h2>On this page</h2>
       <p>
-        No app or login needed. Give us the address on your account and we will
-        email you a link. That link lists every gym and role held on the
-        address, so you choose what goes and what stays, the same as the app
-        does. Nothing is deleted until you confirm there, which is how we make
-        sure nobody can close someone else's account.
+        No app or login needed. Enter the email on your account and we will send
+        you a list of every gym and role on it, with a link for each. Nothing
+        changes until you click one. Links last seven days.
       </p>
 
-      <form id="deletion-form" class="card mb-5" style="max-width:520px;">
+      <form id="deletion-form" class="card form-narrow mb-5">
         <div class="field">
           <label class="field-label" for="email">Email on your account</label>
           <input class="input" type="email" id="email" inputmode="email"
@@ -94,89 +95,62 @@
           <span id="del-submit-text">Send deletion request</span>
         </button>
         <p class="field-hint">
-          We will email that address to confirm it is really you. You pick what
-          to delete from that email. Nothing is removed before then.
+          The email proves the account is yours. Nothing is removed before you
+          click a link in it.
         </p>
       </form>
 
-      <div id="del-sent" class="card text-center" style="max-width:520px; display:none;">
+      <div id="del-sent" class="card form-narrow text-center mb-5" hidden>
         <div class="result-icon result-icon-success">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <rect x="2.5" y="5" width="19" height="14" rx="2" stroke="#27AE60" stroke-width="1.8"/>
-            <path d="M3 6.5L12 13L21 6.5" stroke="#27AE60" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="2.5" y="5" width="19" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M3 6.5L12 13L21 6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </div>
-        <h2 style="margin-top:0">Check your email</h2>
+        <h2 class="mt-0">Check your email</h2>
         <p class="card-desc">
-          We have sent a confirmation link to <strong id="del-sent-email" class="text-accent"></strong>.
-          Click it and we will start the deletion. If you do nothing, your
+          If <strong id="del-sent-email" class="text-accent"></strong> has an
+          account, a confirmation email is on its way. If you do nothing, your
           account stays exactly as it is.
         </p>
       </div>
 
-      <h2>What gets deleted</h2>
+      <h2>What happens to your data</h2>
+
+      <h3>Members</h3>
+      <p>Your account at the gyms you pick is deleted, including:</p>
       <ul>
         <li>Your name, email address and phone number</li>
         <li>Your profile, goals, fitness level and injury notes</li>
-        <li>All body metrics and progress history</li>
-        <li>Workout programs and nutrition plans assigned to you</li>
-        <li>Your login credentials, so you can no longer sign in</li>
-        <li>Your name and details on every session you attended</li>
+        <li>Body metrics and progress history</li>
+        <li>Workout and meal plans assigned to you</li>
+        <li>Your login, once no other gym account is left on it</li>
       </ul>
-      <p>Live systems are cleared within <strong>30 days</strong>. Encrypted backups roll off within <strong>90 days</strong>.</p>
 
-      <h2>What we keep, and why</h2>
-      <div class="table-scroll">
-        <table>
-          <thead>
-            <tr><th>Retained</th><th>Why</th><th>How long</th></tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Invoices and payment records</td>
-              <td>Required by Indian tax law</td>
-              <td>As legally required</td>
-            </tr>
-            <tr>
-              <td>A count of sessions that took place, with your name and details removed</td>
-              <td>The gym's own attendance and revenue record. Once your details are gone these cannot be traced back to you</td>
-              <td>Indefinitely</td>
-            </tr>
-            <tr>
-              <td>Security logs of the deletion itself</td>
-              <td>Proof the request was honoured</td>
-              <td>12 months</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <h2>If you are a gym client</h2>
+      <h3>Trainers</h3>
       <p>
-        Your gym is the controller of your training records. Deleting your account
-        removes your access and your personal identifiers. Your gym may retain
-        anonymised session counts for its own business records. These cannot be
-        linked back to you. If you want your gym's copy removed too, ask them
-        directly, and tell us if they do not respond.
+        Your access to that gym ends. The gym keeps its record of the sessions you
+        ran and the clients you looked after, because that is its own business
+        record. For full erasure, email us.
       </p>
 
-      <h2>If you are a gym owner</h2>
-      <p>
-        Deleting a gym account removes every trainer and client account under it.
-        This cannot be undone. Request an export first if you need your records.
-        Write to <a href="/support/">support</a> and we will send a full export
-        before anything is deleted.
-      </p>
+      <h3>What stays, and why</h3>
+      <ul>
+        <li><strong>Sessions that took place</strong>, with your name removed. They are the gym's attendance record and can no longer be traced to you.</li>
+        <li><strong>A note that the request was completed</strong>, with your email removed, as proof it was honoured.</li>
+        <li><strong>Backups:</strong> deleted data stays in our database provider's backups until they expire on its rolling cycle. It is never restored into the app.</li>
+      </ul>
+      <p>Accounts at other gyms on the same email are not touched unless you pick them too.</p>
 
       <div class="alert alert-warning">
-        <strong>Deletion is permanent.</strong> Once processed, we cannot restore
-        your data, your history or your plans. Export anything you want to keep first.
+        <strong>Deletion is permanent.</strong> Once you confirm, we cannot
+        restore your account, history or plans.
       </div>
 
       <h2>Questions</h2>
       <p>
-        Email <a id="support-link" href="/support/">our support team</a> or read the
-        <a href="/privacy/">Privacy Policy</a> for the full picture on data handling.
+        Email <a href="mailto:support@fitlytix.in">support@fitlytix.in</a> or read
+        the <a href="/privacy/">privacy policy</a>.
       </p>
 
     </div>
@@ -195,13 +169,15 @@
         <li><a href="/features/">Features</a></li>
         <li><a href="/pricing/">Pricing</a></li>
         <li><a href="/for-gyms/">Who it's for</a></li>
+        <li><a href="/demo/">Book a demo</a></li>
       </ul>
     </div>
     <div>
-      <div class="footer-col-title">Company</div>
+      <div class="footer-col-title">Help</div>
       <ul class="footer-links">
-        <li><a href="/demo/">Book a demo</a></li>
         <li><a href="/support/">Support</a></li>
+        <li><a href="/faq/">FAQ</a></li>
+        <li><a href="https://wa.me/917448474828?text=Hi%20Fitlytix!%20I%27d%20like%20to%20know%20more%20about%20Fitlytix%20for%20my%20gym.%0A%0AGym%20name%3A%20%0ACity%3A%20%0ANumber%20of%20trainers%3A%20" target="_blank" rel="noopener">WhatsApp us</a></li>
       </ul>
     </div>
     <div>
@@ -214,54 +190,23 @@
     </div>
   </div>
   <div class="footer-bottom">
-    <p class="footer-text">&copy; <span data-year></span> FITLYTIX. All rights reserved.</p>
+    <p class="footer-text">&copy; <span data-year></span> FITLYTIX LABS LLP. All rights reserved.</p>
     <p class="footer-text">Made for gyms in India.</p>
   </div>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<!-- Pinned to the version the app uses. Changing it means updating the integrity hash too. -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.107.0/dist/umd/supabase.js" integrity="sha384-CQbEv3UOeYwlaBLdPF5KqEagCP39Q1KpvJC6Gwa3UGjZAwMvpA+0TFxSSnrgb4MX" crossorigin="anonymous"></script>
 <script src="/assets/config.js"></script>
 <script src="/assets/auth.js"></script>
 <script src="/assets/site.js"></script>
 <script>
-/* ============================================================================
-   SETUP REQUIRED. The request is written to Supabase. No mail client is ever
-   opened. Nothing is deleted on submit: the row is stored unconfirmed, and a
-   confirmation email goes to the address given, which is what proves the
-   requester actually controls that account.
-
-   Run this in the Supabase SQL editor:
-
-     create table public.deletion_requests (
-       id            uuid primary key default gen_random_uuid(),
-       created_at    timestamptz not null default now(),
-       email         text not null,
-       gym           text,
-       scope         text,
-       reason        text,
-       confirm_token uuid not null default gen_random_uuid(),
-       confirmed_at  timestamptz
-     );
-
-     alter table public.deletion_requests enable row level security;
-
-     -- Anyone may request. Nobody may read requests back from the browser,
-     -- which stops the table being used to find out who has an account.
-     create policy "anon can request deletion"
-       on public.deletion_requests for insert to anon with check (true);
-
-   Then add a webhook on Insert that emails confirm_token as a link through
-   Resend. Only mark confirmed_at and delete the account once that link is
-   opened. Google Play requires this page to work without a login, which it
-   does, but the confirmation step is what stops anyone deleting someone
-   else's account by typing their address.
-   ============================================================================ */
-
+// Writes an unconfirmed row to deletion_requests (schema in the app repo).
+// Nothing is deleted here: the confirmation email is what proves ownership.
 (function () {
   'use strict';
 
   var supportEmail = window.FITLYTIX.site.supportEmail;
-  document.getElementById('support-link').href = 'mailto:' + supportEmail;
 
   var form = document.getElementById('deletion-form');
   var errorBox = document.getElementById('form-error');
@@ -321,8 +266,8 @@
     }
 
     document.getElementById('del-sent-email').textContent = email;
-    form.style.display = 'none';
-    document.getElementById('del-sent').style.display = 'block';
+    form.hidden = true;
+    document.getElementById('del-sent').hidden = false;
   });
 })();
 </script>

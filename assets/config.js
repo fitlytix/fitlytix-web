@@ -22,9 +22,8 @@ window.FITLYTIX = {
   // (Dashboard, Authentication, Providers, Email, Minimum password length).
   minPasswordLength: 8,
 
-  // Tables the public forms write into. Both must exist in Supabase with an
-  // anon insert policy before the forms will work. The SQL is in the comment
-  // at the bottom of /demo/index.html and /delete-account/index.html.
+  // Tables the public forms write into. Both need an anon insert policy in
+  // Supabase; their schemas live in the app repo.
   leadsTable: 'demo_requests',
   deletionTable: 'deletion_requests',
 };

@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#000000" />
   <title>Features - FITLYTIX</title>
   <meta name="description" content="Sessions and attendance, workout plans, progress tracking, client records, reports and a leaderboard. Everything your gym needs, on any phone." />
 
@@ -35,8 +36,10 @@
     <a class="nav-link" href="/pricing/">Pricing</a>
     <a class="nav-link" href="/for-gyms/">Who it's for</a>
     <a class="nav-link" href="/support/">Support</a>
+    <a class="nav-link" href="/faq/">FAQ</a>
   </div>
   <div class="nav-actions">
+    <a class="btn btn-whatsapp btn-sm" href="https://wa.me/917448474828?text=Hi%20Fitlytix!%20I%27d%20like%20to%20know%20more%20about%20Fitlytix%20for%20my%20gym.%0A%0AGym%20name%3A%20%0ACity%3A%20%0ANumber%20of%20trainers%3A%20" target="_blank" rel="noopener" aria-label="Message us on WhatsApp"><svg class="wa-ico" width="16" height="16" aria-hidden="true"><use href="/assets/icons.svg#whatsapp"/></svg><span class="btn-label">WhatsApp</span></a>
     <a class="btn btn-primary btn-sm" href="/demo/">Book a demo</a>
   </div>
   <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
@@ -50,10 +53,10 @@
     <div class="hero hero-solo">
       <div>
         <div class="kicker">Features</div>
-        <h1 class="hero-h">Everything your<br>gym <em>needs</em></h1>
+        <h1 class="hero-h">What your team<br><em>uses every day</em></h1>
         <p class="hero-sub">
-          Five things your trainers use every day, and one dashboard that shows
-          you all of it.
+          Sessions, plans, progress, client records and reports. Your trainers
+          run them from their phones and you see all of it from yours.
         </p>
         <div class="row">
           <a class="btn btn-primary" href="/demo/">Book a demo</a>
@@ -75,7 +78,7 @@
             cancelled. When a client says they paid for ten sessions and only
             got eight, you have the record.
           </p>
-          <ul class="who-col" style="background:none;border:none;padding:0;margin-top:22px;list-style:none">
+          <ul class="check-list">
             <li>Weekly calendar for each trainer</li>
             <li>Today's sessions on the home screen</li>
             <li>Attendance history per client</li>
@@ -83,9 +86,9 @@
           </ul>
         </div>
         <div class="showcase-visual">
-          <div class="mock-card" style="width:100%;max-width:340px">
+          <div class="mock-card">
             <div class="mock-label">Tuesday</div>
-            <div class="app-row" style="margin-top:12px">
+            <div class="app-row mt-3">
               <span class="app-time">6:00</span>
               <span class="app-row-body">
                 <span class="app-row-name">Rahul M.</span>
@@ -127,7 +130,7 @@
             or thirty. Change it later and only the people you choose get the
             new version.
           </p>
-          <ul class="who-col" style="background:none;border:none;padding:0;margin-top:22px;list-style:none">
+          <ul class="check-list">
             <li>Multi day splits from a movement library</li>
             <li>Sets, reps and weight on every exercise</li>
             <li>Copy a plan and tweak it instead of starting over</li>
@@ -135,9 +138,9 @@
           </ul>
         </div>
         <div class="showcase-visual">
-          <div class="mock-card" style="width:100%;max-width:340px">
+          <div class="mock-card">
             <div class="mock-label">Push day &middot; Week 4</div>
-            <div class="app-row" style="margin-top:12px">
+            <div class="app-row mt-3">
               <span class="app-time">A1</span>
               <span class="app-row-body">
                 <span class="app-row-name">Barbell bench press</span>
@@ -158,7 +161,7 @@
                 <span class="app-row-sub">3 &times; 12 &middot; 15 kg</span>
               </span>
             </div>
-            <div class="alert alert-warning" style="margin:10px 0 0;font-size:11px">
+            <div class="alert alert-warning">
               Shoulder injury. Skip overhead press.
             </div>
           </div>
@@ -178,7 +181,7 @@
             Clients leave when they cannot feel a difference. A chart of six
             months of real numbers is a better answer than a conversation.
           </p>
-          <ul class="who-col" style="background:none;border:none;padding:0;margin-top:22px;list-style:none">
+          <ul class="check-list">
             <li>Weight, measurements and BMI over time</li>
             <li>Compare against the goal set on day one</li>
             <li>Clients see their own chart without asking</li>
@@ -186,9 +189,9 @@
           </ul>
         </div>
         <div class="showcase-visual">
-          <div class="mock-card" style="width:100%;max-width:340px">
+          <div class="mock-card">
             <div class="mock-label">Sneha K. &middot; 6 months</div>
-            <div class="row row-between" style="align-items:flex-end;margin-top:6px">
+            <div class="row row-between mock-head">
               <div>
                 <div class="mock-value">21.4</div>
                 <div class="mock-delta">BMI, down from 27.8</div>
@@ -197,14 +200,14 @@
             </div>
             <svg class="mock-chart" viewBox="0 0 240 90" fill="none" aria-hidden="true">
               <defs><linearGradient id="fg" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#D4A843" stop-opacity="0.3" />
-                <stop offset="100%" stop-color="#D4A843" stop-opacity="0" />
+                <stop offset="0%" stop-color="currentColor" stop-opacity="0.3" />
+                <stop offset="100%" stop-color="currentColor" stop-opacity="0" />
               </linearGradient></defs>
-              <line x1="0" y1="30" x2="240" y2="30" stroke="#222222" stroke-width="1" />
-              <line x1="0" y1="60" x2="240" y2="60" stroke="#222222" stroke-width="1" />
+              <line class="chart-grid" x1="0" y1="30" x2="240" y2="30" stroke-width="1" />
+              <line class="chart-grid" x1="0" y1="60" x2="240" y2="60" stroke-width="1" />
               <path d="M8 14 L46 24 L84 20 L122 42 L160 56 L198 68 L230 74 L230 90 L8 90 Z" fill="url(#fg)" />
-              <path d="M8 14 L46 24 L84 20 L122 42 L160 56 L198 68 L230 74" stroke="#D4A843" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-              <circle cx="230" cy="74" r="4.5" fill="#D4A843" />
+              <path d="M8 14 L46 24 L84 20 L122 42 L160 56 L198 68 L230 74" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="230" cy="74" r="4.5" fill="currentColor" />
             </svg>
           </div>
         </div>
@@ -224,7 +227,7 @@
             have ever been on. If a trainer leaves, the next one opens the
             profile and already knows the client.
           </p>
-          <ul class="who-col" style="background:none;border:none;padding:0;margin-top:22px;list-style:none">
+          <ul class="check-list">
             <li>Health details and fitness level</li>
             <li>Injuries and things to avoid</li>
             <li>Assign and reassign clients between trainers</li>
@@ -232,11 +235,11 @@
           </ul>
         </div>
         <div class="showcase-visual">
-          <div class="mock-card" style="width:100%;max-width:340px">
+          <div class="mock-card">
             <div class="mock-label">Client profile</div>
-            <div class="mock-value" style="margin-top:8px">Priya S.</div>
-            <div class="mock-delta" style="color:var(--text-muted)">With the gym since Jan 2026</div>
-            <div class="app-row" style="margin-top:14px">
+            <div class="mock-value mt-2">Priya S.</div>
+            <div class="mock-delta mock-delta-muted">With the gym since Jan 2026</div>
+            <div class="app-row mt-3">
               <span class="app-time">Goal</span>
               <span class="app-row-body">
                 <span class="app-row-name">Lose 8 kg</span>
@@ -275,7 +278,7 @@
             streak. Members can see the leaderboard too, which turns training
             into something they want to win at.
           </p>
-          <ul class="who-col" style="background:none;border:none;padding:0;margin-top:22px;list-style:none">
+          <ul class="check-list">
             <li>Attendance across the whole gym</li>
             <li>Sessions per trainer</li>
             <li>Clients who have not shown up in a while</li>
@@ -283,9 +286,9 @@
           </ul>
         </div>
         <div class="showcase-visual">
-          <div class="mock-card" style="width:100%;max-width:340px">
+          <div class="mock-card">
             <div class="mock-label">This month &middot; leaderboard</div>
-            <div class="app-row" style="margin-top:12px">
+            <div class="app-row mt-3">
               <span class="app-time">1</span>
               <span class="app-row-body">
                 <span class="app-row-name">Imran H.</span>
@@ -352,19 +355,16 @@
   <!-- ============ FINAL CTA ============ -->
   <div class="wrap band">
     <div class="final">
-      <h2>SEE THE WHOLE<br>THING WORKING</h2>
-      <p class="lede center" style="margin-inline:auto">
-        A walkthrough on a demo gym we have already set up, with realistic data
-        in every screen.
+      <h2>WATCH A TRAINER'S<br>DAY IN THE APP</h2>
+      <p class="lede center">
+        We go through each of these on a demo gym, then show you how your own
+        gym gets set up.
       </p>
-      <div class="row row-center" style="margin-top:26px">
+      <div class="row row-center">
         <a class="btn btn-primary" href="/demo/">Book a demo</a>
         <a class="btn btn-secondary" href="/pricing/">See pricing</a>
       </div>
-      <div class="risk">
-        <span>No setup fee</span>
-        <span>No card needed</span>
-      </div>
+
     </div>
   </div>
 
@@ -382,13 +382,15 @@
         <li><a href="/features/">Features</a></li>
         <li><a href="/pricing/">Pricing</a></li>
         <li><a href="/for-gyms/">Who it's for</a></li>
+        <li><a href="/demo/">Book a demo</a></li>
       </ul>
     </div>
     <div>
-      <div class="footer-col-title">Company</div>
+      <div class="footer-col-title">Help</div>
       <ul class="footer-links">
-        <li><a href="/demo/">Book a demo</a></li>
         <li><a href="/support/">Support</a></li>
+        <li><a href="/faq/">FAQ</a></li>
+        <li><a href="https://wa.me/917448474828?text=Hi%20Fitlytix!%20I%27d%20like%20to%20know%20more%20about%20Fitlytix%20for%20my%20gym.%0A%0AGym%20name%3A%20%0ACity%3A%20%0ANumber%20of%20trainers%3A%20" target="_blank" rel="noopener">WhatsApp us</a></li>
       </ul>
     </div>
     <div>
@@ -401,7 +403,7 @@
     </div>
   </div>
   <div class="footer-bottom">
-    <p class="footer-text">&copy; <span data-year></span> FITLYTIX. All rights reserved.</p>
+    <p class="footer-text">&copy; <span data-year></span> FITLYTIX LABS LLP. All rights reserved.</p>
     <p class="footer-text">Made for gyms in India.</p>
   </div>
 </footer>

@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#000000" />
   <title>Book a demo - FITLYTIX</title>
   <meta name="description" content="A walkthrough of Fitlytix on a call. We show you a demo gym we have set up, so you can see every screen working before you decide." />
 
@@ -38,7 +39,10 @@
     @media (max-width: 520px) { .field-row { grid-template-columns: 1fr; } }
 
     /* Flags a field the page pre-filled, so the visitor notices we set it */
-    .select.is-prefilled { border-color: var(--accent); background-color: rgba(212,168,67,0.08); }
+    .select.is-prefilled { border-color: var(--accent); background-color: var(--accent-dim); }
+
+    .demo-grid .hero-sub { margin-bottom: 22px; }
+    .form-title { font-family: var(--font-display); font-size: 26px; letter-spacing: 1px; font-weight: 400; margin-bottom: 6px; }
   </style>
 </head>
 <body class="has-nav">
@@ -52,8 +56,10 @@
     <a class="nav-link" href="/pricing/">Pricing</a>
     <a class="nav-link" href="/for-gyms/">Who it's for</a>
     <a class="nav-link" href="/support/">Support</a>
+    <a class="nav-link" href="/faq/">FAQ</a>
   </div>
   <div class="nav-actions">
+    <a class="btn btn-whatsapp btn-sm" href="https://wa.me/917448474828?text=Hi%20Fitlytix!%20I%27d%20like%20to%20know%20more%20about%20Fitlytix%20for%20my%20gym.%0A%0AGym%20name%3A%20%0ACity%3A%20%0ANumber%20of%20trainers%3A%20" target="_blank" rel="noopener" aria-label="Message us on WhatsApp"><svg class="wa-ico" width="16" height="16" aria-hidden="true"><use href="/assets/icons.svg#whatsapp"/></svg><span class="btn-label">WhatsApp</span></a>
     <a class="btn btn-primary btn-sm" href="/demo/">Book a demo</a>
   </div>
   <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
@@ -67,13 +73,13 @@
 
       <div>
         <div class="kicker">Book a demo</div>
-        <h1 class="hero-h" style="margin-top:0">See the whole<br>thing <em>working</em></h1>
-        <p class="hero-sub" style="margin-bottom:22px">
+        <h1 class="hero-h mt-0">See the whole<br>thing <em>working</em></h1>
+        <p class="hero-sub">
           A walkthrough on a call. We show you a demo gym we have already set
           up, with realistic trainers, clients and sessions already in it.
         </p>
 
-        <ul class="who-col" style="background:none;border:none;padding:0;list-style:none">
+        <ul class="check-list mt-0">
           <li>The trainer view, building a plan and running a session</li>
           <li>The client view, what your members actually see</li>
           <li>The owner view, everything across the floor</li>
@@ -81,7 +87,7 @@
           <li>Straight answers on pricing for a gym your size</li>
         </ul>
 
-        <div class="alert alert-info" style="margin-top:26px">
+        <div class="alert alert-info mt-5">
           No slides and no sales script. If Fitlytix is not right for your gym
           we will say so on the call.
         </div>
@@ -89,7 +95,7 @@
 
       <div class="card">
         <div id="form-state">
-          <h2 style="font-family:var(--font-display);font-size:26px;letter-spacing:1px;font-weight:400;margin-bottom:6px">
+          <h2 class="form-title">
             TELL US ABOUT YOUR GYM
           </h2>
           <p class="card-desc mb-5">We reply within two working days.</p>
@@ -117,8 +123,8 @@
             </div>
 
             <div class="field">
-              <label class="field-label" for="phone">Phone or WhatsApp</label>
-              <input class="input" type="tel" id="phone" inputmode="tel" autocomplete="tel" />
+              <label class="field-label" for="phone">Phone or WhatsApp *</label>
+              <input class="input" type="tel" id="phone" inputmode="tel" autocomplete="tel" placeholder="98765 43210" required />
             </div>
 
             <div class="field">
@@ -160,7 +166,7 @@
         <div id="sent-state" class="auth-result" hidden>
           <div class="result-icon result-icon-success">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M5 12L10 17L20 7" stroke="#27AE60" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M5 12L10 17L20 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </div>
           <h2 class="auth-title">Request received</h2>
@@ -188,13 +194,15 @@
         <li><a href="/features/">Features</a></li>
         <li><a href="/pricing/">Pricing</a></li>
         <li><a href="/for-gyms/">Who it's for</a></li>
+        <li><a href="/demo/">Book a demo</a></li>
       </ul>
     </div>
     <div>
-      <div class="footer-col-title">Company</div>
+      <div class="footer-col-title">Help</div>
       <ul class="footer-links">
-        <li><a href="/demo/">Book a demo</a></li>
         <li><a href="/support/">Support</a></li>
+        <li><a href="/faq/">FAQ</a></li>
+        <li><a href="https://wa.me/917448474828?text=Hi%20Fitlytix!%20I%27d%20like%20to%20know%20more%20about%20Fitlytix%20for%20my%20gym.%0A%0AGym%20name%3A%20%0ACity%3A%20%0ANumber%20of%20trainers%3A%20" target="_blank" rel="noopener">WhatsApp us</a></li>
       </ul>
     </div>
     <div>
@@ -207,52 +215,19 @@
     </div>
   </div>
   <div class="footer-bottom">
-    <p class="footer-text">&copy; <span data-year></span> FITLYTIX. All rights reserved.</p>
+    <p class="footer-text">&copy; <span data-year></span> FITLYTIX LABS LLP. All rights reserved.</p>
     <p class="footer-text">Made for gyms in India.</p>
   </div>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<!-- Pinned to the version the app uses. Changing it means updating the integrity hash too. -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.107.0/dist/umd/supabase.js" integrity="sha384-CQbEv3UOeYwlaBLdPF5KqEagCP39Q1KpvJC6Gwa3UGjZAwMvpA+0TFxSSnrgb4MX" crossorigin="anonymous"></script>
 <script src="/assets/config.js"></script>
 <script src="/assets/auth.js"></script>
 <script src="/assets/site.js"></script>
 <script>
-/* ============================================================================
-   SETUP REQUIRED. This form writes straight into Supabase and never opens a
-   mail client. Until the table below exists the form shows an error and points
-   people at support@fitlytix.in, so create it before going live.
-
-   Run this in the Supabase SQL editor:
-
-     create table public.demo_requests (
-       id          uuid primary key default gen_random_uuid(),
-       created_at  timestamptz not null default now(),
-       gym         text not null,
-       name        text not null,
-       email       text not null,
-       phone       text,
-       city        text,
-       trainers    text,
-       message     text
-     );
-
-     alter table public.demo_requests enable row level security;
-
-     -- Anyone may submit. Nobody may read it back from the browser.
-     create policy "anon can submit demo requests"
-       on public.demo_requests for insert to anon with check (true);
-
-   Emailing support@fitlytix.in on each request is handled by the edge function
-   `notify-demo-request`, which lives in the Thal app repo alongside the other
-   functions, not here:
-
-     Thal/supabase/functions/notify-demo-request/index.ts
-
-   It is wired up by a Database Webhook on Insert into demo_requests. Without
-   that webhook the requests still arrive safely, you just read them in the
-   Supabase table editor instead of your inbox.
-   ============================================================================ */
-
+// Writes to the demo_requests table (schema in the app repo). An insert
+// trigger emails support@fitlytix.in through the notify-demo-request function.
 (function () {
   'use strict';
 
@@ -285,6 +260,12 @@
     else errorBox.scrollIntoView({ block: 'center', behavior: 'smooth' });
   }
 
+  // An Indian mobile, with or without +91 or a leading 0, or any number
+  // written in international form. Spaces, dashes and brackets are ignored.
+  function isPhone(value) {
+    var digits = value.replace(/[\s\-().]/g, '');
+    return /^(\+?91|0)?[6-9]\d{9}$/.test(digits) || /^\+\d{8,15}$/.test(digits);
+  }
   function resetButton() {
     button.disabled = false;
     button.classList.remove('is-loading');
@@ -308,6 +289,7 @@
     if (!lead.gym) return fail('Tell us your gym name.', 'gym');
     if (!lead.name) return fail('Tell us your name.', 'name');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email)) return fail('Enter a valid email address.', 'email');
+    if (!isPhone(lead.phone)) return fail('Enter a phone number we can call or WhatsApp, like 98765 43210.', 'phone');
     if (!document.getElementById('consent').checked) return fail('Tick the box so we can reply to you.', 'consent');
 
     button.disabled = true;
