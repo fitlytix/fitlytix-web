@@ -60,6 +60,12 @@ window.FitlytixAuth = (function () {
     var query = new URLSearchParams(window.location.search);
 
     return {
+      // New emails link here with an unspent token: /welcome/?token_hash=...
+      // Nothing uses it up until the visitor presses Continue. Links that went
+      // through Supabase first were spent by whoever opened them, including
+      // the link previews in WhatsApp and Telegram, and mail scanners.
+      tokenHash: query.get('token_hash'),
+      linkType: query.get('link') === 'recovery' ? 'recovery' : 'invite',
       accessToken: hash.get('access_token'),
       refreshToken: hash.get('refresh_token'),
       // `type` is the Supabase link type: invite | recovery | signup | magiclink
@@ -124,6 +130,29 @@ window.FitlytixAuth = (function () {
     }
 
     clearFragment();
+    return { ok: true, user: result.data.session.user };
+  }
+
+  /**
+   * Spends the token from a new-style email link. Same result as
+   * establishSession, plus reason 'offline' when nothing was spent and the
+   * visitor can simply try again.
+   */
+  async function redeemToken(params) {
+    var result = await client.auth.verifyOtp({ token_hash: params.tokenHash, type: params.linkType });
+
+    if (result.error || !result.data.session) {
+      var offline = result.error && result.error.name === 'AuthRetryableFetchError';
+      return {
+        ok: false,
+        reason: offline ? 'offline' : 'expired',
+        message: offline
+          ? 'Could not connect. Check your internet and try again.'
+          : friendlyError(result.error && result.error.message),
+      };
+    }
+
+    window.history.replaceState(null, '', window.location.pathname);
     return { ok: true, user: result.data.session.user };
   }
 
@@ -196,6 +225,7 @@ window.FitlytixAuth = (function () {
     publicClient: publicClient,
     readAuthParams: readAuthParams,
     establishSession: establishSession,
+    redeemToken: redeemToken,
     clearFragment: clearFragment,
     getGymName: getGymName,
     markInviteAccepted: markInviteAccepted,
