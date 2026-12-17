@@ -58,20 +58,5 @@
   </p>
 </main>
 
-<script>
-  // Supabase appends the failure reason to the redirect. Surfacing it saves a
-  // support round-trip when the cause is something other than plain expiry.
-  (function () {
-    var params = new URLSearchParams(window.location.hash.replace(/^#/, '') || window.location.search);
-    var description = params.get('error_description');
-    if (!description) return;
-
-    var text = description.replace(/\+/g, ' ');
-    if (!/expired|invalid/i.test(text)) {
-      document.getElementById('reason').textContent = text;
-    }
-  })();
-</script>
-
 </body>
 </html>
