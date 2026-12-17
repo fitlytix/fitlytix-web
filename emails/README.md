@@ -42,6 +42,22 @@ site does.
 - Minimum password length: `8` — must match `minPasswordLength` in
   `/assets/config.js`, or the page will accept a password the API then rejects.
 
+## Invite and recovery links wait for a person
+
+`invite.html` and `recovery.html` link straight to
+`/welcome/?token_hash={{ .TokenHash }}&link=invite` (or `recovery`), not to
+`{{ .ConfirmationURL }}`. That URL is spent by the first thing that opens it. On
+17 December 2026 Telegram's link preview used up a real invite 35 seconds after
+it was sent, and the trainer would have seen "Link expired". WhatsApp previews
+and mail scanners can do the same. The page now spends the token only when
+someone presses Continue.
+
+Publish the page before pasting these templates into Supabase: the old page
+doesn't know `token_hash`.
+
+The section below is about `{{ .ConfirmationURL }}`, which only
+`confirm-signup.html` and emails already sent still use.
+
 ## The app has to change too
 
 `{{ .ConfirmationURL }}` resolves to whatever `redirectTo` was passed when the
@@ -79,7 +95,7 @@ outstanding invite has expired.
 - Colours are hard-coded hex, matching the tokens in `/assets/styles.css`:
   background `#000000`, card `#141414`, border `#222222`, accent `#C4A8C8`,
   body text `#aaaaaa`.
-- The raw `{{ .ConfirmationURL }}` is printed below every button on purpose —
+- The raw link is printed below every button on purpose —
   some corporate mail gateways rewrite or strip linked buttons.
 - The hidden `<div>` at the top is the preheader text shown next to the subject
   line in the inbox. Keep it under about 90 characters.

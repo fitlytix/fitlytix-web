@@ -5,6 +5,7 @@ Allow: /
 Disallow: /welcome/
 Disallow: /forgot-password/
 Disallow: /link-expired/
+Disallow: /confirm-deletion/
 
 # Source copies of the Supabase email templates. Nothing sensitive, but there
 # is no reason for them to appear in search results.

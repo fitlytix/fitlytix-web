@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#000000" />
+  <title>Confirm account deletion - FITLYTIX</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <!-- The address of this page holds the one-time token. Never pass it on. -->
+  <meta name="referrer" content="no-referrer" />
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.png" type="image/png" sizes="512x512" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+</head>
+<body>
+
+<!--
+  Where the link in the deletion email lands. Opening this page does nothing:
+  mail scanners and link previews open links by themselves. Only the button
+  sends the request, as a plain form post to the confirm-deletion function in
+  the app repo, which then redirects to /account-deleted/ with the outcome.
+-->
+
+<main class="auth-page">
+  <div class="auth-card">
+    <div class="auth-logo">
+      <a href="/"><img src="/assets/logo.png" alt="FITLYTIX" width="53" height="40" /></a>
+    </div>
+
+    <div class="auth-result">
+      <h1 class="auth-title" id="title">Confirm your request</h1>
+      <p class="auth-desc" id="desc">
+        Nothing has changed yet. Press the button to go ahead with the request
+        in the email you just opened. The email lists what it covers. Deleted
+        accounts can't be brought back.
+      </p>
+    </div>
+
+    <form id="confirm-form" method="post" hidden>
+      <input type="hidden" name="token" id="token" />
+      <input type="hidden" name="pick" id="pick" />
+      <button class="btn btn-primary btn-block" type="submit" id="confirm">Yes, go ahead</button>
+    </form>
+
+    <noscript><p class="auth-desc">This page needs JavaScript turned on.</p></noscript>
+
+    <p class="auth-footer">
+      Changed your mind? Close this page and nothing happens.
+    </p>
+  </div>
+
+  <p class="auth-footer">
+    Questions? <a href="/support/">Contact support</a>
+  </p>
+</main>
+
+<script src="/assets/config.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var params = new URLSearchParams(window.location.search);
+  var token = params.get('token') || '';
+
+  if (!/^[0-9a-f-]{36}$/i.test(token)) {
+    window.location.replace('/account-deleted/?status=invalid');
+    return;
+  }
+
+  var form = document.getElementById('confirm-form');
+  form.action = window.FITLYTIX.supabase.url + '/functions/v1/confirm-deletion';
+  document.getElementById('token').value = token;
+  document.getElementById('pick').value = params.get('pick') || '';
+  form.hidden = false;
+
+  var button = document.getElementById('confirm');
+  form.addEventListener('submit', function () {
+    button.disabled = true;
+    button.textContent = 'Working on it';
+  });
+
+  // Coming back with the browser's Back button restores the page as it was left.
+  window.addEventListener('pageshow', function () {
+    button.disabled = false;
+    button.textContent = 'Yes, go ahead';
+  });
+})();
+</script>
+
+</body>
+</html>
