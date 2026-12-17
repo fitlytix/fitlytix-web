@@ -211,8 +211,9 @@
       return;
     }
 
-    // Emails sent before the templates changed.
-    await openForm(params, await FitlytixAuth.establishSession(params));
+    // A refresh, or an email sent before the templates changed.
+    var result = await FitlytixAuth.establishSession(params);
+    await openForm(params.resuming ? { type: params.linkType } : params, result);
   }
 
   function waitForContinue(params) {
@@ -233,15 +234,12 @@
 
       button.disabled = false;
       button.classList.remove('is-loading');
-      if (result.reason === 'offline') {
+      if (result.reason === 'retry') {
         error.textContent = result.message;
         error.hidden = false;
         return;
       }
-      await openForm({
-        type: params.linkType,
-        isClient: result.ok && (result.user.user_metadata || {}).role === 'client',
-      }, result);
+      await openForm({ type: params.linkType }, result);
     });
 
     show('state-ready');
@@ -265,7 +263,7 @@
     currentUser = result.user;
 
     if (params.type === 'recovery') mode = 'recovery';
-    else if (params.isClient) mode = 'client';
+    else if (params.isClient || (currentUser.user_metadata || {}).role === 'client') mode = 'client';
     else mode = 'trainer';
 
     var copy = COPY[mode];
@@ -345,6 +343,8 @@
     if (mode === 'trainer') {
       await FitlytixAuth.markInviteAccepted(currentUser);
     }
+
+    await FitlytixAuth.finish();
 
     var copy = COPY[mode];
     document.getElementById('success-desc').textContent = copy.successDesc;

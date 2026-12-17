@@ -66,6 +66,8 @@ window.FitlytixAuth = (function () {
       // the link previews in WhatsApp and Telegram, and mail scanners.
       tokenHash: query.get('token_hash'),
       linkType: query.get('link') === 'recovery' ? 'recovery' : 'invite',
+      // The link was opened here already and the page was then refreshed.
+      resuming: query.has('link') && !query.get('token_hash'),
       accessToken: hash.get('access_token'),
       refreshToken: hash.get('refresh_token'),
       // `type` is the Supabase link type: invite | recovery | signup | magiclink
@@ -81,12 +83,10 @@ window.FitlytixAuth = (function () {
   /**
    * Strips the tokens from the address bar once the session is established, so
    * they are not left in history or leaked through a shared or screenshotted
-   * URL. Query params are preserved because they carry the client/trainer flag.
+   * URL. What kind of link it was stays, so a refresh shows the same form.
    */
-  function clearFragment() {
-    if (!window.location.hash) return;
-    var clean = window.location.pathname + window.location.search;
-    window.history.replaceState(null, '', clean);
+  function clearTokens(linkType) {
+    window.history.replaceState(null, '', window.location.pathname + '?link=' + linkType);
   }
 
   /**
@@ -103,13 +103,17 @@ window.FitlytixAuth = (function () {
       return {
         ok: false,
         reason: params.errorCode === 'otp_expired' || params.error === 'access_denied' ? 'expired' : 'failed',
-        message: friendlyError(params.errorDescription || params.error),
+        // Never the text from the URL: anyone can write a link to this page.
+        message: params.errorCode === 'otp_expired' || params.error === 'access_denied'
+          ? 'This link has expired or has already been used.'
+          : 'Something went wrong. Please request a new link.',
       };
     }
 
     if (!params.accessToken) {
-      // The SDK may have already consumed the fragment on an earlier render.
-      var existing = await client.auth.getSession();
+      // Only after a refresh. Otherwise anyone who opened this page on a shared
+      // computer could set a new password for the last person who used it.
+      var existing = params.resuming ? await client.auth.getSession() : {};
       if (existing.data && existing.data.session) {
         return { ok: true, user: existing.data.session.user };
       }
@@ -129,30 +133,34 @@ window.FitlytixAuth = (function () {
       };
     }
 
-    clearFragment();
+    clearTokens(params.type === 'recovery' ? 'recovery' : 'invite');
     return { ok: true, user: result.data.session.user };
   }
 
   /**
    * Spends the token from a new-style email link. Same result as
-   * establishSession, plus reason 'offline' when nothing was spent and the
+   * establishSession, plus reason 'retry' when the link is still good and the
    * visitor can simply try again.
    */
   async function redeemToken(params) {
     var result = await client.auth.verifyOtp({ token_hash: params.tokenHash, type: params.linkType });
 
     if (result.error || !result.data.session) {
-      var offline = result.error && result.error.name === 'AuthRetryableFetchError';
-      return {
-        ok: false,
-        reason: offline ? 'offline' : 'expired',
-        message: offline
-          ? 'Could not connect. Check your internet and try again.'
-          : friendlyError(result.error && result.error.message),
-      };
+      var status = (result.error && result.error.status) || 0;
+      var offline = result.error && result.error.name === 'AuthRetryableFetchError' && status < 500;
+      if (offline || status === 429 || status >= 500) {
+        return {
+          ok: false,
+          reason: 'retry',
+          message: offline
+            ? 'Could not connect. Check your internet and try again.'
+            : 'We are having trouble right now. Wait a minute and try again.',
+        };
+      }
+      return { ok: false, reason: 'expired', message: friendlyError(result.error && result.error.message) };
     }
 
-    window.history.replaceState(null, '', window.location.pathname);
+    clearTokens(params.linkType);
     return { ok: true, user: result.data.session.user };
   }
 
@@ -182,6 +190,16 @@ window.FitlytixAuth = (function () {
       await client.from('trainer_invites').update({ status: 'accepted' }).eq('email', user.email);
     } catch (err) {
       /* non-fatal — the account is already usable */
+    }
+  }
+
+  /** Forgets this visitor once they are done. The app has its own sign-in. */
+  async function finish() {
+    window.history.replaceState(null, '', window.location.pathname);
+    try {
+      await client.auth.signOut({ scope: 'local' });
+    } catch (err) {
+      /* non-fatal: the password is already saved */
     }
   }
 
@@ -226,7 +244,7 @@ window.FitlytixAuth = (function () {
     readAuthParams: readAuthParams,
     establishSession: establishSession,
     redeemToken: redeemToken,
-    clearFragment: clearFragment,
+    finish: finish,
     getGymName: getGymName,
     markInviteAccepted: markInviteAccepted,
     checkPassword: checkPassword,
