@@ -1,7 +1,6 @@
 # The new fitlytix.in: summary
 
-**Where it stands:** finished and tested on this computer, on the branch `redesign/v2`. Nothing has been pushed, no pull request is open,
-and the live site is unchanged.
+**Where it stands:** finished and tested, on the branch `redesign/v2`. The live site changes when that is merged into `main`, and not before.
 
 **To look at it:** run `npm run serve` in this folder and open http://127.0.0.1:4180. Click anything: that copy talks to a
 practice database on this computer, so no form, invite or password there touches the live one.
@@ -78,7 +77,7 @@ If you want them back, `backend-asks.md` says what they need.
 
 ## Going live, when you're happy
 
-1. Say so, and I'll push the branch and open the pull request. Merging it publishes the site.
+1. Merge the pull request into `main`. That publishes the site within a few minutes.
 2. Paste the three files in `emails/` into Supabase, with the subjects in `emails/README.md`. Do this **after** the site is live, because the
    emails show a logo that the new site carries.
 3. Send yourself one invite and one password reset, and press the button in both.
