@@ -1,0 +1,15 @@
+# GitHub Pages serves this folder as it is. Everything listed here stays off fitlytix.in.
+# This list replaces Jekyll's own, so node_modules has to be on it.
+exclude:
+  - README.md
+  - docs
+  - emails
+  - eslint.config.js
+  - node_modules
+  - package-lock.json
+  - package.json
+  - playwright.config.ts
+  - src
+  - tests
+  - tools
+  - tsconfig.json

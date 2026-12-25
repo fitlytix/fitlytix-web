@@ -1,0 +1,1 @@
+var c=(e,t=document)=>t.querySelector(e);var o=(e,t=document)=>{let n=c(e,t);if(!n)throw new Error(`This page has no ${e}`);return n};var s=o(".toc"),r=matchMedia("(min-width: 980px)"),d=()=>{s.open=r.matches};r.addEventListener("change",d);d();

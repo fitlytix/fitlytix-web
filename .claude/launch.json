@@ -6,6 +6,12 @@
       "runtimeExecutable": "node",
       "runtimeArgs": ["C:/Users/User/AppData/Local/Temp/claude/ffb64b3ea05884d7/4ed237ed-4248-40ce-a7f2-572f07496516/scratchpad/static.js", "C:/Users/User/Downloads/fitlytix/Fitlytix-web/fitlytix-web", "4173"],
       "port": 4173
+    },
+    {
+      "name": "fitlytix-local",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["tools/serve.ts", "--practice"],
+      "port": 4180
     }
   ]
 }
