@@ -1,111 +1,27 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-IN">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#000000" />
-  <title>Account deletion - FITLYTIX</title>
-  <meta name="description" content="Confirmation that your Fitlytix account has been deleted." />
-  <meta name="robots" content="noindex, nofollow" />
-
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <link rel="icon" href="/favicon.png" type="image/png" sizes="512x512" />
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/styles.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' https://fsbnfvjqndcevygqhxkt.supabase.co; form-action 'self' https://fsbnfvjqndcevygqhxkt.supabase.co; base-uri 'none'; object-src 'none'">
+<title>Your deletion request | Fitlytix</title>
+<meta name="description" content="What happened to a request to delete a Fitlytix account.">
+<meta name="theme-color" content="#2A241C">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="512x512">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/encode-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=3d7d987139">
+<script type="module" src="/assets/account-deleted.js?v=0df0826520"></script>
 </head>
-<body>
-
-<!--
-  Where confirm-deletion sends people after they click the link in their email.
-  The ?status= parameter decides which message shows. Every state is spelled
-  out so nobody is left guessing whether their account is actually gone.
--->
-
-<main class="auth-page">
-  <div class="auth-card">
-    <div class="auth-logo">
-      <a href="/"><img src="/assets/logo.png" alt="FITLYTIX" width="53" height="40" /></a>
-    </div>
-
-    <div class="auth-result">
-      <div class="result-icon" id="state-icon"></div>
-      <h1 class="auth-title" id="state-title">Working on it</h1>
-      <p class="auth-desc" id="state-desc">One moment.</p>
-      <div id="state-extra"></div>
-    </div>
-
-    <p class="auth-footer">
-      Questions? <a href="/support/">Contact support</a>
-    </p>
-  </div>
-
-  <p class="auth-footer">
-    <a href="/">Back to fitlytix.in</a>
-  </p>
-</main>
-
-<script>
-(function () {
-  'use strict';
-
-  var TICK = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
-    '<path d="M5 12L10 17L20 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-
-  var WARN = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
-    '<circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/>' +
-    '<path d="M12 7v5.5l3.5 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-
-  var CROSS = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
-    '<path d="M7 7l10 10M17 7L7 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
-
-  var STATES = {
-    done: {
-      icon: TICK, tone: 'result-icon-success',
-      title: 'Request complete',
-      desc: 'Done. Member accounts you picked are deleted. If you picked a trainer role, your access to that gym has ended, and your login is closed if it was your last one. A gym admin role has not changed: our support team will contact you.',
-      extra: '<div class="alert alert-info text-left mt-4">Your gym keeps its record of sessions that took place, with your name removed. Deleted data clears from our provider\'s backups on their normal cycle and is never restored.</div>',
-    },
-    already: {
-      icon: TICK, tone: 'result-icon-success',
-      title: 'Already done',
-      desc: 'This account was deleted earlier. The link only works once, so there is nothing left to do.',
-      extra: '',
-    },
-    expired: {
-      icon: WARN, tone: 'result-icon-warning',
-      title: 'Link expired',
-      desc: 'Confirmation links last seven days. Nothing has been deleted. Send a new request and we will email you a fresh link.',
-      extra: '<a class="btn btn-primary btn-block mt-4" href="/delete-account/">Start again</a>',
-    },
-    invalid: {
-      icon: WARN, tone: 'result-icon-warning',
-      title: 'Link not recognised',
-      desc: 'We could not match this link to a request. Nothing has been deleted. Check you opened the most recent email, or send a new request.',
-      extra: '<a class="btn btn-primary btn-block mt-4" href="/delete-account/">Start again</a>',
-    },
-    error: {
-      icon: CROSS, tone: 'result-icon-error',
-      title: 'Something went wrong',
-      desc: 'We hit a problem and could not finish. Open the link in your email again to carry on where it stopped. If that does not work, contact us and we will finish it by hand.',
-      extra: '<a class="btn btn-primary btn-block mt-4" href="/support/">Contact support</a>',
-    },
-  };
-
-  var key = new URLSearchParams(window.location.search).get('status') || 'invalid';
-  var state = STATES[key] || STATES.invalid;
-
-  var icon = document.getElementById('state-icon');
-  icon.className = 'result-icon ' + state.tone;
-  icon.innerHTML = state.icon;
-
-  document.getElementById('state-title').textContent = state.title;
-  document.getElementById('state-desc').textContent = state.desc;
-  document.getElementById('state-extra').innerHTML = state.extra;
-})();
-</script>
-
+<body class="account">
+<a class="skip" href="#main">Skip to the page</a>
+<div class="job">
+<aside class="floor job-side" aria-hidden="true"><div><svg class="logo" width="87" height="72" viewBox="0 0 644 530" aria-hidden="true"><rect x="0" y="242" width="56" height="120" rx="28"/><rect x="100" y="150" width="56" height="304" rx="28"/><rect x="196" y="178" width="56" height="184" rx="10"/><rect x="292" y="90" width="56" height="272" rx="10"/><rect x="392" y="0" width="56" height="362" rx="10" class="hot"/><rect x="488" y="150" width="56" height="304" rx="28"/><rect x="588" y="242" width="56" height="120" rx="28"/><rect x="100" y="518" width="444" height="12" rx="6" class="hot"/></svg><p>Every rep<br>on the record.</p></div></aside>
+<main id="main" class="job-main"><a class="brand" href="/" aria-label="Fitlytix, home"><svg class="logo" width="36" height="30" viewBox="0 0 644 530" aria-hidden="true"><rect x="0" y="242" width="56" height="120" rx="28"/><rect x="100" y="150" width="56" height="304" rx="28"/><rect x="196" y="178" width="56" height="184" rx="10"/><rect x="292" y="90" width="56" height="272" rx="10"/><rect x="392" y="0" width="56" height="362" rx="10" class="hot"/><rect x="488" y="150" width="56" height="304" rx="28"/><rect x="588" y="242" width="56" height="120" rx="28"/><rect x="100" y="518" width="444" height="12" rx="6" class="hot"/></svg><span>Fitlytix</span></a>
+<div class="job-box"><div data-status="done" hidden><span class="big-tick"><svg class="i" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m4 12.5 5.5 5.5L20 6.5"/></svg></span><h1>It’s done.</h1><p>Member accounts you picked are deleted. If you picked a trainer role, your access to that gym has ended, and your login is closed if it was your last one. A gym admin role has not changed: our support team will contact you.</p><p class="note">Your gym keeps its record of sessions that took place, with your name removed. Deleted data clears from our provider’s backups on their normal cycle and is never restored.</p></div><div data-status="already" hidden><span class="big-tick"><svg class="i" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m4 12.5 5.5 5.5L20 6.5"/></svg></span><h1>Already done.</h1><p>This account was deleted earlier. The link only works once, so there’s nothing left to do.</p></div><div data-status="expired" hidden><span class="big-tick wait"><svg class="i" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"/><path d="M12 7v5.5l3.5 2"/></svg></span><h1>This link has expired.</h1><p>Links to confirm last seven days. Nothing has been deleted. Ask again and we’ll email you a new one.</p><a class="btn go wide" href="/delete-account/">Start again</a></div><div data-status="invalid"><span class="big-tick wait"><svg class="i" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.2" r="1.2" fill="currentColor" stroke="none"/></svg></span><h1>We don’t know this link.</h1><p>It doesn’t match any request, and nothing has been deleted. Check you opened the newest email, or ask again.</p><a class="btn go wide" href="/delete-account/">Start again</a></div><div data-status="error" hidden><span class="big-tick bad-tick"><svg class="i" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 5 14 14"/><path d="M19 5 5 19"/></svg></span><h1>We couldn’t finish.</h1><p>Something went wrong on our side. Open the link in your email again and it carries on where it stopped. If that doesn’t work, write to us and we’ll finish it by hand.</p><a class="btn go wide" href="/support/#write">Write to us</a></div></div>
+<p class="job-out"><a href="/support/">Get help</a><a href="/">fitlytix.in</a></p></main></div>
 </body>
 </html>

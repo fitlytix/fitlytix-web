@@ -1,14 +1,11 @@
 User-agent: *
 Allow: /
 
-# Auth pages carry one-time tokens and have nothing to index.
+# People reach these from an email, with a one-time link. There's nothing to find in them.
 Disallow: /welcome/
 Disallow: /forgot-password/
 Disallow: /link-expired/
 Disallow: /confirm-deletion/
-
-# Source copies of the Supabase email templates. Nothing sensitive, but there
-# is no reason for them to appear in search results.
-Disallow: /emails/
+Disallow: /account-deleted/
 
 Sitemap: https://fitlytix.in/sitemap.xml

@@ -1,508 +1,118 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-IN">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#000000" />
-  <title>FITLYTIX - One app to run your whole gym</title>
-  <meta name="description" content="Your trainers plan workouts, track progress and book sessions from their phone. You see everything from yours. Fitlytix keeps every client record with the gym." />
-
-  <!--
-    Trainer and client invitation emails send people to the site root with
-    the session in the URL fragment, so forward them to /welcome/ before
-    anything else on the page runs. Keep this for as long as the invite
-    functions redirect to https://fitlytix.in rather than /welcome/.
-  -->
-  <script>
-    (function () {
-      var hash = window.location.hash || '';
-      if (hash.indexOf('access_token=') !== -1 || hash.indexOf('error') !== -1) {
-        window.location.replace('/welcome/' + window.location.search + hash);
-      }
-    })();
-  </script>
-
-  <meta property="og:title" content="FITLYTIX - One app to run your whole gym" />
-  <meta property="og:description" content="Plans, sessions, progress and client records in one place. Built for gyms." />
-  <meta property="og:url" content="https://fitlytix.in/" />
-  <meta property="og:type" content="website" />
-  <meta property="og:image" content="https://fitlytix.in/assets/og-image.png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <link rel="canonical" href="https://fitlytix.in/" />
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": "https://fitlytix.in/#org",
-        "name": "FITLYTIX",
-        "legalName": "FITLYTIX LABS LLP",
-        "url": "https://fitlytix.in/",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "No. 27C, Valaja Pallivasal Street",
-          "addressLocality": "Villupuram",
-          "addressRegion": "Tamil Nadu",
-          "postalCode": "605602",
-          "addressCountry": "IN"
-        },
-        "logo": "https://fitlytix.in/assets/logo.png",
-        "email": "support@fitlytix.in",
-        "areaServed": "IN"
-      },
-      {
-        "@type": "SoftwareApplication",
-        "name": "FITLYTIX",
-        "applicationCategory": "BusinessApplication",
-        "operatingSystem": "Android, iOS",
-        "description": "Gym management app. Trainers plan workouts, track progress and book sessions from their phone, and owners see everything.",
-        "publisher": { "@id": "https://fitlytix.in/#org" },
-        "offers": {
-          "@type": "AggregateOffer",
-          "priceCurrency": "INR",
-          "lowPrice": "999",
-          "url": "https://fitlytix.in/pricing/"
-        }
-      }
-    ]
-  }
-  </script>
-
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <link rel="icon" href="/favicon.png" type="image/png" sizes="512x512" />
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/styles.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-pClOZllap8G8MOlaxcUNthOLcGnamUg3a2VTi71ixOs='; connect-src 'self' https://fsbnfvjqndcevygqhxkt.supabase.co; form-action 'self' https://fsbnfvjqndcevygqhxkt.supabase.co; base-uri 'none'; object-src 'none'">
+<script>(function(){var h=location.hash||'';if(h.indexOf('access_token=')!==-1||h.indexOf('error')!==-1)location.replace('/welcome/'+location.search+h)})()</script>
+<title>Fitlytix: the app your gym runs on</title>
+<meta name="description" content="Sessions, workouts, meal plans and every member’s record in one app for gym owners, trainers and members. 3 months free, no card needed.">
+<meta name="theme-color" content="#2A241C">
+<link rel="canonical" href="https://fitlytix.in/">
+<meta property="og:site_name" content="Fitlytix">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fitlytix: the app your gym runs on">
+<meta property="og:description" content="Sessions, workouts, meal plans and every member’s record in one app for gym owners, trainers and members. 3 months free, no card needed.">
+<meta property="og:url" content="https://fitlytix.in/">
+<meta property="og:image" content="https://fitlytix.in/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fitlytix. Every rep on the record.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="512x512">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/encode-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" type="image/avif" imagesrcset="/assets/screens/gym-480.avif 480w, /assets/screens/gym.avif 780w" imagesizes="300px">
+<link rel="stylesheet" href="/assets/site.css?v=3d7d987139">
+<script type="module" src="/assets/site.js?v=4ade950a83"></script>
+<script type="module" src="/assets/home.js?v=1424eb46cf"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://fitlytix.in/#org","name":"Fitlytix","legalName":"FITLYTIX LABS LLP","url":"https://fitlytix.in/","logo":"https://fitlytix.in/assets/logo.png","email":"support@fitlytix.in","areaServed":"IN","address":{"@type":"PostalAddress","streetAddress":"No. 27C, Valaja Pallivasal Street","addressLocality":"Villupuram","addressRegion":"Tamil Nadu","postalCode":"605602","addressCountry":"IN"}},{"@type":"WebSite","url":"https://fitlytix.in/","name":"Fitlytix","publisher":{"@id":"https://fitlytix.in/#org"}},{"@type":"SoftwareApplication","name":"Fitlytix","applicationCategory":"BusinessApplication","operatingSystem":"Android, iOS","publisher":{"@id":"https://fitlytix.in/#org"},"description":"The app a gym runs on: sessions, workouts, meal plans and member records for owners, trainers and members.","offers":{"@type":"AggregateOffer","priceCurrency":"INR","lowPrice":"999","url":"https://fitlytix.in/pricing/"}}]}</script>
 </head>
-<body class="has-nav">
-
-<a class="skip-link" href="#main">Skip to content</a>
-
-<nav class="nav">
-  <a class="nav-logo" href="/"><img src="/assets/logo-mark.png" alt="FITLYTIX" width="50" height="30" /></a>
-  <div class="nav-links" id="nav-links">
-    <a class="nav-link" href="/features/">Features</a>
-    <a class="nav-link" href="/pricing/">Pricing</a>
-    <a class="nav-link" href="/for-gyms/">Who it's for</a>
-    <a class="nav-link" href="/support/">Support</a>
-    <a class="nav-link" href="/faq/">FAQ</a>
-  </div>
-  <div class="nav-actions">
-    <a class="btn btn-whatsapp btn-sm" href="https://wa.me/917448474828?text=Hi%20Fitlytix!%20I%27d%20like%20to%20know%20more%20about%20Fitlytix%20for%20my%20gym.%0A%0AGym%20name%3A%20%0ACity%3A%20%0ANumber%20of%20trainers%3A%20" target="_blank" rel="noopener" aria-label="Message us on WhatsApp"><svg class="wa-ico" width="16" height="16" aria-hidden="true"><use href="/assets/icons.svg#whatsapp"/></svg><span class="btn-label">WhatsApp</span></a>
-    <a class="btn btn-primary btn-sm" href="/demo/">Book a demo</a>
-  </div>
-  <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
-    <span></span><span></span><span></span>
-  </button>
-</nav>
-
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="/" aria-label="Fitlytix, home"><svg class="logo" width="36" height="30" viewBox="0 0 644 530" aria-hidden="true"><rect x="0" y="242" width="56" height="120" rx="28"/><rect x="100" y="150" width="56" height="304" rx="28"/><rect x="196" y="178" width="56" height="184" rx="10"/><rect x="292" y="90" width="56" height="272" rx="10"/><rect x="392" y="0" width="56" height="362" rx="10" class="hot"/><rect x="488" y="150" width="56" height="304" rx="28"/><rect x="588" y="242" width="56" height="120" rx="28"/><rect x="100" y="518" width="444" height="12" rx="6" class="hot"/></svg><span>Fitlytix</span></a>
+<nav aria-label="Main"><ul><li><a href="/for-gyms/">Owners</a></li><li><a href="/for-trainers/">Trainers</a></li><li><a href="/for-members/">Members</a></li><li><a href="/features/">Features</a></li><li><a href="/pricing/">Pricing</a></li></ul></nav>
+<div class="top-end"><a class="signin" href="/sign-in/">Sign in</a><a class="btn go small" href="/demo/">Book a demo</a><a class="burger" href="#site-map"><svg class="i" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h18"/><path d="M3 12h18"/><path d="M3 17h18"/></svg><span class="sr">Menu</span></a></div>
+</div></header>
+<dialog class="menu" id="menu" aria-label="Menu"><div class="menu-top"><a class="brand" href="/" aria-label="Fitlytix, home"><svg class="logo" width="36" height="30" viewBox="0 0 644 530" aria-hidden="true"><rect x="0" y="242" width="56" height="120" rx="28"/><rect x="100" y="150" width="56" height="304" rx="28"/><rect x="196" y="178" width="56" height="184" rx="10"/><rect x="292" y="90" width="56" height="272" rx="10"/><rect x="392" y="0" width="56" height="362" rx="10" class="hot"/><rect x="488" y="150" width="56" height="304" rx="28"/><rect x="588" y="242" width="56" height="120" rx="28"/><rect x="100" y="518" width="444" height="12" rx="6" class="hot"/></svg><span>Fitlytix</span></a><button class="round" type="button" data-close><span class="sr">Close menu</span><svg class="i" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 5 14 14"/><path d="M19 5 5 19"/></svg></button></div>
+<ul class="menu-big"><li><a href="/for-gyms/">Owners</a></li><li><a href="/for-trainers/">Trainers</a></li><li><a href="/for-members/">Members</a></li><li><a href="/features/">Features</a></li><li><a href="/pricing/">Pricing</a></li></ul>
+<ul class="menu-small"><li><a href="/demo/">Book a demo</a></li><li><a href="/sign-in/">Sign in</a></li><li><a href="/support/">Support</a></li><li><a href="/faq/">Questions</a></li></ul></dialog>
 <main id="main">
+<section class="floor open hero"><div class="wrap hero-grid">
+<div class="hero-words"><h1>Every rep <br>on the record.</h1>
+<p class="lead">Fitlytix is the app your gym runs on. Owners keep control, trainers run every session from their phone, and members see themselves getting stronger.</p>
+<div class="row"><a class="btn go" href="/demo/">Book a demo</a><a class="btn soft" href="#leaves">See it work</a></div>
+<ul class="ticks across"><li><svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m4 12.5 5.5 5.5L20 6.5"/></svg><span>3 months free</span></li><li><svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m4 12.5 5.5 5.5L20 6.5"/></svg><span>No card</span></li><li><svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m4 12.5 5.5 5.5L20 6.5"/></svg><span>Running in two days</span></li></ul></div>
+<div class="hero-phones"><div class="phone"><picture><source type="image/avif" srcset="/assets/screens/train-480.avif 480w, /assets/screens/train.avif 780w" sizes="300px"><img src="/assets/screens/train.webp" width="390" height="844" alt="A trainer’s phone in the middle of a session: Bench Press, two of four sets ticked, rest timer running." loading="lazy" decoding="async"></picture></div><div class="phone"><picture><source type="image/avif" srcset="/assets/screens/gym-480.avif 480w, /assets/screens/gym.avif 780w" sizes="300px"><img src="/assets/screens/gym.webp" width="390" height="844" alt="The owner’s phone: 12 sessions today, 4 done, 2 on the floor now." fetchpriority="high" decoding="async"></picture></div></div></div>
+<div class="month"><svg viewBox="0 0 1441 170" width="1441" height="170" role="img" aria-label="A month of sessions at our demo gym, one bar each: 198 done, 65 missed, 7 still to come.">
+<defs><linearGradient id="lit" gradientUnits="userSpaceOnUse" x1="0" y1="10" x2="0" y2="170"><stop offset="0" class="lit-top"/><stop offset="1" class="lit-foot"/></linearGradient></defs>
+<path class="done" stroke="url(#lit)" d="M3 170V47M8 170V47M23 170V47M38 170V47M43 170V47M48 170V47M53 170V47M67 170V78M77 170V78M87 170V47M92 170V47M97 170V78M102 170V47M112 170V16M122 170V47M127 170V47M146 170V47M156 170V16M161 170V47M166 170V16M171 170V78M176 170V16M185 170V47M190 170V47M195 170V47M200 170V47M205 170V47M210 170V47M220 170V47M235 170V78M240 170V47M245 170V16M250 170V47M255 170V47M269 170V47M274 170V16M279 170V78M284 170V47M289 170V47M294 170V78M299 170V78M304 170V16M309 170V47M323 170V47M328 170V47M333 170V47M338 170V78M343 170V47M348 170V47M353 170V47M368 170V16M373 170V78M382 170V78M387 170V47M392 170V47M402 170V78M412 170V47M417 170V16M422 170V16M427 170V47M432 170V47M437 170V78M446 170V16M456 170V47M461 170V47M466 170V16M476 170V16M481 170V47M486 170V16M500 170V47M505 170V47M510 170V78M515 170V78M520 170V16M525 170V47M530 170V78M535 170V78M544 170V47M564 170V78M569 170V47M574 170V47M579 170V47M584 170V78M589 170V16M594 170V47M604 170V78M609 170V47M614 170V16M623 170V47M628 170V47M633 170V78M638 170V47M643 170V47M653 170V47M658 170V47M677 170V47M692 170V47M697 170V47M702 170V47M707 170V16M722 170V47M727 170V78M732 170V47M741 170V47M746 170V47M751 170V47M756 170V47M761 170V16M771 170V16M776 170V16M781 170V47M786 170V47M791 170V47M796 170V47M810 170V16M815 170V16M820 170V78M825 170V47M830 170V16M845 170V78M850 170V16M855 170V78M860 170V16M874 170V47M879 170V78M884 170V78M894 170V16M899 170V47M904 170V47M918 170V78M923 170V47M928 170V16M933 170V16M938 170V78M958 170V78M963 170V47M968 170V47M978 170V78M983 170V47M988 170V16M1007 170V16M1017 170V47M1027 170V47M1037 170V16M1056 170V47M1066 170V47M1071 170V47M1076 170V78M1086 170V47M1091 170V16M1096 170V16M1101 170V47M1106 170V16M1115 170V16M1135 170V47M1140 170V78M1145 170V16M1150 170V78M1155 170V78M1160 170V47M1165 170V47M1170 170V47M1179 170V47M1184 170V16M1189 170V47M1194 170V47M1199 170V78M1204 170V78M1209 170V16M1214 170V47M1219 170V47M1224 170V47M1229 170V47M1234 170V47M1239 170V47M1248 170V47M1253 170V16M1258 170V16M1268 170V78M1283 170V47M1288 170V78M1297 170V78M1302 170V78M1307 170V47M1312 170V47M1317 170V16M1322 170V47M1327 170V16M1332 170V47M1337 170V47M1342 170V16M1347 170V16M1352 170V47M1372 170V78M1381 170V47M1391 170V78M1396 170V78M1401 170V16"/><path class="missed" d="M13 170V140M18 170V140M28 170V140M33 170V140M58 170V140M72 170V140M82 170V140M107 170V140M117 170V140M136 170V140M141 170V140M151 170V140M215 170V140M225 170V140M230 170V140M264 170V140M314 170V140M358 170V140M363 170V140M397 170V140M407 170V140M451 170V140M471 170V140M491 170V140M549 170V140M554 170V140M559 170V140M599 170V140M648 170V140M663 170V140M672 170V140M682 170V140M687 170V140M712 170V140M717 170V140M766 170V140M805 170V140M835 170V140M840 170V140M865 170V140M889 170V140M913 170V140M943 170V140M948 170V140M953 170V140M973 170V140M997 170V140M1002 170V140M1012 170V140M1022 170V140M1032 170V140M1042 170V140M1051 170V140M1061 170V140M1081 170V140M1120 170V140M1125 170V140M1130 170V140M1263 170V140M1273 170V140M1278 170V140M1357 170V140M1362 170V140M1367 170V140M1386 170V140"/><g class="booked"><rect x="1404.6" y="46" width="2.8" height="127" rx="1.4"/><rect x="1409.6" y="46" width="2.8" height="127" rx="1.4"/><rect x="1414.6" y="77" width="2.8" height="96" rx="1.4"/><rect x="1419.6" y="77" width="2.8" height="96" rx="1.4"/><rect x="1424.6" y="46" width="2.8" height="127" rx="1.4"/><rect x="1429.6" y="46" width="2.8" height="127" rx="1.4"/><rect x="1434.6" y="46" width="2.8" height="127" rx="1.4"/></g>
+<path class="picked" d=""/></svg><div class="month-tip" hidden></div></div></section>
+<div class="wrap month-key"><p><b>One bar, one session.</b> A month at our demo gym: 198 done, 65 missed, 7 still to come. <span class="touch-hint">Touch any of them.</span></p></div>
 
-  <!-- ============ HERO ============ -->
-  <div class="wrap">
-    <div class="hero">
-      <div>
-        <h1 class="hero-h">One app to run<br>your <em>whole gym</em></h1>
+<section class="part" id="leaves"><div class="wrap"><div class="heading"><h2>A trainer leaves. Your members stay.</h2>
+<p class="lead">Usually the notebook goes with the trainer, and the members follow. Here the record belongs to the gym. Hand everyone over, and nobody starts again.</p></div>
+<div class="hand card" data-hand>
+<div class="hand-from"><h3>Sanjay Iyer</h3><p class="soft">Left the gym. <span data-hand-left>5 members still with them.</span></p>
+<ul class="people"><li data-member style="view-transition-name:member-0"><span class="face" aria-hidden="true">GS</span><span><b>Gautam Shetty</b><small>Post-injury rebuild</small></span></li><li data-member style="view-transition-name:member-1"><span class="face" aria-hidden="true">HK</span><span><b>Harish Kannan</b><small>Recomposition</small></span></li><li data-member style="view-transition-name:member-2"><span class="face" aria-hidden="true">IB</span><span><b>Ishita Bose</b><small>General fitness and mobility</small></span></li><li data-member style="view-transition-name:member-3"><span class="face" aria-hidden="true">MV</span><span><b>Megha Varma</b><small>Marathon prep</small></span></li><li data-member style="view-transition-name:member-4"><span class="face" aria-hidden="true">SA</span><span><b>Sameer Ali</b><small>Build lean muscle</small></span></li></ul></div>
+<div class="hand-to"><fieldset class="who"><legend>Who takes over?</legend><div class="who-one"><label class="who-row"><input type="radio" name="hand-to" value="Meera Krishnan" data-count="5" checked><span class="face" aria-hidden="true">MK</span><span><b>Meera Krishnan</b><small><span data-n>5</span> members</small></span><span class="dot" aria-hidden="true"></span></label><ul class="people small-people" data-gets hidden></ul></div><div class="who-one"><label class="who-row"><input type="radio" name="hand-to" value="Divya Ramesh" data-count="6"><span class="face" aria-hidden="true">DR</span><span><b>Divya Ramesh</b><small><span data-n>6</span> members</small></span><span class="dot" aria-hidden="true"></span></label><ul class="people small-people" data-gets hidden></ul></div><div class="who-one"><label class="who-row"><input type="radio" name="hand-to" value="Rohan Pillai" data-count="5"><span class="face" aria-hidden="true">RP</span><span><b>Rohan Pillai</b><small><span data-n>5</span> members</small></span><span class="dot" aria-hidden="true"></span></label><ul class="people small-people" data-gets hidden></ul></div></fieldset>
+<button class="btn go wide" type="button" data-hand-go>Hand over 5 members</button>
+<div class="hand-done" data-hand-done hidden tabindex="-1"><ul class="ticks"><li><svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m4 12.5 5.5 5.5L20 6.5"/></svg><span>40 upcoming sessions moved. Same days, same times.</span></li><li><svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m4 12.5 5.5 5.5L20 6.5"/></svg><span>5 meal plans kept going.</span></li><li><svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m4 12.5 5.5 5.5L20 6.5"/></svg><span>Every past session, note and measurement went along.</span></li><li><svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m4 12.5 5.5 5.5L20 6.5"/></svg><span>Sanjay can no longer open their records.</span></li></ul>
+<button class="more" type="button" data-hand-again><svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 8h15"/><path d="m15 4 4 4-4 4"/><path d="M20 16H5"/><path d="m9 12-4 4 4 4"/></svg>Start again</button></div></div></div>
+<p class="after"><a class="more" href="/for-gyms/#leaving">What happens when a trainer leaves<svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></a></p></div></section>
 
-        <p class="hero-sub">
-          Your trainers plan workouts, track progress and book sessions from
-          their phone. You see everything from yours.
-        </p>
+<section class="floor band evening" aria-labelledby="evening"><div class="wrap evening-top"><h2 id="evening">One evening at the gym</h2><div class="reel-buttons" hidden data-needs-script><button class="round" type="button" data-reel="-1" disabled><span class="sr">Earlier</span><svg class="i" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 4-8 8 8 8"/></svg></button><button class="round" type="button" data-reel="1"><span class="sr">Later</span><svg class="i" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button></div></div>
+<ol class="reel" tabindex="0" role="list" aria-label="One evening at the gym, from 5:30 to 9:45 PM"><li><p class="at"><b>5:30</b> PM</p><h3>Karthik is up first</h3><p class="soft">What’s planned, how long is left and the old shoulder injury, all before Arjun says hello.</p><div class="phone peek" style="--from:0"><picture><source type="image/avif" srcset="/assets/screens/today-480.avif 480w, /assets/screens/today.avif 780w" sizes="300px"><img src="/assets/screens/today.webp" width="390" height="844" alt="Arjun’s home screen: Karthik Nair on the floor now, Push Day, take care of an old right shoulder impingement, with a Start training button." loading="lazy" decoding="async"></picture></div><p class="small">Arjun, trainer</p></li><li><p class="at"><b>5:38</b> PM</p><h3>Two sets down</h3><p class="soft">Last Monday’s weight is already filled in. One tap a set, and the rest timer starts itself.</p><div class="phone peek" style="--from:0"><picture><source type="image/avif" srcset="/assets/screens/train-480.avif 480w, /assets/screens/train.avif 780w" sizes="300px"><img src="/assets/screens/train.webp" width="390" height="844" alt="Session mode on Bench Press: last time 4 by 6 at 67.5 kg, two of four sets ticked, rest timer running." loading="lazy" decoding="async"></picture></div><p class="small">Arjun, trainer</p></li><li><p class="at"><b>6:20</b> PM</p><h3>The whole floor</h3><p class="soft">Twelve sessions today, four done, two on now. Nobody had to be rung up.</p><div class="phone peek" style="--from:0"><picture><source type="image/avif" srcset="/assets/screens/gym-480.avif 480w, /assets/screens/gym.avif 780w" sizes="300px"><img src="/assets/screens/gym.webp" width="390" height="844" alt="The owner’s home screen: 12 sessions today, 4 done, 2 on the floor now, 5 trainers." loading="lazy" decoding="async"></picture></div><p class="small">Kavitha, owner</p></li><li><p class="at"><b>8:15</b> PM</p><h3>Dinner left to tick</h3><p class="soft">Idli and sambar for breakfast, chicken curry for lunch. A plan made of food people actually eat.</p><div class="phone peek" style="--from:0"><picture><source type="image/avif" srcset="/assets/screens/food-480.avif 480w, /assets/screens/food.avif 780w" sizes="300px"><img src="/assets/screens/food.webp" width="390" height="844" alt="Karthik’s food for today: 1487 of 1850 calories, breakfast, lunch and snack ticked, dinner still to eat." loading="lazy" decoding="async"></picture></div><p class="small">Karthik, member</p></li><li><p class="at"><b>8:20</b> PM</p><h3>Getting stronger</h3><p class="soft">Leg press up 5 kg in five sessions. That’s a reason to come back on Monday.</p><div class="phone peek" style="--from:28"><picture><source type="image/avif" srcset="/assets/screens/stronger2-480.avif 480w, /assets/screens/stronger2.avif 780w" sizes="300px"><img src="/assets/screens/stronger2.webp" width="390" height="844" alt="Getting stronger: Leg Press up 5 kg, Barbell Row, Squat, Bench Press and Deadlift up 2.5 kg over the last five sessions." loading="lazy" decoding="async"></picture></div><p class="small">Karthik, member</p></li><li><p class="at"><b>9:45</b> PM</p><h3>Two have gone quiet</h3><p class="soft">Rahul last trained 16 days ago. One tap opens WhatsApp, with the message already written.</p><div class="phone peek" style="--from:32"><picture><source type="image/avif" srcset="/assets/screens/needs-480.avif 480w, /assets/screens/needs.avif 780w" sizes="300px"><img src="/assets/screens/needs.webp" width="390" height="844" alt="Needs you: a trainer has left with 5 members, 4 sessions to mark, 2 members gone quiet with WhatsApp and call buttons." loading="lazy" decoding="async"></picture></div><p class="small">Kavitha, owner</p></li></ol></section>
 
-        <div class="row">
-          <a class="btn btn-primary" href="/demo/">Book a demo</a>
-          <a class="btn btn-secondary" href="/features/">See how it works</a>
-        </div>
+<section class="part"><div class="wrap two halves"><div class="stack"><h2>Log a set. That’s the job.</h2>
+<p class="lead">No forms after the session and no register to copy out. Try the real thing: change the weight, tick the sets, press Finish.</p>
+<p class="soft">Finishing saves what was lifted, marks the session done and puts it on the member’s record, all at once.</p><a class="more" href="/for-trainers/">More for trainers<svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></a></div>
+<div class="train floor" data-train>
+<div class="train-in"><div class="train-top"><b>Karthik Nair</b><span class="soft">Push Day</span></div>
+<div class="bar" aria-hidden="true"><i data-bar></i></div>
+<h3>Bench Press</h3><p class="soft">4 × 6 · 2 min rest</p><p><b>Last time: 4 × 6 at 67.5 kg</b> <span class="soft">Mon 21 Dec</span></p>
+<div class="step big-step" role="group" aria-label="Weight in kilograms"><button type="button" data-kg="-2.5" aria-label="2.5 kilograms less"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h16"/></svg></button><output data-weight>67.5</output><span class="soft">kg</span><button type="button" data-kg="2.5" aria-label="2.5 kilograms more"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v16"/><path d="M4 12h16"/></svg></button></div>
+<p class="train-count"><b>Reps</b><span class="soft" data-count-sets>0 of 4 sets</span></p>
+<ol class="sets"><li><span class="set-n" aria-hidden="true">1</span><div class="step" role="group" aria-label="Reps in set 1"><button type="button" data-rep="-1" aria-label="One less in set 1"><svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h16"/></svg></button><output data-reps>6</output><button type="button" data-rep="1" aria-label="One more in set 1"><svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v16"/><path d="M4 12h16"/></svg></button></div><button class="set-tick" type="button" aria-pressed="false" data-set aria-label="Set 1 done"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m4 12.5 5.5 5.5L20 6.5"/></svg></button></li><li><span class="set-n" aria-hidden="true">2</span><div class="step" role="group" aria-label="Reps in set 2"><button type="button" data-rep="-1" aria-label="One less in set 2"><svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h16"/></svg></button><output data-reps>6</output><button type="button" data-rep="1" aria-label="One more in set 2"><svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v16"/><path d="M4 12h16"/></svg></button></div><button class="set-tick" type="button" aria-pressed="false" data-set aria-label="Set 2 done"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m4 12.5 5.5 5.5L20 6.5"/></svg></button></li><li><span class="set-n" aria-hidden="true">3</span><div class="step" role="group" aria-label="Reps in set 3"><button type="button" data-rep="-1" aria-label="One less in set 3"><svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h16"/></svg></button><output data-reps>6</output><button type="button" data-rep="1" aria-label="One more in set 3"><svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v16"/><path d="M4 12h16"/></svg></button></div><button class="set-tick" type="button" aria-pressed="false" data-set aria-label="Set 3 done"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m4 12.5 5.5 5.5L20 6.5"/></svg></button></li><li><span class="set-n" aria-hidden="true">4</span><div class="step" role="group" aria-label="Reps in set 4"><button type="button" data-rep="-1" aria-label="One less in set 4"><svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h16"/></svg></button><output data-reps>6</output><button type="button" data-rep="1" aria-label="One more in set 4"><svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v16"/><path d="M4 12h16"/></svg></button></div><button class="set-tick" type="button" aria-pressed="false" data-set aria-label="Set 4 done"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m4 12.5 5.5 5.5L20 6.5"/></svg></button></li></ol></div>
+<div class="train-foot"><p class="rest" data-rest hidden><span>Rest <b data-clock>2:00</b></span><button type="button" class="btn soft small" data-skip>Skip</button></p>
+<button class="btn soft wide" type="button" data-finish>Finish</button></div>
+<div class="train-done" data-train-done hidden tabindex="-1"><span class="big-tick"><svg class="i" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m4 12.5 5.5 5.5L20 6.5"/></svg></span><h3>On the record</h3><p data-sum></p><p class="soft">Saved to Karthik’s history and marked done. It’s on Karthik’s phone too.</p><button class="btn soft" type="button" data-again>Do it again</button></div>
+<p class="sr" role="status" data-say></p></div></div></section>
 
-        <ul class="hero-points" aria-label="Free trial">
-          <li>3 months free trial</li>
-          <li>No card required</li>
-          <li>Live in 2 days</li>
-        </ul>
+<section class="who-list" id="who" aria-label="Who it’s for"><div class="wrap"><a href="/for-gyms/"><span class="big">Owners keep it.</span><span class="soft">See the whole gym, and keep every record when a trainer goes.</span><svg class="i" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></a><a href="/for-trainers/"><span class="big">Trainers fill it in.</span><span class="soft">Know who’s next, what they lifted and what to be careful with.</span><svg class="i" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></a><a href="/for-members/"><span class="big">Members watch it grow.</span><span class="soft">Today’s workout, food worth eating, and proof that it’s working.</span><svg class="i" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></a></div></section>
 
-      </div>
+<section class="part"><div class="wrap two phone-first looks"><div class="look-phone"><div class="phone"><picture><source type="image/avif" srcset="/assets/screens/gym-480.avif 480w, /assets/screens/gym.avif 780w" sizes="300px"><img data-look-shot src="/assets/screens/gym.webp" width="390" height="844" alt="The owner’s home screen in the look you picked." loading="lazy" decoding="async"></picture></div></div>
+<div class="stack"><h2>Thirty-five looks. Try one on this page.</h2><p class="lead">Everyone picks their own, on their own phone. Or makes one from any colour.</p>
+<fieldset class="swatches"><legend class="sr">Pick a look for this page</legend><label style="--b:#2A241C;--t:#4D412F;--h:#F3BC45;--s:#FFFFFF;--g:#F8F6F1"><input type="radio" name="look" value="gold" checked><span class="swatch" aria-hidden="true"><i></i></span><b>Gold</b><small>Two-tone</small></label><label style="--b:#FFFFFF;--t:#faefda;--h:#83704D;--s:#FFFFFF;--g:#FFFFFF"><input type="radio" name="look" value="sand"><span class="swatch" aria-hidden="true"><i></i></span><b>Sand</b><small>White</small></label><label style="--b:#12160A;--t:#3E4B08;--h:#D2F52A;--s:#1d1f1c;--g:#0b0d0a"><input type="radio" name="look" value="sprint"><span class="swatch" aria-hidden="true"><i></i></span><b>Sprint</b><small>Dark</small></label><label style="--b:#FFFFFF;--t:#d8f9ee;--h:#9AD8C6;--s:#FFFFFF;--g:#FFFFFF"><input type="radio" name="look" value="mint"><span class="swatch" aria-hidden="true"><i></i></span><b>Mint</b><small>White</small></label><label style="--b:#1C2EB8;--t:#3A50EA;--h:#2B45F0;--s:#FFFFFF;--g:#F3F5FC"><input type="radio" name="look" value="cobalt"><span class="swatch" aria-hidden="true"><i></i></span><b>Cobalt</b><small>Two-tone</small></label><label style="--b:#3B1653;--t:#6D2F92;--h:#8A35B8;--s:#FFFFFF;--g:#F8F4FA"><input type="radio" name="look" value="plum"><span class="swatch" aria-hidden="true"><i></i></span><b>Plum</b><small>Two-tone</small></label><label style="--b:#0C2350;--t:#14479B;--h:#0F62E6;--s:#FFFFFF;--g:#FFFFFF"><input type="radio" name="look" value="court"><span class="swatch" aria-hidden="true"><i></i></span><b>Court</b><small>Two-tone</small></label><p class="swatch-more"><b>+28</b> in the app</p></fieldset></div></div></section>
 
-      <!-- The product, drawn in CSS. There are no app screenshots yet. -->
-      <div class="device-stage" aria-hidden="true">
-        <div class="mock-card stage-float stage-float-tl">
-          <div class="mock-label">This month</div>
-          <div class="mock-value">94%</div>
-          <div class="mock-delta">Sessions attended</div>
-        </div>
+<section class="floor band fixed-gold muscles" id="body"><div class="wrap muscle-grid">
+<div class="muscle-words"><h2>Touch a muscle. See what trains it.</h2><p class="lead">The body from the app, right here. Turn it, touch it, take it apart layer by layer. All 173 exercises in the library are sorted by what they train, and each has a short video that plays through YouTube.</p></div>
+<div class="stage" data-stage data-script="/assets/body.js?v=ef136f6731" data-points="/assets/body/body.bin?v=ad2637782c" data-relief="/assets/body/relief.webp?v=2bbe171eba">
+<picture><source type="image/avif" srcset="/assets/screens/figure-480.avif?v=fd5cce9a4d 640w, /assets/screens/figure.avif?v=3ec999a20e 1040w" sizes="(min-width: 900px) 520px, 90vw"><img src="/assets/screens/figure.webp?v=51cef5132a" width="520" height="720" alt="The app’s 3D body with the chest lit up." loading="lazy" decoding="async"></picture>
+<div class="stage-box" data-box></div>
+<button class="stage-wake" type="button" hidden data-needs-script data-wake><span class="btn soft small"><svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 8h15"/><path d="m15 4 4 4-4 4"/><path d="M20 16H5"/><path d="m9 12-4 4 4 4"/></svg><span data-wake-label>Touch to turn</span></span></button>
+<div class="stage-tools" data-stage-tools hidden><fieldset class="choices tiny"><legend class="sr">How deep to look</legend><label><input type="radio" name="layer" value="0" checked><span>Outer</span></label><label><input type="radio" name="layer" value="1"><span>Middle</span></label><label><input type="radio" name="layer" value="2"><span>Deep</span></label></fieldset><button class="btn soft small" type="button" data-turn><svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 8h15"/><path d="m15 4 4 4-4 4"/><path d="M20 16H5"/><path d="m9 12-4 4 4 4"/></svg>Turn round</button></div></div>
+<div class="muscle-side"><fieldset class="choices" hidden data-needs-script><legend class="sr">Pick a muscle</legend><label><input type="radio" name="muscle" value="chest" checked><span>Chest</span></label><label><input type="radio" name="muscle" value="front_delts"><span>Front delts</span></label><label><input type="radio" name="muscle" value="biceps"><span>Biceps</span></label><label><input type="radio" name="muscle" value="abs"><span>Abs</span></label><label><input type="radio" name="muscle" value="obliques"><span>Obliques</span></label><label><input type="radio" name="muscle" value="quads"><span>Quads</span></label><label><input type="radio" name="muscle" value="lats"><span>Lats</span></label><label><input type="radio" name="muscle" value="triceps"><span>Triceps</span></label><label><input type="radio" name="muscle" value="glutes"><span>Glutes</span></label><label><input type="radio" name="muscle" value="hamstrings"><span>Hamstrings</span></label><label><input type="radio" name="muscle" value="calves"><span>Calves</span></label><label><input type="radio" name="muscle" value="lower_back"><span>Lower back</span></label></fieldset>
+<div class="muscle" aria-live="polite" data-muscle><p class="muscle-name"><b>Chest</b> <span>Pectoralis major</span></p><p>Pushes your arms forward and pulls them across your body.</p><p class="muscle-count"><b>20</b> exercises train it most</p><ul class="muscle-list"><li>Bench Press</li><li>Incline Barbell Bench Press</li><li>Incline Dumbbell Press</li><li>Chest Press Machine</li></ul></div>
+<p class="small">The body is made from <a href="https://lifesciencedb.jp/bp3d/" target="_blank" rel="noopener">BodyParts3D</a>, © The Database Center for Life Science, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC Attribution 4.0 International</a>. We changed its shape, detail and colours.</p></div></div></section>
 
-        <div class="device">
-          <div class="device-screen">
-            <div class="app-head">
-              <div class="app-eyebrow">Tuesday, 4 August</div>
-              <div class="app-title">TODAY &middot; 5 SESSIONS</div>
-            </div>
-            <div class="app-row">
-              <span class="app-time">6:00</span>
-              <span class="app-row-body">
-                <span class="app-row-name">Rahul M.</span>
-                <span class="app-row-sub">Push day &middot; Week 4</span>
-              </span>
-              <span class="app-chip app-chip-done">Done</span>
-            </div>
-            <div class="app-row">
-              <span class="app-time">7:00</span>
-              <span class="app-row-body">
-                <span class="app-row-name">Sneha K.</span>
-                <span class="app-row-sub">Full body &middot; Week 2</span>
-              </span>
-              <span class="app-chip app-chip-done">Done</span>
-            </div>
-            <div class="app-row app-row-live">
-              <span class="app-time">9:00</span>
-              <span class="app-row-body">
-                <span class="app-row-name">Arjun P.</span>
-                <span class="app-row-sub">Leg day &middot; Week 7</span>
-              </span>
-              <span class="app-chip app-chip-now">Now</span>
-            </div>
-            <div class="app-row">
-              <span class="app-time">17:00</span>
-              <span class="app-row-body">
-                <span class="app-row-name">Priya S.</span>
-                <span class="app-row-sub">Pull day &middot; Week 1</span>
-              </span>
-              <span class="app-chip app-chip-next">Later</span>
-            </div>
-            <div class="app-row">
-              <span class="app-time">18:30</span>
-              <span class="app-row-body">
-                <span class="app-row-name">Imran H.</span>
-                <span class="app-row-sub">Full body &middot; Week 9</span>
-              </span>
-              <span class="app-chip app-chip-next">Later</span>
-            </div>
-            <div class="app-tabs">
-              <span class="app-tab app-tab-on"></span>
-              <span class="app-tab"></span>
-              <span class="app-tab"></span>
-              <span class="app-tab"></span>
-            </div>
-          </div>
-        </div>
+<section class="part"><div class="wrap"><div class="heading"><h2>You pay for the gym, not for each member.</h2><p class="lead">Fifty people can join this month and your bill won’t move.</p></div><div class="picker" data-picker>
+<div class="picker-ask"><label for="how-many" class="big">How many trainers?</label><p class="soft">Count everyone who’ll sign in to look after members, admins too.</p>
+<div class="slide" hidden data-needs-script><output class="huge" for="how-many" data-many>4</output><input id="how-many" type="range" min="1" max="11" value="4"><p class="slide-ends soft" aria-hidden="true"><span>1</span><span>More than 10</span></p>
+<label class="tick"><input type="checkbox" data-sites><span>We have more than one location</span></label></div></div>
+<div class="picker-plans" aria-live="polite"><div class="card plan" data-plan="studio"><h3 class="as-h3">Studio</h3><p class="price"><span class="from">From</span> <b>₹999</b> <span>a month</span></p><p class="soft">Up to 2 trainer accounts. Unlimited members.</p><a class="btn go" href="/demo/?trainers=small">Book a demo</a></div><div class="card plan" data-plan="gym"><h3 class="as-h3">Gym</h3><p class="price"><span class="from">From</span> <b>₹2,499</b> <span>a month</span></p><p class="soft">Up to 10 trainer accounts. Unlimited members.</p><a class="btn go" href="/demo/?trainers=gym">Book a demo</a></div><div class="card plan" data-plan="multi"><h3 class="as-h3">Multi site</h3><p class="price"><span class="from">From</span> <b>₹1,999</b> <span>a month for each location</span></p><p class="soft">Unlimited trainer accounts. Unlimited members.</p><a class="btn go" href="/demo/?trainers=multi">Book a demo</a></div>
+<div class="card plan" data-plan="more" hidden><h3 class="as-h3">Let’s talk</h3><p class="price"><b>10+</b></p><p class="soft">More than 10 trainers under one roof. Tell us how you run and we’ll agree a price before you decide anything.</p><a class="btn go" href="/demo/?trainers=large">Book a demo</a></div></div></div><p class="after"><a class="more" href="/pricing/">Compare the plans<svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></a></p></div></section>
 
-        <div class="mock-card stage-float stage-float-br">
-          <div class="mock-label">Arjun P.</div>
-          <div class="mock-value">78<span class="mock-unit">kg</span></div>
-          <div class="mock-delta">14 kg down in 6 months</div>
-          <svg class="mock-chart" viewBox="0 0 240 80" fill="none" aria-hidden="true">
-            <defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="currentColor" stop-opacity="0.3" />
-              <stop offset="100%" stop-color="currentColor" stop-opacity="0" />
-            </linearGradient></defs>
-            <path d="M6 12 L45 22 L84 19 L123 38 L162 50 L201 60 L232 66 L232 80 L6 80 Z" fill="url(#hg)" />
-            <path d="M6 12 L45 22 L84 19 L123 38 L162 50 L201 60 L232 66" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-            <circle cx="232" cy="66" r="4" fill="currentColor" />
-          </svg>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ============ PROBLEM ============ -->
-  <div class="band-line">
-    <div class="wrap band">
-      <div class="center band-head">
-        <div class="kicker">The problem</div>
-        <h2 class="sec-h">Sound familiar?</h2>
-      </div>
-
-      <div class="pains">
-        <div class="pain">
-          "Everything my trainer knows is in his notebook."
-          <span>And it leaves when he does.</span>
-        </div>
-        <div class="pain">
-          "A client asked if she improved. I had nothing to show her."
-          <span>So she cancelled.</span>
-        </div>
-        <div class="pain">
-          "Plans are spread across multiple communication channels."
-          <span>Nobody can find anything.</span>
-        </div>
-        <div class="pain">
-          "Half my day goes on registers and follow ups."
-          <span>Time I should spend on the floor.</span>
-        </div>
-      </div>
-
-      <p class="fix">
-        Fitlytix puts all of it in one place. Client records, plans, sessions
-        and progress live with your gym, not in someone's phone.
-      </p>
-    </div>
-  </div>
-
-  <!-- ============ FEATURES ============ -->
-  <div class="band-line">
-    <div class="wrap band">
-      <div class="center band-head">
-        <div class="kicker">What you get</div>
-        <h2 class="sec-h">What is in the app</h2>
-      </div>
-
-      <div class="feats">
-        <div class="feat">
-          <div class="feat-ico">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <rect x="3" y="4.5" width="18" height="17" rx="2" stroke="currentColor" stroke-width="1.8"/>
-              <path d="M3 9.5H21M8 2.5v3M16 2.5v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <h3>Sessions and attendance</h3>
-          <p>Book sessions and mark who turned up. No more paper registers or arguments about session counts.</p>
-        </div>
-
-        <div class="feat">
-          <div class="feat-ico">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <rect x="2" y="11" width="4" height="2" rx="1" stroke="currentColor" stroke-width="1.8"/>
-              <rect x="18" y="11" width="4" height="2" rx="1" stroke="currentColor" stroke-width="1.8"/>
-              <rect x="6" y="8" width="3" height="8" rx="1.5" stroke="currentColor" stroke-width="1.8"/>
-              <rect x="15" y="8" width="3" height="8" rx="1.5" stroke="currentColor" stroke-width="1.8"/>
-              <rect x="9" y="10" width="6" height="4" rx="1" stroke="currentColor" stroke-width="1.8"/>
-            </svg>
-          </div>
-          <h3>Workout plans</h3>
-          <p>Build a plan once and give it to as many clients as you want. Injuries show on the profile so nothing gets missed.</p>
-        </div>
-
-        <div class="feat">
-          <div class="feat-ico">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M3 17L8 12L12 16L16 10L21 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </div>
-          <h3>Progress tracking</h3>
-          <p>Log weight and measurements. Clients see a chart of how far they have come, which is what keeps them paying.</p>
-        </div>
-
-        <div class="feat">
-          <div class="feat-ico">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.8"/>
-              <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <h3>Client records</h3>
-          <p>Goals, health details, contact numbers and full history in one profile. Any trainer can pick up where another left off.</p>
-        </div>
-
-        <div class="feat">
-          <div class="feat-ico">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M5 20V11M12 20V4M19 20v-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <h3>Reports and leaderboard</h3>
-          <p>See which trainers are busy, who is slipping and which clients are on a streak. A leaderboard keeps members competing.</p>
-        </div>
-
-        <div class="feat">
-          <div class="feat-ico">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <rect x="6" y="2.5" width="12" height="19" rx="2.5" stroke="currentColor" stroke-width="1.8"/>
-              <path d="M10.5 18.5h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <h3>Works on any phone</h3>
-          <p>Android and iPhone. Nothing to install on a computer, no equipment to buy, no training needed.</p>
-        </div>
-      </div>
-
-      <div class="row row-center mt-6">
-        <a class="btn btn-secondary" href="/features/">See every feature</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- ============ WHO IT IS FOR ============ -->
-  <div class="band-line" id="who">
-    <div class="wrap band">
-      <div class="center band-head">
-        <div class="kicker">Who it's for</div>
-        <h2 class="sec-h">Three people, three views</h2>
-        <p class="lede">Owners see the whole gym. Trainers see their own clients. Members see their own plan.</p>
-      </div>
-
-      <div class="who">
-        <div class="who-col">
-          <span class="who-tag">Gym owner</span>
-          <ul>
-            <li>See every trainer and client in one place</li>
-            <li>Add or remove trainer access in seconds</li>
-            <li>Move clients between trainers without losing history</li>
-            <li>Attendance and activity reports</li>
-          </ul>
-        </div>
-        <div class="who-col">
-          <span class="who-tag">Trainer</span>
-          <ul>
-            <li>Today's sessions on the home screen</li>
-            <li>Client history, goals and injuries at hand</li>
-            <li>Reuse plans instead of rewriting them</li>
-            <li>Charts to show clients they are improving</li>
-          </ul>
-        </div>
-        <div class="who-col">
-          <span class="who-tag">Client</span>
-          <ul>
-            <li>Today's workout, exercise by exercise</li>
-            <li>Meal plan and daily targets</li>
-            <li>Upcoming sessions</li>
-            <li>Their own progress over time</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ============ PRICING TEASER ============ -->
-  <div class="band-line">
-    <div class="wrap band">
-      <div class="price-teaser">
-        <div>
-          <div class="kicker">Pricing</div>
-          <h2 class="sec-h">Priced per gym, not per client</h2>
-          <p class="lede">
-            Sign up fifty new members this month and your bill stays the same.
-            No setup fee.
-          </p>
-        </div>
-        <a class="btn btn-primary" href="/pricing/">See pricing</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- ============ FAQ TEASER ============ -->
-  <div class="band-line">
-    <div class="wrap band">
-      <div class="price-teaser">
-        <div>
-          <div class="kicker">Questions</div>
-          <h2 class="sec-h">Got questions before you book?</h2>
-          <p class="lede">
-            Setup, pricing, your data, trainers leaving, what clients see. It is
-            all answered in one place.
-          </p>
-        </div>
-        <div class="row">
-          <a class="btn btn-primary" href="/faq/">Read the FAQ</a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ============ DATA AND SECURITY ============ -->
-  <div class="band-line">
-    <div class="wrap band">
-      <div class="center band-head">
-        <div class="kicker">Your data</div>
-        <h2 class="sec-h">Records stay with the gym</h2>
-      </div>
-
-      <div class="sec">
-        <div class="sec-item">
-          <span class="sec-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <rect x="4" y="10" width="16" height="11" rx="2" stroke="currentColor" stroke-width="1.8"/>
-            <path d="M8 10V7a4 4 0 018 0v3" stroke="currentColor" stroke-width="1.8"/>
-          </svg></span>
-          <h3>You own it</h3>
-          <p>Client records belong to your gym, not to a trainer and not to us.</p>
-        </div>
-        <div class="sec-item">
-          <span class="sec-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M12 3l8 3.5v5c0 4.6-3.3 8.6-8 9.5-4.7-.9-8-4.9-8-9.5v-5L12 3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
-          </svg></span>
-          <h3>Kept private</h3>
-          <p>No other gym can see your clients. We never sell data or use it for ads.</p>
-        </div>
-        <div class="sec-item">
-          <span class="sec-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg></span>
-          <h3>Leave any time</h3>
-          <p>If you leave, we agree a handover of your records before anything is deleted. Members can delete their account from the app or this site.</p>
-        </div>
-      </div>
-
-      <div class="row mt-5">
-        <a class="btn btn-secondary" href="/privacy/">Privacy policy</a>
-        <a class="btn btn-secondary" href="/delete-account/">Delete your account</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- ============ FINAL CTA ============ -->
-  <div class="wrap band">
-    <div class="final">
-      <h2>SEE IT ON<br>A DEMO GYM</h2>
-      <p class="lede center">
-        A walkthrough on a demo gym we have already set up, with realistic data
-        in every screen.
-      </p>
-      <div class="row row-center">
-        <a class="btn btn-primary" href="/demo/">Book a demo</a>
-        <a class="btn btn-secondary" href="/pricing/">See pricing</a>
-      </div>
-      <div class="risk">
-        <span>3 months free</span>
-        <span>No setup fee</span>
-        <span>No card needed</span>
-      </div>
-    </div>
-  </div>
-
+<section class="part tight"><div class="wrap two q-side"><h2>What owners ask us first</h2><div><div class="qs"><details class="q"><summary><span>My trainers aren’t technical. Will they use it?</span><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v16"/><path d="M4 12h16"/></svg></summary><div class="a"><p>If they can use WhatsApp, they can use this. Open the app, see who is next, tap through the workout. We train your team in one short session.</p></div></details><details class="q"><summary><span>Do we have to move everyone at once?</span><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v16"/><path d="M4 12h16"/></svg></summary><div class="a"><p>No. Most gyms start with their trainers and a handful of members, then add the rest over a few weeks. Nothing stops working while you move.</p></div></details><details class="q"><summary><span>Who owns the data?</span><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v16"/><path d="M4 12h16"/></svg></summary><div class="a"><p>Your gym. Member records belong to the gym, not to a trainer and not to us. We store and protect them for you.</p></div></details><details class="q"><summary><span>What happens to our data if we leave?</span><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v16"/><path d="M4 12h16"/></svg></summary><div class="a"><p>It stays yours. We agree a handover of your records with you first. After that the data is normally deleted within 90 days, unless the law requires us to keep something.</p></div></details></div><p class="after"><a class="more" href="/faq/">All questions<svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></a></p></div></div></section>
+<section class="floor end"><div class="wrap"><h2>Put your gym on the record.</h2><p>We’ll show you around a working demo gym on a call, then set up yours. The first 3 months are free.</p>
+<div class="row"><a class="btn go" href="/demo/">Book a demo</a><a class="btn soft" href="https://wa.me/917448474828?text=Hi%20Fitlytix!%20I%27d%20like%20to%20know%20more%20about%20Fitlytix%20for%20my%20gym.%0A%0AGym%20name%3A%20%0ACity%3A%20%0ANumber%20of%20trainers%3A%20" target="_blank" rel="noopener"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20l1.3-4.3A8.5 8.5 0 1 1 8.5 19z"/><path d="M9 7.5c.5-.5 1.2-.4 1.5.2l.7 1.5c.2.4.1.8-.2 1.1l-.5.5c.6 1.2 1.5 2.1 2.7 2.7l.5-.5c.3-.3.7-.4 1.1-.2l1.5.7c.6.3.7 1 .2 1.5-.7.9-1.8 1.2-2.9.8A8.7 8.7 0 0 1 8.2 10.4c-.4-1.1-.1-2.2.8-2.9z" fill="currentColor" stroke="none"/></svg>Ask on WhatsApp</a></div></div></section>
 </main>
-
-<footer class="footer">
-  <div class="footer-inner">
-    <div class="footer-brand">
-      <img src="/assets/logo.png" alt="FITLYTIX" width="53" height="40" />
-      <p class="footer-tagline">One app to run your whole gym.</p>
-    </div>
-    <div>
-      <div class="footer-col-title">Product</div>
-      <ul class="footer-links">
-        <li><a href="/features/">Features</a></li>
-        <li><a href="/pricing/">Pricing</a></li>
-        <li><a href="/for-gyms/">Who it's for</a></li>
-        <li><a href="/demo/">Book a demo</a></li>
-      </ul>
-    </div>
-    <div>
-      <div class="footer-col-title">Help</div>
-      <ul class="footer-links">
-        <li><a href="/support/">Support</a></li>
-        <li><a href="/faq/">FAQ</a></li>
-        <li><a href="https://wa.me/917448474828?text=Hi%20Fitlytix!%20I%27d%20like%20to%20know%20more%20about%20Fitlytix%20for%20my%20gym.%0A%0AGym%20name%3A%20%0ACity%3A%20%0ANumber%20of%20trainers%3A%20" target="_blank" rel="noopener">WhatsApp us</a></li>
-      </ul>
-    </div>
-    <div>
-      <div class="footer-col-title">Legal</div>
-      <ul class="footer-links">
-        <li><a href="/privacy/">Privacy policy</a></li>
-        <li><a href="/terms/">Terms of service</a></li>
-        <li><a href="/delete-account/">Delete account</a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <p class="footer-text">&copy; <span data-year></span> FITLYTIX LABS LLP. All rights reserved.</p>
-    <p class="footer-text">Made for gyms in India.</p>
-  </div>
-</footer>
-
-<script src="/assets/site.js"></script>
-
+<footer class="foot floor" id="site-map"><div class="wrap">
+<div class="foot-line"><svg class="logo" width="53" height="44" viewBox="0 0 644 530" aria-hidden="true"><rect x="0" y="242" width="56" height="120" rx="28"/><rect x="100" y="150" width="56" height="304" rx="28"/><rect x="196" y="178" width="56" height="184" rx="10"/><rect x="292" y="90" width="56" height="272" rx="10"/><rect x="392" y="0" width="56" height="362" rx="10" class="hot"/><rect x="488" y="150" width="56" height="304" rx="28"/><rect x="588" y="242" width="56" height="120" rx="28"/><rect x="100" y="518" width="444" height="12" rx="6" class="hot"/></svg><p>Every rep on the record.</p></div>
+<nav class="foot-links" aria-label="All pages"><div><h2>Fitlytix</h2><ul><li><a href="/for-gyms/">For gym owners</a></li><li><a href="/for-trainers/">For trainers</a></li><li><a href="/for-members/">For members</a></li><li><a href="/features/">Everything it does</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/demo/">Book a demo</a></li></ul></div><div><h2>Help</h2><ul><li><a href="/support/">Support</a></li><li><a href="/faq/">Questions</a></li><li><a href="/sign-in/">Sign in</a></li><li><a href="/forgot-password/">Forgot password</a></li><li><a href="https://wa.me/917448474828?text=Hi%20Fitlytix!%20I%27d%20like%20to%20know%20more%20about%20Fitlytix%20for%20my%20gym.%0A%0AGym%20name%3A%20%0ACity%3A%20%0ANumber%20of%20trainers%3A%20" target="_blank" rel="noopener">WhatsApp us</a></li><li><a href="mailto:support@fitlytix.in">support@fitlytix.in</a></li></ul></div><div><h2>Legal</h2><ul><li><a href="/privacy/">Privacy policy</a></li><li><a href="/terms/">Terms of service</a></li><li><a href="/delete-account/">Delete account</a></li></ul></div></nav>
+<p class="small">© FITLYTIX LABS LLP. Made for gyms in India. The gym and people in our photos of the app are made up.</p>
+</div></footer>
 </body>
 </html>

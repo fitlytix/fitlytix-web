@@ -1,0 +1,34 @@
+{
+  "name": "fitlytix-web",
+  "private": true,
+  "type": "module",
+  "description": "fitlytix.in: the site that sells Fitlytix to gyms, and the pages people reach from its emails.",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "node tools/build.ts",
+    "check": "node tools/build.ts --check",
+    "serve": "node tools/serve.ts --practice",
+    "types": "tsc --noEmit",
+    "lint": "eslint . && html-validate index.html 404.html \"*/index.html\"",
+    "test": "playwright test --project=desktop --project=android",
+    "test:iphone": "playwright test --project=iphone",
+    "verify": "npm run types && npm run lint && npm run check && npm test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@eslint/js": "10.0.1",
+    "@fontsource-variable/encode-sans": "6.0.0",
+    "@playwright/test": "1.66.1",
+    "@supabase/supabase-js": "2.107.0",
+    "@types/node": "26.6.12",
+    "esbuild": "0.28.2",
+    "eslint": "10.17.0",
+    "globals": "17.15.1",
+    "html-validate": "11.30.0",
+    "sharp": "0.35.6",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.77.0"
+  }
+}

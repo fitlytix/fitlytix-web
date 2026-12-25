@@ -1,0 +1,1 @@
+var t=(e,s=document)=>[...s.querySelectorAll(e)];var o=t("[data-status]"),n=new URLSearchParams(location.search).get("status"),a=o.some(e=>e.dataset.status===n)?n:"invalid";for(let e of o)e.hidden=e.dataset.status!==a;

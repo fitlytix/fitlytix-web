@@ -1,277 +1,64 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-IN">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#000000" />
-  <title>Delete your account - FITLYTIX</title>
-  <meta name="description" content="Request deletion of your FITLYTIX account and associated data. No login required." />
-
-  <meta property="og:title" content="Delete your FITLYTIX account" />
-  <meta property="og:description" content="Request deletion of your FITLYTIX account and data." />
-  <meta property="og:url" content="https://fitlytix.in/delete-account/" />
-  <meta property="og:type" content="website" />
-  <meta property="og:image" content="https://fitlytix.in/assets/og-image.png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <link rel="canonical" href="https://fitlytix.in/delete-account/" />
-
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <link rel="icon" href="/favicon.png" type="image/png" sizes="512x512" />
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/styles.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' https://fsbnfvjqndcevygqhxkt.supabase.co; form-action 'self' https://fsbnfvjqndcevygqhxkt.supabase.co; base-uri 'none'; object-src 'none'">
+<title>Delete your account | Fitlytix</title>
+<meta name="description" content="Ask us to delete your FITLYTIX account and its data. No app and no sign-in needed. What is deleted, what is kept, and why.">
+<meta name="theme-color" content="#2A241C">
+<link rel="canonical" href="https://fitlytix.in/delete-account/">
+<meta property="og:site_name" content="Fitlytix">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Delete your account | Fitlytix">
+<meta property="og:description" content="Ask us to delete your FITLYTIX account and its data. No app and no sign-in needed. What is deleted, what is kept, and why.">
+<meta property="og:url" content="https://fitlytix.in/delete-account/">
+<meta property="og:image" content="https://fitlytix.in/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fitlytix. Every rep on the record.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="512x512">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/encode-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=3d7d987139">
+<script type="module" src="/assets/site.js?v=4ade950a83"></script>
+<script type="module" src="/assets/delete-account.js?v=629c5b63f4"></script>
 </head>
-<body class="has-nav">
-
-<!--
-  Google Play requires this page to be publicly reachable without signing in or
-  installing the app, and it must state what is deleted and what is retained.
-  Keep it linked from the footer of every page and from the Play listing.
--->
-
-<a class="skip-link" href="#main">Skip to content</a>
-
-<nav class="nav">
-  <a class="nav-logo" href="/"><img src="/assets/logo-mark.png" alt="FITLYTIX" width="50" height="30" /></a>
-  <div class="nav-links" id="nav-links">
-    <a class="nav-link" href="/features/">Features</a>
-    <a class="nav-link" href="/pricing/">Pricing</a>
-    <a class="nav-link" href="/for-gyms/">Who it's for</a>
-    <a class="nav-link" href="/support/">Support</a>
-    <a class="nav-link" href="/faq/">FAQ</a>
-  </div>
-  <div class="nav-actions">
-    <a class="btn btn-whatsapp btn-sm" href="https://wa.me/917448474828?text=Hi%20Fitlytix!%20I%27d%20like%20to%20know%20more%20about%20Fitlytix%20for%20my%20gym.%0A%0AGym%20name%3A%20%0ACity%3A%20%0ANumber%20of%20trainers%3A%20" target="_blank" rel="noopener" aria-label="Message us on WhatsApp"><svg class="wa-ico" width="16" height="16" aria-hidden="true"><use href="/assets/icons.svg#whatsapp"/></svg><span class="btn-label">WhatsApp</span></a>
-    <a class="btn btn-primary btn-sm" href="/demo/">Book a demo</a>
-  </div>
-  <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
-    <span></span><span></span><span></span>
-  </button>
-</nav>
-
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="/" aria-label="Fitlytix, home"><svg class="logo" width="36" height="30" viewBox="0 0 644 530" aria-hidden="true"><rect x="0" y="242" width="56" height="120" rx="28"/><rect x="100" y="150" width="56" height="304" rx="28"/><rect x="196" y="178" width="56" height="184" rx="10"/><rect x="292" y="90" width="56" height="272" rx="10"/><rect x="392" y="0" width="56" height="362" rx="10" class="hot"/><rect x="488" y="150" width="56" height="304" rx="28"/><rect x="588" y="242" width="56" height="120" rx="28"/><rect x="100" y="518" width="444" height="12" rx="6" class="hot"/></svg><span>Fitlytix</span></a>
+<nav aria-label="Main"><ul><li><a href="/for-gyms/">Owners</a></li><li><a href="/for-trainers/">Trainers</a></li><li><a href="/for-members/">Members</a></li><li><a href="/features/">Features</a></li><li><a href="/pricing/">Pricing</a></li></ul></nav>
+<div class="top-end"><a class="signin" href="/sign-in/">Sign in</a><a class="btn go small" href="/demo/">Book a demo</a><a class="burger" href="#site-map"><svg class="i" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h18"/><path d="M3 12h18"/><path d="M3 17h18"/></svg><span class="sr">Menu</span></a></div>
+</div></header>
+<dialog class="menu" id="menu" aria-label="Menu"><div class="menu-top"><a class="brand" href="/" aria-label="Fitlytix, home"><svg class="logo" width="36" height="30" viewBox="0 0 644 530" aria-hidden="true"><rect x="0" y="242" width="56" height="120" rx="28"/><rect x="100" y="150" width="56" height="304" rx="28"/><rect x="196" y="178" width="56" height="184" rx="10"/><rect x="292" y="90" width="56" height="272" rx="10"/><rect x="392" y="0" width="56" height="362" rx="10" class="hot"/><rect x="488" y="150" width="56" height="304" rx="28"/><rect x="588" y="242" width="56" height="120" rx="28"/><rect x="100" y="518" width="444" height="12" rx="6" class="hot"/></svg><span>Fitlytix</span></a><button class="round" type="button" data-close><span class="sr">Close menu</span><svg class="i" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 5 14 14"/><path d="M19 5 5 19"/></svg></button></div>
+<ul class="menu-big"><li><a href="/for-gyms/">Owners</a></li><li><a href="/for-trainers/">Trainers</a></li><li><a href="/for-members/">Members</a></li><li><a href="/features/">Features</a></li><li><a href="/pricing/">Pricing</a></li></ul>
+<ul class="menu-small"><li><a href="/demo/">Book a demo</a></li><li><a href="/sign-in/">Sign in</a></li><li><a href="/support/">Support</a></li><li><a href="/faq/">Questions</a></li></ul></dialog>
 <main id="main">
-  <header class="page-header">
-    <h1 class="page-title">Delete your account</h1>
-    <p class="page-meta">Applies to the FITLYTIX app and fitlytix.in</p>
-  </header>
-
-  <div class="section section-tight">
-    <div class="prose">
-
-      <p>
-        You can ask us to delete your FITLYTIX account at any time, from the app
-        or from this page. What happens depends on your role at the gym.
-      </p>
-
-      <h2>In the app</h2>
-      <ul>
-        <li><strong>Members:</strong> open <strong>My Profile</strong> and tap <strong>Delete Account</strong>. Pick the gyms you are leaving, then confirm from the email we send you.</li>
-        <li><strong>Trainers:</strong> open your profile and tap <strong>Delete Account</strong>, then pick the gym. Your access ends straight away and the gym is told.</li>
-        <li><strong>Gym owners and admins:</strong> email us. A gym cannot be left without an admin, so we handle this with you directly.</li>
-      </ul>
-
-      <h2>On this page</h2>
-      <p>
-        No app or login needed. Enter the email on your account and we will send
-        you a list of every gym and role on it, with a link for each. Nothing
-        changes until you open one and confirm. Links last seven days.
-      </p>
-
-      <form id="deletion-form" class="card form-narrow mb-5">
-        <div class="field">
-          <label class="field-label" for="email">Email on your account</label>
-          <input class="input" type="email" id="email" inputmode="email"
-                 autocomplete="email" placeholder="you@example.com" required />
-        </div>
-
-        <div class="alert alert-error" id="form-error" role="alert" hidden></div>
-
-        <button class="btn btn-primary btn-block" type="submit" id="del-submit">
-          <span class="btn-spinner"></span>
-          <span id="del-submit-text">Send deletion request</span>
-        </button>
-        <p class="field-hint">
-          The email proves the account is yours. Nothing is removed before you
-          open a link in it and confirm.
-        </p>
-      </form>
-
-      <div id="del-sent" class="card form-narrow text-center mb-5" hidden>
-        <div class="result-icon result-icon-success">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <rect x="2.5" y="5" width="19" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/>
-            <path d="M3 6.5L12 13L21 6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </div>
-        <h2 class="mt-0">Check your email</h2>
-        <p class="card-desc">
-          If <strong id="del-sent-email" class="text-accent"></strong> has an
-          account, a confirmation email is on its way. If you do nothing, your
-          account stays exactly as it is.
-        </p>
-      </div>
-
-      <h2>What happens to your data</h2>
-
-      <h3>Members</h3>
-      <p>Your account at the gyms you pick is deleted, including:</p>
-      <ul>
-        <li>Your name, email address and phone number</li>
-        <li>Your profile, goals, fitness level and injury notes</li>
-        <li>Body metrics and progress history</li>
-        <li>Workout and meal plans assigned to you</li>
-        <li>Your login, once no other gym account is left on it</li>
-      </ul>
-
-      <h3>Trainers</h3>
-      <p>
-        Your access to that gym ends. The gym keeps its record of the sessions you
-        ran and the clients you looked after, because that is its own business
-        record. If it is your only gym, your login is closed and your contact
-        details are erased too. For full erasure, email us.
-      </p>
-
-      <h3>What stays, and why</h3>
-      <ul>
-        <li><strong>Sessions that took place</strong>, with your name removed. They are the gym's attendance record and can no longer be traced to you.</li>
-        <li><strong>A note that the request was completed</strong>, with your email removed, as proof it was honoured.</li>
-        <li><strong>Backups:</strong> deleted data stays in our database provider's backups until they expire on its rolling cycle. It is never restored into the app.</li>
-      </ul>
-      <p>Accounts at other gyms on the same email are not touched unless you pick them too.</p>
-
-      <div class="alert alert-warning">
-        <strong>Deletion is permanent.</strong> Once you confirm, we cannot
-        restore your account, history or plans.
-      </div>
-
-      <h2>Questions</h2>
-      <p>
-        Email <a href="mailto:support@fitlytix.in">support@fitlytix.in</a> or read
-        the <a href="/privacy/">privacy policy</a>.
-      </p>
-
-    </div>
-  </div>
+<section class="floor open"><div class="wrap"><div class="two demo-top"><div><h1>Delete your account.</h1><p class="lead">For the FITLYTIX app and fitlytix.in. You don’t need the app or your password, only the email on your account.</p>
+<ol class="job-steps"><li><span>Enter your email here</span></li><li><span>We email you every gym and role on it, with a link for each</span></li><li><span>Open a link and confirm. Until you do, nothing changes</span></li></ol></div>
+<div class="card"><div data-form><h2 class="sr">Ask us to delete it</h2><noscript><p class="note bad">This page needs JavaScript. Turn it on, or write to support@fitlytix.in.</p></noscript><form class="form" id="deletion" novalidate><div class="field"><label for="email">Email on your account</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required aria-describedby="email-hint email-error"><p class="hint" id="email-hint">The email proves the account is yours. The links in it last seven days.</p><p class="wrong" id="email-error" hidden></p></div><p class="note bad" id="problem" role="alert" hidden></p><button class="btn go wide" type="submit" id="send"><span class="spin" aria-hidden="true"></span><span class="label">Send me the links</span></button></form></div>
+<div class="sent" data-sent hidden tabindex="-1"><span class="big-tick wait"><svg class="i" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h18v14H3z"/><path d="m3.5 6 8.5 7 8.5-7"/></svg></span><h2>Check your email.</h2><p class="lead">If <b data-email></b> has an account, the links are on their way. If you do nothing, your account stays exactly as it is.</p></div></div></div></div></section>
+<section class="part tight"><div class="wrap two side"><h2 class="stick">Or from the app</h2><div class="lines">
+<div><h3>Members</h3><p>Open your profile and choose <b>Delete account</b>. Pick the gyms you’re leaving, then confirm from the email we send you.</p></div>
+<div><h3>Trainers</h3><p>Open your profile, choose to leave a gym or delete your account, and pick the gym. Your access ends straight away and the gym is told.</p></div>
+<div><h3>Gym owners and admins</h3><p>Ask us from your profile or <a href="mailto:support@fitlytix.in">by email</a>. A gym can’t be left without an admin, so we sort it out with you directly.</p></div></div></div></section>
+<section class="part tight"><div class="wrap two side"><h2 class="stick">What gets deleted</h2><div class="lines">
+<div><h3>If you’re a member</h3><p>Your account at the gyms you pick, with your name, email and phone number, your profile, goals, fitness level and injury notes, your body measurements and progress, and the workouts and meal plans you were given. Your login goes too, once no other gym is left on it.</p></div>
+<div><h3>If you’re a trainer</h3><p>Your access to that gym ends. The gym keeps its record of the sessions you ran and the clients you looked after, because that’s its own business record. If it’s your only gym, your login is closed and your contact details are erased too. For full erasure, email us.</p></div></div></div></section>
+<section class="part tight"><div class="wrap two side"><h2 class="stick">What stays, and why</h2><div class="lines">
+<div><h3>Sessions that took place</h3><p>With your name removed. They’re the gym’s attendance record and can’t be traced back to you.</p></div>
+<div><h3>A note that we did it</h3><p>With your email removed, as proof that your request was honoured.</p></div>
+<div><h3>Backups, for a while</h3><p>Deleted data stays in our database provider’s backups until they expire on their normal cycle. It’s never restored into the app.</p></div>
+<div><h3>Your other gyms</h3><p>Accounts at other gyms on the same email aren’t touched unless you pick them too.</p></div></div></div></section>
+<section class="part tight"><div class="wrap narrow"><p class="note bad">Deleting is permanent. Once you confirm, we can’t bring back your account, history or plans. If you want a copy, <a href="/support/#data">ask for it first</a>.</p><p class="after soft">Questions? Email <a href="mailto:support@fitlytix.in">support@fitlytix.in</a> or read the <a href="/privacy/">privacy policy</a>.</p></div></section>
 </main>
-
-<footer class="footer">
-  <div class="footer-inner">
-    <div class="footer-brand">
-      <img src="/assets/logo.png" alt="FITLYTIX" width="53" height="40" />
-      <p class="footer-tagline">One app to run your whole gym.</p>
-    </div>
-    <div>
-      <div class="footer-col-title">Product</div>
-      <ul class="footer-links">
-        <li><a href="/features/">Features</a></li>
-        <li><a href="/pricing/">Pricing</a></li>
-        <li><a href="/for-gyms/">Who it's for</a></li>
-        <li><a href="/demo/">Book a demo</a></li>
-      </ul>
-    </div>
-    <div>
-      <div class="footer-col-title">Help</div>
-      <ul class="footer-links">
-        <li><a href="/support/">Support</a></li>
-        <li><a href="/faq/">FAQ</a></li>
-        <li><a href="https://wa.me/917448474828?text=Hi%20Fitlytix!%20I%27d%20like%20to%20know%20more%20about%20Fitlytix%20for%20my%20gym.%0A%0AGym%20name%3A%20%0ACity%3A%20%0ANumber%20of%20trainers%3A%20" target="_blank" rel="noopener">WhatsApp us</a></li>
-      </ul>
-    </div>
-    <div>
-      <div class="footer-col-title">Legal</div>
-      <ul class="footer-links">
-        <li><a href="/privacy/">Privacy policy</a></li>
-        <li><a href="/terms/">Terms of service</a></li>
-        <li><a href="/delete-account/">Delete account</a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <p class="footer-text">&copy; <span data-year></span> FITLYTIX LABS LLP. All rights reserved.</p>
-    <p class="footer-text">Made for gyms in India.</p>
-  </div>
-</footer>
-
-<!-- Pinned to the version the app uses. Changing it means updating the integrity hash too. -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.107.0/dist/umd/supabase.js" integrity="sha384-CQbEv3UOeYwlaBLdPF5KqEagCP39Q1KpvJC6Gwa3UGjZAwMvpA+0TFxSSnrgb4MX" crossorigin="anonymous"></script>
-<script src="/assets/config.js"></script>
-<script src="/assets/auth.js"></script>
-<script src="/assets/site.js"></script>
-<script>
-// Writes an unconfirmed row to deletion_requests (schema in the app repo).
-// Nothing is deleted here: the confirmation email is what proves ownership.
-(function () {
-  'use strict';
-
-  var supportEmail = window.FITLYTIX.site.supportEmail;
-
-  var form = document.getElementById('deletion-form');
-  var errorBox = document.getElementById('form-error');
-  var button = document.getElementById('del-submit');
-  var label = document.getElementById('del-submit-text');
-
-  function fail(message) {
-    errorBox.innerHTML = message;
-    errorBox.hidden = false;
-    button.disabled = false;
-    button.classList.remove('is-loading');
-    label.textContent = 'Send deletion request';
-    errorBox.scrollIntoView({ block: 'center', behavior: 'smooth' });
-  }
-
-  form.addEventListener('submit', async function (event) {
-    event.preventDefault();
-    errorBox.hidden = true;
-
-    var email = document.getElementById('email').value.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      return fail('Enter the email address on your account.');
-    }
-
-    button.disabled = true;
-    button.classList.add('is-loading');
-    label.textContent = 'Sending';
-
-    // publicClient, not client: the shared client persists sessions, so a
-    // visitor who has ever followed a Supabase email link on this domain
-    // would send a stale user token here and get a 401 instead of a request.
-    var response = await FitlytixAuth.publicClient
-      .from(window.FITLYTIX.deletionTable)
-      .insert({
-        email: email,
-        // Fixed, as the app's Delete Account screen sends it. Which gyms and
-        // roles sit behind this address is not something the page can know or
-        // the visitor should have to type: the address is the only thing that
-        // has been proved, so the rest is resolved server side and confirmed
-        // from the email.
-        scope: 'account',
-      });
-
-    if (response.error) {
-      // Log the raw error, otherwise this failure is undiagnosable: every
-      // cause looks identical from the visitor's side of the form.
-      console.error('Deletion request failed', response.status, response.error);
-
-      var blocked = !navigator.onLine ||
-        /failed to fetch|networkerror|load failed/i.test(response.error.message || '');
-
-      return fail(blocked
-        ? 'We could not reach our server. Check your connection, and any ad blocker or VPN, then try again. If it keeps failing, email us at <strong>' +
-          supportEmail + '</strong>.'
-        : 'We could not send that just now. Please email us at <strong>' +
-          supportEmail + '</strong> and we will handle it by hand.');
-    }
-
-    document.getElementById('del-sent-email').textContent = email;
-    form.hidden = true;
-    document.getElementById('del-sent').hidden = false;
-  });
-})();
-</script>
-
+<footer class="foot floor" id="site-map"><div class="wrap">
+<div class="foot-line"><svg class="logo" width="53" height="44" viewBox="0 0 644 530" aria-hidden="true"><rect x="0" y="242" width="56" height="120" rx="28"/><rect x="100" y="150" width="56" height="304" rx="28"/><rect x="196" y="178" width="56" height="184" rx="10"/><rect x="292" y="90" width="56" height="272" rx="10"/><rect x="392" y="0" width="56" height="362" rx="10" class="hot"/><rect x="488" y="150" width="56" height="304" rx="28"/><rect x="588" y="242" width="56" height="120" rx="28"/><rect x="100" y="518" width="444" height="12" rx="6" class="hot"/></svg><p>Every rep on the record.</p></div>
+<nav class="foot-links" aria-label="All pages"><div><h2>Fitlytix</h2><ul><li><a href="/for-gyms/">For gym owners</a></li><li><a href="/for-trainers/">For trainers</a></li><li><a href="/for-members/">For members</a></li><li><a href="/features/">Everything it does</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/demo/">Book a demo</a></li></ul></div><div><h2>Help</h2><ul><li><a href="/support/">Support</a></li><li><a href="/faq/">Questions</a></li><li><a href="/sign-in/">Sign in</a></li><li><a href="/forgot-password/">Forgot password</a></li><li><a href="https://wa.me/917448474828?text=Hi%20Fitlytix!%20I%27d%20like%20to%20know%20more%20about%20Fitlytix%20for%20my%20gym.%0A%0AGym%20name%3A%20%0ACity%3A%20%0ANumber%20of%20trainers%3A%20" target="_blank" rel="noopener">WhatsApp us</a></li><li><a href="mailto:support@fitlytix.in">support@fitlytix.in</a></li></ul></div><div><h2>Legal</h2><ul><li><a href="/privacy/">Privacy policy</a></li><li><a href="/terms/">Terms of service</a></li><li><a href="/delete-account/">Delete account</a></li></ul></div></nav>
+<p class="small">© FITLYTIX LABS LLP. Made for gyms in India. The gym and people in our photos of the app are made up.</p>
+</div></footer>
 </body>
 </html>

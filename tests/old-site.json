@@ -1,0 +1,379 @@
+{
+  "trainer opens an invite": {
+    "calls": [
+      {
+        "method": "POST",
+        "path": "/auth/v1/verify",
+        "body": {
+          "token_hash": "pkce_0f3b6a1c9d",
+          "type": "invite",
+          "gotrue_meta_security": {}
+        },
+        "as": "visitor"
+      },
+      {
+        "method": "GET",
+        "path": "/rest/v1/gyms?select=name&id=eq.7d0c1c52-6a0f-4a53-9d3e-0d9f5b1f7a11",
+        "body": null,
+        "as": "signed in"
+      },
+      {
+        "method": "PUT",
+        "path": "/auth/v1/user",
+        "body": {
+          "password": "better2026",
+          "code_challenge": null,
+          "code_challenge_method": null
+        },
+        "as": "signed in"
+      },
+      {
+        "method": "PATCH",
+        "path": "/rest/v1/trainer_invites?email=eq.trainer%40example.com",
+        "body": {
+          "status": "accepted"
+        },
+        "as": "signed in"
+      },
+      {
+        "method": "POST",
+        "path": "/auth/v1/logout?scope=local",
+        "body": null,
+        "as": "signed in"
+      }
+    ],
+    "endsAt": "/welcome/"
+  },
+  "member opens an invite": {
+    "calls": [
+      {
+        "method": "POST",
+        "path": "/auth/v1/verify",
+        "body": {
+          "token_hash": "pkce_0f3b6a1c9d",
+          "type": "invite",
+          "gotrue_meta_security": {}
+        },
+        "as": "visitor"
+      },
+      {
+        "method": "GET",
+        "path": "/rest/v1/gyms?select=name&id=eq.7d0c1c52-6a0f-4a53-9d3e-0d9f5b1f7a11",
+        "body": null,
+        "as": "signed in"
+      },
+      {
+        "method": "PUT",
+        "path": "/auth/v1/user",
+        "body": {
+          "password": "better2026",
+          "code_challenge": null,
+          "code_challenge_method": null
+        },
+        "as": "signed in"
+      },
+      {
+        "method": "POST",
+        "path": "/auth/v1/logout?scope=local",
+        "body": null,
+        "as": "signed in"
+      }
+    ],
+    "endsAt": "/welcome/"
+  },
+  "somebody opens a reset": {
+    "calls": [
+      {
+        "method": "POST",
+        "path": "/auth/v1/verify",
+        "body": {
+          "token_hash": "pkce_0f3b6a1c9d",
+          "type": "recovery",
+          "gotrue_meta_security": {}
+        },
+        "as": "visitor"
+      },
+      {
+        "method": "GET",
+        "path": "/rest/v1/gyms?select=name&id=eq.7d0c1c52-6a0f-4a53-9d3e-0d9f5b1f7a11",
+        "body": null,
+        "as": "signed in"
+      },
+      {
+        "method": "PUT",
+        "path": "/auth/v1/user",
+        "body": {
+          "password": "better2026",
+          "code_challenge": null,
+          "code_challenge_method": null
+        },
+        "as": "signed in"
+      },
+      {
+        "method": "POST",
+        "path": "/auth/v1/logout?scope=local",
+        "body": null,
+        "as": "signed in"
+      }
+    ],
+    "endsAt": "/welcome/"
+  },
+  "trainer opens an older invite": {
+    "calls": [
+      {
+        "method": "GET",
+        "path": "/auth/v1/user",
+        "body": null,
+        "as": "signed in"
+      },
+      {
+        "method": "GET",
+        "path": "/auth/v1/user",
+        "body": null,
+        "as": "signed in"
+      },
+      {
+        "method": "GET",
+        "path": "/rest/v1/gyms?select=name&id=eq.7d0c1c52-6a0f-4a53-9d3e-0d9f5b1f7a11",
+        "body": null,
+        "as": "signed in"
+      },
+      {
+        "method": "PUT",
+        "path": "/auth/v1/user",
+        "body": {
+          "password": "better2026",
+          "code_challenge": null,
+          "code_challenge_method": null
+        },
+        "as": "signed in"
+      },
+      {
+        "method": "PATCH",
+        "path": "/rest/v1/trainer_invites?email=eq.trainer%40example.com",
+        "body": {
+          "status": "accepted"
+        },
+        "as": "signed in"
+      },
+      {
+        "method": "POST",
+        "path": "/auth/v1/logout?scope=local",
+        "body": null,
+        "as": "signed in"
+      }
+    ],
+    "endsAt": "/welcome/"
+  },
+  "member opens an older invite": {
+    "calls": [
+      {
+        "method": "GET",
+        "path": "/auth/v1/user",
+        "body": null,
+        "as": "signed in"
+      },
+      {
+        "method": "GET",
+        "path": "/auth/v1/user",
+        "body": null,
+        "as": "signed in"
+      },
+      {
+        "method": "GET",
+        "path": "/rest/v1/gyms?select=name&id=eq.7d0c1c52-6a0f-4a53-9d3e-0d9f5b1f7a11",
+        "body": null,
+        "as": "signed in"
+      },
+      {
+        "method": "PUT",
+        "path": "/auth/v1/user",
+        "body": {
+          "password": "better2026",
+          "code_challenge": null,
+          "code_challenge_method": null
+        },
+        "as": "signed in"
+      },
+      {
+        "method": "POST",
+        "path": "/auth/v1/logout?scope=local",
+        "body": null,
+        "as": "signed in"
+      }
+    ],
+    "endsAt": "/welcome/"
+  },
+  "somebody opens an older reset": {
+    "calls": [
+      {
+        "method": "GET",
+        "path": "/auth/v1/user",
+        "body": null,
+        "as": "signed in"
+      },
+      {
+        "method": "GET",
+        "path": "/auth/v1/user",
+        "body": null,
+        "as": "signed in"
+      },
+      {
+        "method": "GET",
+        "path": "/rest/v1/gyms?select=name&id=eq.7d0c1c52-6a0f-4a53-9d3e-0d9f5b1f7a11",
+        "body": null,
+        "as": "signed in"
+      },
+      {
+        "method": "PUT",
+        "path": "/auth/v1/user",
+        "body": {
+          "password": "better2026",
+          "code_challenge": null,
+          "code_challenge_method": null
+        },
+        "as": "signed in"
+      },
+      {
+        "method": "POST",
+        "path": "/auth/v1/logout?scope=local",
+        "body": null,
+        "as": "signed in"
+      }
+    ],
+    "endsAt": "/welcome/"
+  },
+  "trainer refreshes halfway": {
+    "calls": [
+      {
+        "method": "POST",
+        "path": "/auth/v1/verify",
+        "body": {
+          "token_hash": "pkce_0f3b6a1c9d",
+          "type": "invite",
+          "gotrue_meta_security": {}
+        },
+        "as": "visitor"
+      },
+      {
+        "method": "GET",
+        "path": "/rest/v1/gyms?select=name&id=eq.7d0c1c52-6a0f-4a53-9d3e-0d9f5b1f7a11",
+        "body": null,
+        "as": "signed in"
+      },
+      {
+        "method": "GET",
+        "path": "/rest/v1/gyms?select=name&id=eq.7d0c1c52-6a0f-4a53-9d3e-0d9f5b1f7a11",
+        "body": null,
+        "as": "signed in"
+      },
+      {
+        "method": "PUT",
+        "path": "/auth/v1/user",
+        "body": {
+          "password": "better2026",
+          "code_challenge": null,
+          "code_challenge_method": null
+        },
+        "as": "signed in"
+      },
+      {
+        "method": "PATCH",
+        "path": "/rest/v1/trainer_invites?email=eq.trainer%40example.com",
+        "body": {
+          "status": "accepted"
+        },
+        "as": "signed in"
+      },
+      {
+        "method": "POST",
+        "path": "/auth/v1/logout?scope=local",
+        "body": null,
+        "as": "signed in"
+      }
+    ],
+    "endsAt": "/welcome/"
+  },
+  "somebody asks for a new link": {
+    "calls": [
+      {
+        "method": "POST",
+        "path": "/auth/v1/recover?redirect_to=https%3A%2F%2Ffitlytix.in%2Fwelcome%2F",
+        "body": {
+          "email": "member@example.com",
+          "code_challenge": null,
+          "code_challenge_method": null,
+          "gotrue_meta_security": {}
+        },
+        "as": "visitor"
+      }
+    ],
+    "endsAt": "/forgot-password/"
+  },
+  "an owner books a demo": {
+    "calls": [
+      {
+        "method": "POST",
+        "path": "/rest/v1/demo_requests",
+        "body": {
+          "gym": "Apex Strength Club",
+          "name": "Kavitha R",
+          "email": "owner@example.com",
+          "phone": "98765 43210",
+          "city": "Chennai",
+          "trainers": "6 to 10",
+          "message": "We use a register today."
+        },
+        "as": "visitor"
+      }
+    ],
+    "endsAt": "/demo/"
+  },
+  "an owner leaves out what they can": {
+    "calls": [
+      {
+        "method": "POST",
+        "path": "/rest/v1/demo_requests",
+        "body": {
+          "gym": "Apex",
+          "name": "K",
+          "email": "owner@example.com",
+          "phone": "+91 98765-43210",
+          "city": "",
+          "trainers": "More than one location",
+          "message": ""
+        },
+        "as": "visitor"
+      }
+    ],
+    "endsAt": "/demo/?trainers=multi"
+  },
+  "somebody asks for deletion": {
+    "calls": [
+      {
+        "method": "POST",
+        "path": "/rest/v1/deletion_requests",
+        "body": {
+          "email": "member@example.com",
+          "scope": "account"
+        },
+        "as": "visitor"
+      }
+    ],
+    "endsAt": "/delete-account/"
+  },
+  "somebody confirms deletion": {
+    "calls": [
+      {
+        "method": "POST",
+        "path": "/functions/v1/confirm-deletion",
+        "body": {
+          "token": "3f0e7a52-1c1f-4a83-9b0a-6b1b8c0c9f10",
+          "pick": "c:42"
+        },
+        "as": "nobody"
+      }
+    ],
+    "endsAt": "https://fsbnfvjqndcevygqhxkt.supabase.co/functions/v1/confirm-deletion"
+  }
+}

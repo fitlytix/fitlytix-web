@@ -1,0 +1,35 @@
+{
+  "extends": [
+    "html-validate:recommended"
+  ],
+  "rules": {
+    "doctype-style": "off",
+    "attribute-boolean-style": [
+      "error",
+      {
+        "style": "omit"
+      }
+    ],
+    "attribute-empty-style": "off",
+    "long-title": "off",
+    "no-inline-style": "off",
+    "no-trailing-whitespace": "off",
+    "require-sri": "off",
+    "void-style": [
+      "error",
+      {
+        "style": "omit"
+      }
+    ],
+    "wcag/h30": "error",
+    "wcag/h37": "error",
+    "no-redundant-role": [
+      "error",
+      {
+        "exclude": [
+          "list"
+        ]
+      }
+    ]
+  }
+}
