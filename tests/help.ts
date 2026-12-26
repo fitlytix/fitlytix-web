@@ -20,6 +20,7 @@ export const seeAll = async (page: Page): Promise<void> => {
 };
 /** What stops somebody using the page, or one part of it: WCAG 2.2 AA and what axe recommends on top, or only the rules you name. */
 export const breaks = async (page: Page, inside?: string, only?: string[]): Promise<string[]> => {
+  await page.waitForFunction(() => !document.documentElement.classList.contains('fresh')); // all of it is there (src/client/site.ts)
   const axe = new AxeBuilder({ page });
   if (only) axe.withRules(only);
   else axe.withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']);

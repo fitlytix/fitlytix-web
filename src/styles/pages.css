@@ -170,7 +170,7 @@ td .i { display: inline-block; vertical-align: -3px; margin-right: 6px; color: v
 .job-main { display: grid; grid-template-rows: auto 1fr auto; padding: 14px var(--gut) 22px; width: min(100%, 580px); margin-inline: auto; }
 .job-main > .brand { justify-self: start; }
 .job-box { align-self: center; padding-block: 28px; }
-.job h1 { font-size: clamp(2.1rem, 9vw, 3rem); line-height: 1.02; }
+.job h1 { font-size: clamp(1.85rem, 8.7vw, 3rem); line-height: 1.02; }
 .job h1 + p { margin-top: 14px; color: var(--text2); font-size: 1.12rem; }
 .job .scene { width: min(100%, 320px); margin: -10px auto 6px; }
 .job-box .form, .job-box .note, .job-box .btn.wide { margin-top: 24px; }
@@ -207,5 +207,6 @@ td .i { display: inline-block; vertical-align: -3px; margin-right: 6px; color: v
 .small .more { min-height: 0; font-size: inherit; }
 .lost .wrap > div { display: grid; justify-items: center; text-align: center; }
 .lost .scene { width: min(86%, 400px); margin-top: -20px; }
-.lost .open-words h1, .lost h1 { max-width: 14ch; }
+.lost .open-words h1, .lost h1 { max-width: 10.91em; }
+@media (max-width: 480px) { .lost h1 { font-size: 11.2vw; } }
 .lost .row { justify-content: center; }

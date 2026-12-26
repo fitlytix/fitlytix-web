@@ -72,7 +72,8 @@ No page names a colour. Everything asks for a role (page, floor, accent, text), 
 works out for itself. Every page is tested for contrast in every look.
 
 **Type.** Encode Sans, the app's typeface, as one variable font. Headlines are its widest, heaviest cut. Reading text is its normal
-width. One family, two voices.
+width. One family, two voices. Until it has arrived, a font the phone already has stands in, set to the same width, so nobody loses their
+place.
 
 **Shape.** Big soft cards. Buttons 54px tall, 44px where space is tight. Lines between the rows of a list, instead of a box round each.
 

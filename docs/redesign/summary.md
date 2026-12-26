@@ -41,7 +41,9 @@ database on this computer, so no form, invite or password there touches the live
 4. **The deletion page was hard to follow.** Three steps, then what goes and what stays.
 5. **Error messages** say what happened and what to do next, in everyday words.
 6. **Small phones.** On the narrowest ones (320 pixels) the button at the top broke onto two lines, and so did a few others. Everything fits now.
-7. **Speed.** A slow phone used to work out the whole page before showing any of it. It shows the top first now, and does the rest in small steps.
+7. **Slow phones and connections.** A slow phone used to work out the whole page before showing any of it. It shows the top first now, and
+   does the rest in small steps. And on the trainers, members and demo pages the headline used to grow by a line when the font arrived, and
+   pushed everything down. It stays where it is now.
 8. **The three emails and the picture beside a shared link** have the new look and new words too.
 
 ## Speed
@@ -53,7 +55,7 @@ site that is live today.
 |---|---|---|---|---|
 | Home | 1.27 s | 1.11 s | 271 KB | 480 KB |
 | Pricing | 1.09 s | 1.10 s | 65 KB | 105 KB |
-| Invite | 0.79 s | 0.84 s | 114 KB | 140 KB |
+| Invite | 0.79 s | 0.84 s | 114 KB | 141 KB |
 
 The front page downloads more, because of its real photos and the 3D gym. More than two thirds of that comes once the page is already there,
 so nobody waits for it, and nothing jumps when it arrives. It does keep a slow phone busy for about a quarter of a second longer in all,
@@ -66,7 +68,8 @@ Every photo exists in five colours, so the pictures take 10 MB in the folder whe
 1. **One promise: "Be the gym nobody quits."** Owners don't want an app. They want members who stay.
 2. **No bars, charts or dashboards of our own.** Where the site shows a chart, it is a photo of the app's.
 3. **The gym stays a still picture where it can't move smoothly and look sharp:** older phones, computers without a graphics card, people who
-   save data. People who ask for less motion get the gym without the movement.
+   save data. People who ask for less motion get the gym without the movement. If everything is busy just as the page opens, it tries once
+   more a few seconds later.
 4. **Real photos only.** They come from the app's own code at its newest commit (`ad3f625`), running on this computer with invented
    people. No real gym or member appears anywhere.
 5. **Nothing on the pages names the phone.** It looks like the real one, but Apple's name isn't used to sell ours.
@@ -96,8 +99,8 @@ Emails that are already in people's inboxes keep working. No address has moved.
 
 | | Passed | Failed |
 |---|---|---|
-| Computer (Chrome's engine) | 154 | 0 |
-| Android (Chrome's engine) | 143 | 0 |
+| Computer (Chrome's engine) | 160 | 0 |
+| Android (Chrome's engine) | 144 | 0 |
 | iPhone (Safari's engine) | 143 | 0 |
 
 A few more are skipped on each, because they are about something only the other size has, like the phone menu.
@@ -109,6 +112,7 @@ What they cover:
 - **When things go wrong.** Used links, no connection, Supabase down, too many tries, a password it refuses, a shared computer.
 - **Every page, on every screen.** Nothing runs off the side from 320 to 1920 pixels wide, no errors, no requests to anyone else, readable
   by screen readers and at good contrast (WCAG 2.2 AA), in all five colours.
+- **Slow connections.** Headlines keep their lines when the font arrives late, and the moving gym takes over from its picture without a hop.
 - **The colours.** Every phone, the gym and the body change with them, and a visitor never downloads a colour they don't see.
 - **The gym,** on a real graphics card: it runs at 60 pictures a second here, and bringing both people back works.
 - Types, lint and page markup are clean, and the build stops if a page and its source disagree.

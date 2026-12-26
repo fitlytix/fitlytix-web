@@ -118,6 +118,40 @@ test('the whole page is laid out soon after it opens', async ({ page }) => {
   }
 });
 
+// The words are there before their font is. What stands in for it (the top of base.css) is just as wide, so nobody loses their place.
+test('headlines keep their lines when the font arrives', async ({ page }, info) => {
+  test.setTimeout(60_000);
+  await noGym(page);
+  const widths = info.project.name === 'desktop' ? [1024, 1280, 1366, 1440, 1536, 1920] : [360, 375, 390, 402, 412, 430], jumps: string[] = [];
+  const heights = async (): Promise<number[]> => {
+    const all: number[] = [];
+    for (const width of widths) {
+      await page.setViewportSize({ width, height: 800 });
+      all.push(await page.evaluate(async (w) => {
+        const frame = (): Promise<unknown> => new Promise((r) => { requestAnimationFrame(r); });
+        do await frame(); while (!matchMedia(`(width: ${w}px)`).matches);
+        await frame();
+        return Math.round((document.querySelector('h1') as Element).getBoundingClientRect().height);
+      }, width));
+    }
+    return all;
+  };
+  for (const { path } of PAGES) {
+    let arrive = (): void => undefined;
+    const late = new Promise<void>((r) => { arrive = r; });
+    await page.route('**/*.woff2', async (r) => { await late; await r.continue(); });
+    await page.goto(reach(path), { waitUntil: 'domcontentloaded' });
+    const before = await heights();
+    test.skip(!await page.evaluate(() => [...document.fonts].some((f) => f.family.includes('Stand-in') && f.status === 'loaded')), 'this machine has none of the fonts that stand in');
+    arrive();
+    await page.evaluate(() => document.fonts.ready);
+    const after = await heights();
+    widths.forEach((w, i) => { if (Math.abs(after[i] - before[i]) > 2) jumps.push(`${path} at ${w}: ${before[i]} → ${after[i]}`); });
+    await page.unroute('**/*.woff2');
+  }
+  expect(jumps).toEqual([]);
+});
+
 test('the picture beside a shared link is one WhatsApp will show', async ({ page }) => {
   await page.goto('/404.html');
   expect(await page.evaluate(async () => { const i = new Image(); i.src = '/assets/share.jpg'; await i.decode(); return [i.naturalWidth, i.naturalHeight]; })).toEqual([1200, 630]);

@@ -1,7 +1,13 @@
 @font-face { font-family: 'Encode Sans'; src: url('/assets/fonts/encode-sans.woff2') format('woff2'); font-weight: 100 900; font-stretch: 75% 125%; font-display: swap; unicode-range: U+0000-20B8, U+20BA-FFFF; }
 @font-face { font-family: 'Encode Sans'; src: url('/assets/fonts/encode-sans-rupee.woff2') format('woff2'); font-weight: 100 900; font-stretch: 75% 125%; font-display: swap; unicode-range: U+20B9; }
-/* Same proportions as Encode Sans, so nothing jumps when it arrives. */
-@font-face { font-family: 'Stand-in'; src: local('Arial'); size-adjust: 104%; ascent-override: 96%; descent-override: 24%; line-gap-override: 0%; }
+/* What people read until Encode Sans is there: as wide as it is, so that lines break in the same places and nothing moves when it arrives.
+   One each for text, for bold and for headlines. Computers and iPhones have Arial, Android has Roboto. */
+@font-face { font-family: 'Stand-in'; src: local('Arial'), local('ArialMT'); size-adjust: 99%; ascent-override: 101%; descent-override: 25%; line-gap-override: 0%; }
+@font-face { font-family: 'Stand-in'; font-weight: 600 900; src: local('Arial Bold'), local('Arial-BoldMT'); size-adjust: 100%; ascent-override: 100%; descent-override: 25%; line-gap-override: 0%; }
+@font-face { font-family: 'Stand-in'; font-weight: 600 900; font-stretch: 125%; src: local('Arial Bold'), local('Arial-BoldMT'); size-adjust: 119.5%; ascent-override: 84%; descent-override: 21%; line-gap-override: 0%; }
+@font-face { font-family: 'Stand-in 2'; src: local('Roboto'), local('Roboto-Regular'); size-adjust: 99.6%; ascent-override: 100%; descent-override: 25%; line-gap-override: 0%; }
+@font-face { font-family: 'Stand-in 2'; font-weight: 600 900; src: local('Roboto Bold'), local('Roboto-Bold'), local('Roboto'); size-adjust: 105.5%; ascent-override: 95%; descent-override: 24%; line-gap-override: 0%; }
+@font-face { font-family: 'Stand-in 2'; font-weight: 600 900; font-stretch: 125%; src: local('Roboto Bold'), local('Roboto-Bold'), local('Roboto'); size-adjust: 125.5%; ascent-override: 80%; descent-override: 20%; line-gap-override: 0%; }
 
 /* ── Colours ──────────────────────────────────────────────────────────────
    The long names, --p-* for the page and --f-* for the deep parts, come from src/looks.ts (see src/wear.ts) and change
@@ -22,7 +28,7 @@
 [hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 92px; background: var(--stage); }
 .glide { scroll-behavior: smooth; }
-body { font: 400 1.0625rem/1.58 'Encode Sans', 'Stand-in', system-ui, sans-serif; color: var(--text); background: var(--bg); min-height: 100svh; overflow-x: clip; }
+body { font: 400 1.0625rem/1.58 'Encode Sans', 'Stand-in', 'Stand-in 2', system-ui, sans-serif; color: var(--text); background: var(--bg); min-height: 100svh; overflow-x: clip; }
 img, svg { display: block; max-width: 100%; }
 img { height: auto; }
 button, input, select, textarea { font: inherit; color: inherit; }
@@ -151,7 +157,7 @@ main .who { margin-top: clamp(28px, 4vw, 56px); }
 .open { padding-block: clamp(30px, 4.6vw, 72px) clamp(36px, 5vw, 72px); }
 .open .lead { margin-top: 18px; }
 .open .row { margin-top: 28px; }
-.open-words h1 { max-width: 15ch; }
+.open-words h1 { max-width: 11.7em; }
 @media (min-width: 900px) { .open .two { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); align-items: center; } }
 .end { padding-top: clamp(20px, 3vw, 40px); }
 .end .wrap { display: grid; }

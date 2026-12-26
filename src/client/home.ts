@@ -53,15 +53,18 @@ if (gym) {
     canvas.hidden = false;
     const over = (): void => { live = null; gym.classList.remove('is-live'); canvas.hidden = true; for (const t of tags) t.removeAttribute('style'); };
     try {
-      const { start } = (await import(gym.dataset.script as string)) as typeof import('./gym.ts');
+      const { start } = (await import(gym.dataset.script as string)) as typeof import('./gym.ts'), look = wearing();
       live = await start({
-        canvas, people: gym.dataset.people as string, look: wearing(), arrived: home, lost: over,
-        placed: (all) => { for (const { name, x, y, floor } of all) { const tag = tags.find((t) => t.dataset.call === name); if (tag) { const half = tag.offsetWidth / 2 + 8, at = Math.min(box.clientWidth - half, Math.max(half, x)); tag.style.transform = `translate(${at.toFixed(1)}px, ${(under.matches ? floor : y).toFixed(1)}px)`; tag.style.setProperty('--off', `${(x - at).toFixed(1)}px`); } } },
+        canvas, people: gym.dataset.people as string, look, arrived: home, lost: over,
+        // It draws a few times to see how fast it is, before anybody sees it. The names stay with the picture until then.
+        placed: (all) => { if (live) for (const { name, x, y, floor } of all) { const tag = tags.find((t) => t.dataset.call === name); if (tag) { const half = tag.offsetWidth / 2 + 8, at = Math.min(box.clientWidth - half, Math.max(half, x)); tag.style.transform = `translate(${at.toFixed(1)}px, ${(under.matches ? floor : y).toFixed(1)}px)`; tag.style.setProperty('--off', `${(x - at).toFixed(1)}px`); } } },
       });
+      if (live && wearing() !== look) (await live.wear(wearing()))(); // it may have changed while the gym was on its way
     } catch (error) { console.info('The gym stays a picture.', error); }
     if (!live) { over(); return; }
     const now = live;
     gym.classList.add('is-live');
+    now.draw();
     for (const name of tags.filter((t) => t.getAttribute('aria-disabled')).map((t) => t.dataset.call as string)) now.call(name);
     new IntersectionObserver(([seen]) => now.run(seen.isIntersecting)).observe(box);
     // A mouse looks round it by moving, a finger by dragging. Up and down still scrolls the page.

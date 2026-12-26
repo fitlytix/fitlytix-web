@@ -13,7 +13,7 @@ if (later.length) {
   const soon = (what: () => void): void => { if ('requestIdleCallback' in window) requestIdleCallback(what, { timeout: 200 }); else setTimeout(what, 60); };
   const next = (): void => { const part = later.shift(); if (!part) { layOutAll(); return; } part.style.contentVisibility = 'visible'; soon(next); };
   if (document.readyState === 'complete') soon(next); else addEventListener('load', () => soon(next), { once: true });
-}
+} else layOutAll();
 
 // ── A link to another part of the page glides there. It aims once, at the start, so if the page has grown on the way this puts it right ──
 addEventListener('click', (e) => {
