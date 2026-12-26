@@ -1,9 +1,8 @@
 // The pages people reach from an email. Each has one job. Their scripts are in src/client under the same names.
 import { icon } from '../icons.ts';
-import { button, each, field, noScript, problem, stores, submit } from '../parts.ts';
-import { floor, job, type Page } from '../layout.ts';
+import { button, each, field, noScript, phone, problem, scene, stores, submit } from '../parts.ts';
+import { job, opening, type Page } from '../layout.ts';
 import { EMAIL } from '../facts.ts';
-import { month } from '../towers.ts';
 
 const mark = (name: 'check' | 'mail' | 'clock' | 'close' | 'warning', cls = ''): string => `<span class="big-tick${cls && ` ${cls}`}">${icon(name, 34)}</span>`;
 const steps = (list: string[]): string => `<ol class="job-steps">${each(list, (s) => `<li><span>${s}</span></li>`)}</ol>`;
@@ -13,57 +12,57 @@ export const signIn: Page = {
   path: '/sign-in/',
   weight: 0.5,
   title: 'Sign in to Fitlytix',
-  description: 'Sign-in happens in the Fitlytix app, with the email your gym invited. Forgotten your password, or is your invite not working? Start here.',
-  body: `${floor(`<h1>You sign in from the app.</h1><p class="lead">Open Fitlytix on your phone and use the email your gym invited. There’s nothing to sign in to on this website.</p>${stores()}`)}
-<section class="part tight"><div class="wrap narrow"><h2 class="heading">Can’t get in?</h2><div class="lines">
-<div class="help-line"><div><h3>I have an invite</h3><p>Press the button in the email, choose a password, and use both to sign in to the app.</p></div></div>
-<div class="help-line"><div><h3>I forgot my password, or my link has expired</h3><p>We’ll email you a new link. It works for one hour.</p></div>${button('/forgot-password/', 'Send me a link')}</div>
-<div class="help-line"><div><h3>My invite never came</h3><p>Look in spam, then ask your gym to check the address they typed.</p></div>${button('/support/#invite', 'More help', { kind: 'soft' })}</div>
-<div class="help-line"><div><h3>I don’t have an account</h3><p>Accounts come from gyms. If you run one, we’ll show you around.</p></div>${button('/demo/', 'Book a demo', { kind: 'soft' })}</div></div></div></section>`,
+  description: 'You sign in to Fitlytix on your phone, with the email your invite came to. No invite, a dead link or a forgotten password? Get back in from here.',
+  body: `${opening(`<h1>Sign in on your phone.</h1><p class="lead">Fitlytix is an app. Open it and use the email your invite came to. There is nothing to sign in to on this website.</p>${stores()}
+<div class="help-lines"><h2 class="as-h3">Can’t get in?</h2>
+<div><p><b>I have an invite</b><br><span class="soft">Press the button in the email and choose a password. Then sign in to the app.</span></p></div>
+<div><p><b>I forgot my password, or my link doesn’t work</b><br><span class="soft">We email you a new link. It works for one hour.</span></p>${button('/forgot-password/', 'Send me a link')}</div>
+<div><p><b>My invite never came</b><br><span class="soft">Look in spam, then ask your gym to check your email address.</span></p>${button('/support/#invite', 'More help', { kind: 'soft' })}</div>
+<div><p><b>I don’t have an account</b><br><span class="soft">Your gym makes it for you. Do you run a gym? Let us show you around.</span></p>${button('/demo/', 'Book a demo', { kind: 'soft' })}</div></div>`, phone('signin', { eager: true }), 'signs')}`,
 };
 
 export const welcome: Page = {
   path: '/welcome/', kind: 'account', title: 'Set your password | Fitlytix', description: 'Set your Fitlytix password.', scripts: ['welcome'],
   body: job(`${needsScript}
 <div data-state="loading" class="waiting" role="status"><span class="spin" aria-hidden="true"></span>Checking your link</div>
-<div data-state="ready" hidden><h1 data-ready-title>You’re invited.</h1><p data-ready-text>Your gym has added you to Fitlytix. Continue to choose your password.</p>${problem('ready-problem')}<button class="btn go wide" type="button" id="continue"><span class="spin" aria-hidden="true"></span><span class="label">Continue</span></button></div>
+<div data-state="ready" hidden>${scene('hello')}<h1 data-ready-title>Welcome in.</h1><p data-ready-text>Your gym made you an account. Choose a password, and it’s yours.</p>${problem('ready-problem')}<button class="btn go wide" type="button" id="continue"><span class="spin" aria-hidden="true"></span><span class="label">Continue</span></button></div>
 <div data-state="form" hidden><p class="from-gym" data-gym hidden><span class="face" aria-hidden="true"></span><span data-gym-name></span></p><h1 data-title>Choose a password.</h1><p data-text></p>
 <form class="form" id="password-form" novalidate>
 <div class="field"><label for="account-email">Your email</label><input id="account-email" name="username" type="email" autocomplete="username" readonly tabindex="-1"></div>
 <div class="field"><label for="password">New password</label><div class="secret"><input id="password" name="new-password" type="password" autocomplete="new-password" required aria-describedby="rules password-error"><button type="button" aria-pressed="false" aria-label="Show the password" data-show><span class="hidden-eye">${icon('eye', 22)}</span><span class="shown">${icon('eyeOff', 22)}</span></button></div>
 <ul class="rules" id="rules">${each([['length', '8 characters'], ['letter', 'a letter'], ['number', 'a number']], ([rule, text]) => `<li data-rule="${rule}">${icon('check', 16)}${text}</li>`)}</ul><p class="wrong" id="password-error" hidden></p></div>
 ${problem()}${submit('Save password')}</form></div>
-<div data-state="success" hidden tabindex="-1">${mark('check')}<h1 data-done-title>You’re ready.</h1><p data-done-text></p>${steps(['Open Fitlytix on your phone', 'Sign in with <b data-done-email>your email</b> and your new password'])}${stores()}</div>
-<div data-state="error" hidden>${mark('clock', 'wait')}<h1 data-error-title>This link has expired.</h1><p data-error-text>Links work once and stop after a while, for safety.</p>${button('/forgot-password/', 'Send me a new link').replace('"btn go"', '"btn go wide"')}</div>`),
+<div data-state="success" hidden tabindex="-1">${scene('ready')}<h1 data-done-title>You’re in.</h1><p data-done-text></p>${steps(['Open Fitlytix on your phone', 'Sign in with <b data-done-email>your email</b> and your new password'])}${stores()}</div>
+<div data-state="error" hidden>${scene('away')}<h1 data-error-title>This link is too old.</h1><p data-error-text>Each link works once, and only for a while. That keeps your account safe.</p>${button('/forgot-password/', 'Send me a new link').replace('"btn go"', '"btn go wide"')}</div>`),
 };
 
 export const forgot: Page = {
-  path: '/forgot-password/', kind: 'account', title: 'Reset your password | Fitlytix', description: 'Get a link to choose a new Fitlytix password.', scripts: ['forgot'],
-  body: job(`<div data-form><h1>Get a new link.</h1><p>Forgot your password, or your invite has expired? Enter the email your gym invited and we’ll send a link to choose a new password.</p>${needsScript}
+  path: '/forgot-password/', kind: 'account', title: 'Reset your password | Fitlytix', description: 'Forgot your Fitlytix password? We email you a link, and you choose another.', scripts: ['forgot'],
+  body: job(`<div data-form><h1>Let’s get you back in.</h1><p>Forgot your password? Invite link not working? Type the email your invite came to, and we send you a fresh link.</p>${needsScript}
 <form class="form" id="reset" novalidate>${field('email', 'Email', { type: 'email', auto: 'username', mode: 'email', place: 'you@example.com' })}${problem()}${submit('Send the link')}</form></div>
-<div data-sent hidden tabindex="-1">${mark('mail', 'wait')}<h1>Check your email.</h1><p>If <b data-email></b> has an account, a link is on its way. It works once, for one hour.</p>${steps(['Open the email from Fitlytix', 'Choose a new password', 'Sign in to the app'])}<p class="small after">Nothing after a few minutes? Look in spam, or <button type="button" class="more" data-again>try another email</button></p></div>`),
+<div data-sent hidden tabindex="-1">${mark('mail', 'wait')}<h1>Check your email.</h1><p>We sent a link to <b data-email></b>, if there is an account on it. It works once, for one hour.</p>${steps(['Find our email', 'Choose a new password', 'Sign in to the app with it'])}<p class="small after">Not there yet? Look in spam too, or <button type="button" class="more" data-again>try another email</button></p></div>`),
 };
 
 export const expired: Page = {
   path: '/link-expired/', kind: 'account', title: 'Link expired | Fitlytix', description: 'This sign-in link has expired.',
-  body: job(`${mark('clock', 'wait')}<h1>This link has expired.</h1><p>Links work once and stop after a while, for safety. A new one takes a minute.</p>${button('/forgot-password/', 'Send me a new link').replace('"btn go"', '"btn go wide"')}<p class="small after">Invited, but the email never came? Ask your trainer or gym to send it again.</p>`),
+  body: job(`${scene('away')}<h1>This link is too old.</h1><p>Each link works once, and only for a while. Getting a new one takes a minute.</p>${button('/forgot-password/', 'Send me a new link').replace('"btn go"', '"btn go wide"')}<p class="small after">Your invite never came? Ask your gym to check your email address and invite you again.</p>`),
 };
 
 export const confirmDeletion: Page = {
   path: '/confirm-deletion/', kind: 'account', title: 'Confirm your request | Fitlytix', description: 'Confirm a request to delete a Fitlytix account.', scripts: ['confirm-deletion'],
-  body: job(`<h1>Go ahead and delete?</h1><p>Nothing has changed yet. Press the button to go ahead with the request in the email you just opened. The email lists what it covers.</p>
-<p class="note bad">Deleted accounts can’t be brought back.</p>${needsScript}
-<form id="confirm" method="post" hidden><input type="hidden" name="token" id="token"><input type="hidden" name="pick" id="pick"><button class="btn danger wide" type="submit" id="send">Yes, go ahead</button></form>
-<p class="after soft">Changed your mind? Close this page and nothing happens.</p>`),
+  body: job(`<h1>Delete it for good?</h1><p>Nothing is deleted so far. The email you came from lists what will go. If you’re sure, press the button.</p>
+<p class="note bad">Nobody can bring a deleted account back, not even us.</p>${needsScript}
+<form id="confirm" method="post" hidden><input type="hidden" name="token" id="token"><input type="hidden" name="pick" id="pick"><button class="btn danger wide" type="submit" id="send">Yes, delete it</button></form>
+<p class="after soft">Want to think about it? Close this page, and everything stays as it is.</p>`),
 };
 
 // Every message is on the page and the script shows one, so none of them comes from the address.
 const ENDS: [string, string, string, string, string][] = [
-  ['done', mark('check'), 'It’s done.', '<p>Member accounts you picked are deleted. If you picked a trainer role, your access to that gym has ended, and your login is closed if it was your last one. A gym admin role has not changed: our support team will contact you.</p>', '<p class="note">Your gym keeps its record of sessions that took place, with your name removed. Deleted data clears from our provider’s backups on their normal cycle and is never restored.</p>'],
-  ['already', mark('check'), 'Already done.', '<p>This account was deleted earlier. The link only works once, so there’s nothing left to do.</p>', ''],
-  ['expired', mark('clock', 'wait'), 'This link has expired.', '<p>Links to confirm last seven days. Nothing has been deleted. Ask again and we’ll email you a new one.</p>', button('/delete-account/', 'Start again')],
-  ['invalid', mark('warning', 'wait'), 'We don’t know this link.', '<p>It doesn’t match any request, and nothing has been deleted. Check you opened the newest email, or ask again.</p>', button('/delete-account/', 'Start again')],
-  ['error', mark('close', 'bad-tick'), 'We couldn’t finish.', '<p>Something went wrong on our side. Open the link in your email again and it carries on where it stopped. If that doesn’t work, write to us and we’ll finish it by hand.</p>', button('/support/#write', 'Write to us')],
+  ['done', mark('check'), 'It’s done.', '<p>What you had as a member is deleted. Were you a trainer there? You can’t open that gym any more, and if it was your only one, your login is closed.</p><p>If you’re an admin of a gym, nothing has changed there yet. We’ll write to you about it.</p>', '<p class="note">The gym still sees that a member’s sessions took place, but without the name. Safety copies at our database provider run out by themselves, and we never load them back.</p>'],
+  ['already', mark('check'), 'Already done.', '<p>We took care of this earlier, and the link was good for one use. You don’t have to do anything.</p>', ''],
+  ['expired', mark('clock', 'wait'), 'This link is too old.', '<p>It was good for seven days. Your account is still there, and nothing is deleted. Start again, and we send you a fresh one.</p>', button('/delete-account/', 'Start again')],
+  ['invalid', mark('warning', 'wait'), 'We don’t know this link.', '<p>No request goes with it, so nothing was deleted. Look for the newest email from us, or start again.</p>', button('/delete-account/', 'Start again')],
+  ['error', mark('close', 'bad-tick'), 'We couldn’t finish.', '<p>This one is our fault. Press the link in your email again, and it goes on from where it stopped. If that doesn’t help, write to us, and a person finishes it.</p>', button('/support/#write', 'Write to us')],
 ];
 export const accountDeleted: Page = {
   path: '/account-deleted/', kind: 'account', title: 'Your deletion request | Fitlytix', description: 'What happened to a request to delete a Fitlytix account.', scripts: ['account-deleted'],
@@ -74,28 +73,28 @@ export const deleteAccount: Page = {
   path: '/delete-account/',
   weight: 0.4,
   title: 'Delete your account | Fitlytix',
-  description: 'Ask us to delete your FITLYTIX account and its data. No app and no sign-in needed. What is deleted, what is kept, and why.',
+  description: 'Close your FITLYTIX account from here. You only need your email address. See what we delete, what has to stay, and how long it takes.',
   scripts: ['delete-account'],
-  body: `${floor(`<div class="two demo-top"><div><h1>Delete your account.</h1><p class="lead">For the FITLYTIX app and fitlytix.in. You don’t need the app or your password, only the email on your account.</p>
-<ol class="job-steps"><li><span>Enter your email here</span></li><li><span>We email you every gym and role on it, with a link for each</span></li><li><span>Open a link and confirm. Until you do, nothing changes</span></li></ol></div>
-<div class="card"><div data-form><h2 class="sr">Ask us to delete it</h2>${needsScript}<form class="form" id="deletion" novalidate>${field('email', 'Email on your account', { type: 'email', auto: 'email', mode: 'email', place: 'you@example.com', hint: 'The email proves the account is yours. The links in it last seven days.' })}${problem()}${submit('Send me the links')}</form></div>
-<div class="sent" data-sent hidden tabindex="-1">${mark('mail', 'wait')}<h2>Check your email.</h2><p class="lead">If <b data-email></b> has an account, the links are on their way. If you do nothing, your account stays exactly as it is.</p></div></div></div>`)}
-<section class="part tight"><div class="wrap two side"><h2 class="stick">Or from the app</h2><div class="lines">
-<div><h3>Members</h3><p>Open your profile and choose <b>Delete account</b>. Pick the gyms you’re leaving, then confirm from the email we send you.</p></div>
-<div><h3>Trainers</h3><p>Open your profile, choose to leave a gym or delete your account, and pick the gym. Your access ends straight away and the gym is told.</p></div>
-<div><h3>Gym owners and admins</h3><p>Ask us from your profile or <a href="mailto:${EMAIL}">by email</a>. A gym can’t be left without an admin, so we sort it out with you directly.</p></div></div></div></section>
-<section class="part tight"><div class="wrap two side"><h2 class="stick">What gets deleted</h2><div class="lines">
-<div><h3>If you’re a member</h3><p>Your account at the gyms you pick, with your name, email and phone number, your profile, goals, fitness level and injury notes, your body measurements and progress, and the workouts and meal plans you were given. Your login goes too, once no other gym is left on it.</p></div>
-<div><h3>If you’re a trainer</h3><p>Your access to that gym ends. The gym keeps its record of the sessions you ran and the clients you looked after, because that’s its own business record. If it’s your only gym, your login is closed and your contact details are erased too. For full erasure, email us.</p></div></div></div></section>
+  body: `<section class="open"><div class="wrap two form-first"><div class="open-words"><h1>Delete your account</h1><p class="lead">This is for accounts in the FITLYTIX app. All we need is your email address: no app, no password.</p>
+<div class="demo-next"><ol class="numbered"><li><div><h2 class="as-h3">Type your email</h2><p class="soft">The one you sign in with.</p></div></li><li><div><h2 class="as-h3">Look in your inbox</h2><p class="soft">Our email lists each gym you belong to, and what you are there. Every one has its own link.</p></div></li><li><div><h2 class="as-h3">Say yes</h2><p class="soft">Only then do we delete anything.</p></div></li></ol></div></div>
+<div class="card"><div data-form><h2 class="sr">Ask us to delete it</h2>${needsScript}<form class="form" id="deletion" novalidate>${field('email', 'Email on your account', { type: 'email', auto: 'email', mode: 'email', place: 'you@example.com', hint: 'The links in our email work for seven days.' })}${problem()}${submit('Send me the links')}</form></div>
+<div class="sent" data-sent hidden tabindex="-1">${mark('mail', 'wait')}<h2>Check your email.</h2><p class="lead">We wrote to <b data-email></b>, if there is an account on it. Press a link in that email to go on. Leave it alone, and you keep your account.</p></div></div></div></section>
+<section class="part tight"><div class="wrap two side"><h2 class="stick">Or do it in the app</h2><div class="lines">
+<div><h3>Members</h3><p>Your profile has a <b>Delete account</b> button. Choose which gyms to leave. An email comes, and you say yes there.</p></div>
+<div><h3>Trainers</h3><p>It’s in your profile too: leave one gym, or delete the account. You’re out from that moment, and the gym gets a message.</p></div>
+<div><h3>Gym owners and admins</h3><p>Somebody has to run the gym, so we go through it with you. Ask from your profile, or <a href="mailto:${EMAIL}">by email</a>.</p></div></div></div></section>
+<section class="part tight"><div class="wrap two side"><div class="stick"><h2>What we delete</h2><p class="soft after">Within 30 days of your yes.</p></div><div class="lines">
+<div><h3>If you’re a member</h3><p>Everything you have at the gyms you choose. That is your name, email and phone number. What your trainer knew about you: profile, goals, fitness level, injuries. Your measurements and your progress. And the workouts and meal plans made for you. Once you have no gym left, your login goes as well.</p></div>
+<div><h3>If you’re a trainer</h3><p>You can’t open that gym any more. The sessions you ran and the members you trained stay in the gym’s records, with your name, because they are part of its business. Was it your only gym? Then we also close your login and erase your contact details. To have everything erased, write to us.</p></div></div></div></section>
 <section class="part tight"><div class="wrap two side"><h2 class="stick">What stays, and why</h2><div class="lines">
-<div><h3>Sessions that took place</h3><p>With your name removed. They’re the gym’s attendance record and can’t be traced back to you.</p></div>
-<div><h3>A note that we did it</h3><p>With your email removed, as proof that your request was honoured.</p></div>
-<div><h3>Backups, for a while</h3><p>Deleted data stays in our database provider’s backups until they expire on their normal cycle. It’s never restored into the app.</p></div>
-<div><h3>Your other gyms</h3><p>Accounts at other gyms on the same email aren’t touched unless you pick them too.</p></div></div></div></section>
-<section class="part tight"><div class="wrap narrow"><p class="note bad">Deleting is permanent. Once you confirm, we can’t bring back your account, history or plans. If you want a copy, <a href="/support/#data">ask for it first</a>.</p><p class="after soft">Questions? Email <a href="mailto:${EMAIL}">${EMAIL}</a> or read the <a href="/privacy/">privacy policy</a>.</p></div></section>`,
+<div><h3>Sessions that happened</h3><p>The gym needs them for its attendance. If you were the member, your name comes off, and nobody can tell they were yours.</p></div>
+<div><h3>A line that says it’s done</h3><p>So that we can prove we kept our word. Your email address isn’t in it.</p></div>
+<div><h3>Safety copies, for a while</h3><p>Our database provider makes backups, and they run out by themselves. We never load them back into the app.</p></div>
+<div><h3>Other gyms</h3><p>Did you use the same email somewhere else? That account stays, unless you choose it too.</p></div></div></div></section>
+<section class="part tight"><div class="wrap"><div class="narrow"><p class="note bad">There is no way back. After your yes, the account, the history and the plans are gone. If you want a copy, <a href="/support/#data">ask for it first</a>.</p><p class="after soft">Not sure? Write to <a href="mailto:${EMAIL}">${EMAIL}</a>, or look at the <a href="/privacy/">privacy policy</a>.</p></div></div></section>`,
 };
 
 export const lost: Page = {
-  path: '/404.html', title: 'Page not found | Fitlytix', description: 'This page has moved or never existed.', scripts: ['home'],
-  body: `<section class="floor open hero lost"><div class="wrap"><p class="lost-number" aria-hidden="true">404</p><h1>This one was missed.</h1><p class="lead">The page has moved or never existed. If you came from an email, the link may have expired.</p><div class="row">${button('/', 'Go to the front page')}${button('/forgot-password/', 'Get a new link', { kind: 'soft' })}</div></div>${month()}</section><section class="part tight"><div class="wrap"><p>Looking for something? <a href="/support/">Tell us what it was</a>.</p></div></section>`,
+  path: '/404.html', title: 'Page not found | Fitlytix', description: 'This page has moved, or it was never here.',
+  body: `<section class="open lost"><div class="wrap"><div>${scene('lost')}<h1>This page has gone quiet.</h1><p class="lead">It moved, or it was never here. If you came from an email, the link may be too old.</p><div class="row">${button('/', 'Go to the front page')}${button('/forgot-password/', 'Get a new link', { kind: 'soft' })}</div><p class="after soft">Looking for something? <a href="/support/#write">Ask us</a>.</p></div></div></section>`,
 };

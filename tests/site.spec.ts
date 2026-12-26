@@ -1,7 +1,10 @@
 // The things people can touch.
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { LOOKS } from '../src/looks.ts';
-import { breaks } from './help.ts';
+import { PAGES } from '../src/pages/all.ts';
+import { ALL, message, QUIET } from '../src/quiet.ts';
+import { KEPT } from '../src/wear.ts';
+import { breaks, reach, seeAll } from './help.ts';
 import { standIn } from './supabase.ts';
 
 const calm = (page: Page): Promise<void> => page.emulateMedia({ reducedMotion: 'reduce' });
@@ -24,7 +27,7 @@ test.describe('getting around', () => {
     await menu.getByRole('button', { name: 'Close menu' }).tap();
     await expect(menu).toBeHidden();
     await open.tap();
-    await menu.getByRole('link', { name: 'Trainers' }).tap();
+    await menu.getByRole('link', { name: 'I’m a trainer' }).tap();
     await expect(page).toHaveURL('/for-trainers/');
   });
 
@@ -53,25 +56,160 @@ test.describe('getting around', () => {
   });
 });
 
-test.describe('handing members over', () => {
-  for (const path of ['/', '/for-gyms/']) {
-    test(`moves all five, and can start again, on ${path}`, async ({ page }) => {
+test.describe('the little gym', () => {
+  test('brings back the two who stopped coming, with the message the app writes', async ({ page }) => {
+    await calm(page);
+    await page.goto('/');
+    const gym = page.locator('[data-gym]'), count = gym.locator('[data-gym-count]');
+    await expect(count).toHaveText(String(ALL - QUIET.length));
+    for (const [i, quiet] of QUIET.entries()) {
+      const tag = gym.locator(`[data-call="${quiet.name}"]`);
+      await expect(tag).toContainText(`${quiet.days} days away`);
+      await tag.click();
+      await expect(gym.locator('[data-gym-message]')).toHaveText(message(quiet));
+      await expect(count).toHaveText(String(ALL - QUIET.length + i + 1), { timeout: 20_000 });
+      await expect(tag).toContainText('is back');
+    }
+    await expect(gym.locator('[data-gym-line]')).toHaveText('Everybody is back. That is the whole idea.');
+    expect(await breaks(page, '[data-gym]')).toEqual([]);
+    await gym.getByRole('button', { name: 'Play it again' }).click();
+    await expect(count).toHaveText(String(ALL - QUIET.length));
+    await expect(gym.locator('[data-gym-chat]')).toBeHidden();
+    await expect(gym.locator(`[data-call="${QUIET[0].name}"]`)).toBeFocused();
+  });
+
+  test('never pushes the page about while somebody reads it', async ({ page }) => {
+    await calm(page);
+    await page.goto('/');
+    const next = page.locator('#workout h2'), top = async (): Promise<number> => Math.round((await next.boundingBox())?.y ?? 0);
+    // On a phone the message opens under the gym, so there it may add its own height, once.
+    const before = await top(), wide = (page.viewportSize()?.width ?? 0) >= 900;
+    await page.locator('[data-call]').first().click();
+    await expect(page.locator('[data-gym-chat]')).toBeVisible();
+    if (wide) expect(await top()).toBe(before);
+    const during = await top();
+    await expect(page.locator('[data-gym-count]')).toHaveText(String(ALL - 1), { timeout: 20_000 });
+    expect(Math.abs((await top()) - during)).toBeLessThanOrEqual(30);
+  });
+});
+
+test.describe('the colours', () => {
+  const ids = LOOKS.map((l) => l.id);
+  /** The pictures somebody sees, and which colour each is in. */
+  const colours = (page: Page): Promise<string[]> => page.evaluate((all) => [...document.images].filter((i) => i.checkVisibility()).flatMap((i) => all.filter((id) => new RegExp(`[/-]${id}[/-]`).test(i.currentSrc || i.src))), ids);
+
+  test('there are five, and one tap changes every phone, the gym and the body', async ({ page }) => {
+    test.setTimeout(60_000);
+    await calm(page);
+    await page.goto('/');
+    const swatch = page.locator('.swatches [data-wear]'), html = page.locator('html');
+    await expect(swatch).toHaveText(['GoldTwo-tone', 'SandWhite', 'VoltTwo-tone', 'SprintDark', 'CourtTwo-tone']);
+    await expect(page.getByText('30 more colours')).toBeVisible();
+    for (const id of ['volt', 'court', 'sprint', 'sand']) {
+      await page.locator(`.swatches [data-wear=${id}]`).click();
+      await expect(html).toHaveAttribute('data-look', id);
+      await expect(page.locator(`.swatches [data-wear=${id}]`)).toHaveAttribute('aria-pressed', 'true');
+      await seeAll(page);
+      const seen = await colours(page);
+      expect(seen.length).toBeGreaterThan(12);
+      expect(new Set(seen)).toEqual(new Set([id]));
+      await expect(page.locator(`.stage-still .in-${id}`)).toBeVisible();
+      await expect(page.locator(`.gym-box .in-${id}`)).toBeVisible();
+      await expect(page.locator('meta[name=theme-color]')).toHaveAttribute('content', LOOKS.find((l) => l.id === id)?.p.bg as string);
+    }
+  });
+
+  test('it stays on for the next page, and for going back', async ({ page }) => {
+    await calm(page);
+    await page.goto('/pricing/');
+    const html = page.locator('html');
+    await page.locator('footer').getByRole('button', { name: 'Volt' }).click();
+    await expect(html).toHaveAttribute('data-look', 'volt');
+    await page.goto('/for-gyms/');
+    await expect(html).toHaveAttribute('data-look', 'volt');
+    await page.locator('footer').getByRole('button', { name: 'Gold' }).click();
+    await expect(html).not.toHaveAttribute('data-look');
+    await page.goBack();
+    await expect(html).not.toHaveAttribute('data-look');
+    expect(await page.evaluate((k) => localStorage.getItem(k), KEPT)).toBeNull();
+  });
+
+  test('a colour we don’t have any more is simply gold', async ({ page }) => {
+    await page.addInitScript((k) => localStorage.setItem(k, 'plum'), KEPT);
+    await page.goto('/');
+    await expect(page.locator('html')).not.toHaveAttribute('data-look');
+    expect(new Set(await colours(page))).toEqual(new Set(['gold']));
+  });
+
+  test('nobody downloads the pictures of colours they don’t see', async ({ page }) => {
+    const wasted: string[] = [];
+    page.on('request', (r) => { if (/[/-](sand|volt|sprint|court)[/-]/.test(new URL(r.url()).pathname)) wasted.push(r.url()); });
+    for (const path of ['/', '/for-gyms/', '/welcome/']) { await page.goto(path); await seeAll(page); }
+    expect(wasted).toEqual([]);
+  });
+
+  for (const look of LOOKS.slice(1)) {
+    test(`every page can be read in ${look.name}`, async ({ page }, info) => {
+      desktopOnly(info.project.name);
+      test.setTimeout(120_000);
       await calm(page);
-      await page.goto(path);
-      const hand = page.locator('[data-hand]');
-      await hand.getByRole('radio', { name: /Divya Ramesh/ }).check();
-      await hand.getByRole('button', { name: 'Hand over 5 members' }).click();
-      await expect(hand.locator('.who-one', { hasText: 'Divya Ramesh' }).locator('[data-member]')).toHaveCount(5);
-      await expect(hand.getByText('11 members')).toBeVisible();
-      await expect(hand.getByText('Nobody is left behind.')).toBeVisible();
-      await expect(hand.locator('[data-hand-done]')).toBeFocused();
-      expect(await breaks(page, '[data-hand]')).toEqual([]);
-      await hand.getByRole('button', { name: 'Start again' }).click();
-      await expect(hand.locator('.hand-from [data-member]')).toHaveCount(5);
-      await expect(hand.getByText('6 members')).toBeVisible();
-      await expect(hand.getByRole('button', { name: 'Hand over 5 members' })).toBeFocused();
+      await page.addInitScript(([k, id]) => localStorage.setItem(k, id), [KEPT, look.id]);
+      const hard: string[] = [];
+      for (const p of PAGES) {
+        await page.goto(reach(p.path));
+        await expect(page.locator('html')).toHaveAttribute('data-look', look.id);
+        await page.evaluate(() => { for (const d of document.querySelectorAll('main details')) (d as HTMLDetailsElement).open = true; });
+        hard.push(...(await breaks(page, undefined, ['color-contrast', 'link-in-text-block'])).map((what) => `${p.path} ${what}`));
+      }
+      expect(hard).toEqual([]);
     });
   }
+});
+
+test.describe('phones in a row', () => {
+  test('slide on a small screen, and the dots keep up', async ({ page }, info) => {
+    phoneOnly(info.project.name);
+    await calm(page);
+    await page.goto('/for-gyms/');
+    const row = page.getByRole('list', { name: 'What to do when a trainer leaves' }), dots = page.locator('.reel-dots i');
+    await row.scrollIntoViewIfNeeded();
+    await expect(row).toHaveAttribute('tabindex', '0');
+    await expect(dots.nth(0)).toHaveClass('on');
+    await row.evaluate((el) => { el.scrollTo({ left: el.scrollWidth, behavior: 'instant' }); });
+    await expect(dots.nth(2)).toHaveClass('on');
+    await expect(dots.nth(0)).not.toHaveClass('on');
+  });
+
+  test('stand side by side on a wide one, with nothing to stop at', async ({ page }, info) => {
+    desktopOnly(info.project.name);
+    for (const path of ['/', '/for-gyms/', '/for-trainers/']) {
+      await page.goto(path);
+      const row = page.locator('[data-reel]');
+      await expect(row).not.toHaveAttribute('tabindex');
+      expect(await row.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(2);
+    }
+  });
+});
+
+test.describe('handing members over', () => {
+  test('moves all five, and can start again', async ({ page }) => {
+    await calm(page);
+    await page.goto('/');
+    const hand = page.locator('[data-hand]'), theirs = hand.locator('.taker', { hasText: 'Divya Ramesh' });
+    await expect(theirs).toContainText('6 members');
+    await theirs.locator('label').click();
+    await expect(hand.getByRole('radio', { name: /Divya Ramesh/ })).toBeChecked();
+    await hand.getByRole('button', { name: 'Move all 5 members' }).click();
+    await expect(theirs.locator('[data-member]')).toHaveCount(5);
+    await expect(theirs).toContainText('11 members');
+    await expect(hand.getByText('Nobody is left behind')).toBeVisible();
+    await expect(hand.locator('[data-hand-done]')).toBeFocused();
+    expect(await breaks(page, '[data-hand]')).toEqual([]);
+    await hand.getByRole('button', { name: 'Start again' }).click();
+    await expect(hand.locator('.hand-from [data-member]')).toHaveCount(5);
+    await expect(theirs).toContainText('6 members');
+    await expect(hand.getByRole('button', { name: 'Move all 5 members' })).toBeFocused();
+  });
 });
 
 test.describe('logging a set', () => {
@@ -107,7 +245,7 @@ test.describe('logging a set', () => {
 });
 
 test.describe('what it costs', () => {
-  for (const [trainers, sites, plan, price, preset] of [[1, false, 'Studio', '₹999', 'small'], [2, false, 'Studio', '₹999', 'small'], [3, false, 'Gym', '₹2,499', 'gym'], [10, false, 'Gym', '₹2,499', 'gym'], [11, false, 'Let’s talk', '10+', 'large'], [4, true, 'Multi site', '₹1,999', 'multi']] as const) {
+  for (const [trainers, sites, plan, price, preset] of [[1, false, 'Studio', '₹999', 'small'], [2, false, 'Studio', '₹999', 'small'], [3, false, 'Gym', '₹2,499', 'gym'], [10, false, 'Gym', '₹2,499', 'gym'], [11, false, 'Let’s talk', 'Just ask', 'large'], [4, true, 'Multi site', '₹1,999', 'multi']] as const) {
     test(`${trainers} trainers${sites ? ', several locations' : ''}: ${plan}`, async ({ page }) => {
       await page.goto('/pricing/');
       const picker = page.locator('[data-picker]');
@@ -117,51 +255,7 @@ test.describe('what it costs', () => {
       await expect(picker.getByRole('heading', { name: plan })).toBeVisible();
       await expect(picker.locator('.plan:visible .price')).toContainText(price);
       await expect(picker.locator('.plan:visible').getByRole('link')).toHaveAttribute('href', `/demo/?trainers=${preset}`);
-    });
-  }
-});
-
-test.describe('the front page', () => {
-  test('tells you about the bar you touch', async ({ page }, info) => {
-    desktopOnly(info.project.name);
-    await calm(page);
-    await page.goto('/');
-    const month = page.locator('.month'), tip = page.locator('.month-tip');
-    await month.scrollIntoViewIfNeeded();
-    const box = await month.boundingBox();
-    if (!box) throw new Error('The month isn’t there');
-    // From the first bar to the last one that isn’t behind a phone: the words above them mustn’t be in the way.
-    for (const across of [0.03, 0.15, 0.3, 0.45, 0.55, 0.97]) {
-      await page.mouse.move(box.x + box.width * across, box.y - 200);
-      await expect(tip).toBeHidden();
-      await page.mouse.move(box.x + box.width * across, box.y + box.height - 12);
-      await expect(tip).toBeVisible();
-      await expect(tip).toContainText(/ Dec, .* min\. (Done|Missed|Booked)\./);
-    }
-  });
-
-  test('the evening moves along with its buttons', async ({ page }, info) => {
-    desktopOnly(info.project.name);
-    await calm(page);
-    await page.goto('/');
-    const later = page.getByRole('button', { name: 'Later' }), earlier = page.getByRole('button', { name: 'Earlier' }), reel = page.locator('.reel');
-    await expect(earlier).toBeDisabled();
-    await later.click();
-    await expect.poll(() => reel.evaluate((el) => el.scrollLeft)).toBeGreaterThan(100);
-    await expect(earlier).toBeEnabled();
-  });
-
-  for (const look of LOOKS) {
-    test(`can be read in ${look.name}`, async ({ page }, info) => {
-      desktopOnly(info.project.name);
-      await calm(page);
-      await page.goto('/');
-      await page.locator(`[name=look][value="${look.id}"]`).check({ force: true });
-      await page.waitForTimeout(250);
-      expect(await breaks(page)).toEqual([]);
-      // And it is only for this visit to this page.
-      await page.goto('/pricing/');
-      expect(await page.evaluate(() => document.documentElement.getAttribute('style') ?? '')).toBe('');
+      await expect(picker.locator('.team .face.in')).toHaveCount(Math.min(10, trainers));
     });
   }
 });
@@ -177,16 +271,19 @@ test.describe('the body', () => {
     expect(fetched).toEqual([]);
   });
 
-  test('comes alive, lights the muscle you pick and shows its exercises', async ({ page }) => {
-    test.setTimeout(60_000);
+  test('comes alive, lights the muscle you pick, and changes colour with the page', async ({ page }) => {
+    test.setTimeout(90_000);
     await calm(page);
     await page.goto('/');
-    await page.getByRole('radio', { name: 'Lats' }).check({ force: true });
+    await page.getByRole('radio', { name: 'Lats' }).check();
     await expect(page.locator('[data-muscle]')).toContainText('Latissimus dorsi');
-    await expect(live(page)).toBeVisible({ timeout: 30_000 });
-    await expect(page.getByRole('button', { name: 'Turn round' })).toBeVisible();
-    await page.getByRole('radio', { name: 'Deep' }).check({ force: true });
-    await expect(page.locator('[data-muscle]')).toContainText('Touch a muscle');
+    await expect(live(page)).toBeVisible({ timeout: 40_000 });
+    await expect(page.getByRole('button', { name: 'Other side' })).toBeVisible();
+    await page.locator('.swatches [data-wear=volt]').click();
+    await expect(page.locator('html')).toHaveAttribute('data-look', 'volt', { timeout: 15_000 });
+    await expect(live(page)).toBeVisible();
+    await page.getByRole('radio', { name: 'Deep' }).check();
+    await expect(page.locator('[data-muscle]')).toContainText('Tap a muscle');
     expect(await breaks(page, '#body')).toEqual([]);
   });
 
@@ -195,34 +292,80 @@ test.describe('the body', () => {
     await page.goto('/');
     await page.locator('[data-wake]').click();
     await expect(page.locator('[data-wake-label]')).toHaveText('It didn’t load. Try again');
-    await expect(page.locator('.stage picture')).toBeVisible();
-    await page.getByRole('radio', { name: 'Quads' }).check({ force: true });
+    await expect(page.locator('.stage-still .in-gold')).toBeVisible();
+    await page.getByRole('radio', { name: 'Quads' }).check();
     await expect(page.locator('[data-muscle]')).toContainText('Quads');
   });
 });
 
 test.describe('finding things', () => {
-  test('searches questions, and one person’s questions', async ({ page }) => {
+  test('searches the questions', async ({ page }) => {
     await page.goto('/faq/');
     const all = await page.locator('[data-item]:visible').count();
-    await page.getByRole('searchbox').fill('refund');
+    await page.getByRole('searchbox').fill('GST');
     const few = await page.locator('[data-item]:visible').count();
+    expect(few).toBeGreaterThan(0);
     expect(few).toBeLessThan(all);
+    await expect(page.locator('[data-found]')).toHaveText(`${few} results`);
     await page.getByRole('searchbox').fill('zebra');
     await expect(page.locator('[data-nothing]')).toBeVisible();
     await expect(page.locator('[data-item]:visible')).toHaveCount(0);
   });
 
+  test('what we suggest typing finds something', async ({ page }) => {
+    for (const path of ['/faq/', '/features/']) {
+      await page.goto(path);
+      const box = page.getByRole('searchbox'), tips = [...((await box.getAttribute('placeholder')) ?? '').matchAll(/“([^”]+)”/g)].map((m) => m[1]);
+      expect(tips).toHaveLength(2);
+      for (const tip of tips) {
+        await box.fill(tip);
+        expect(await page.locator('[data-item]:visible').count(), `${path} ${tip}`).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  test('says which topic you are reading', async ({ page }, info) => {
+    desktopOnly(info.project.name);
+    await calm(page);
+    await page.goto('/faq/');
+    for (const id of ['data', 'owners']) {
+      await page.locator(`.jump a[href="#${id}"]`).click();
+      await expect(page.locator(`.jump a[href="#${id}"]`)).toHaveAttribute('aria-current', 'true');
+      await expect(page.locator('.jump [aria-current]')).toHaveCount(1);
+    }
+  });
+
   test('searches features, and one person’s features', async ({ page }) => {
     await page.goto('/features/');
-    const all = await page.locator('[data-item]:visible').count();
-    await page.getByRole('radio', { name: 'Members' }).check({ force: true });
-    const theirs = await page.locator('[data-item]:visible').count();
+    const all = await page.locator('[data-item]').count(), seen = page.locator('[data-item]:visible');
+    await page.getByRole('radio', { name: 'Members' }).check();
+    const theirs = await seen.count();
     expect(theirs).toBeGreaterThan(5);
     expect(theirs).toBeLessThan(all);
     await page.getByRole('searchbox').fill('idli');
-    await page.getByRole('radio', { name: 'Everyone' }).check({ force: true });
-    await expect(page.locator('[data-item]:visible')).toHaveCount(1);
+    await page.getByRole('radio', { name: 'Everyone' }).check();
+    await expect(seen).toHaveCount(1);
+  });
+
+  test('on a phone the features fold, and a search opens what it finds', async ({ page }, info) => {
+    phoneOnly(info.project.name);
+    await calm(page);
+    await page.goto('/features/');
+    const food = page.locator('#food'), heading = food.getByRole('button', { name: 'Food' });
+    await expect(page.locator('#running [data-item]').first()).toBeVisible();
+    await expect(heading).toHaveAttribute('aria-expanded', 'false');
+    await expect(food.locator('[data-item]:visible')).toHaveCount(0);
+    await heading.click();
+    await expect(heading).toHaveAttribute('aria-expanded', 'true');
+    await expect(food.locator('[data-item]').first()).toBeVisible();
+    expect(await breaks(page, '.features')).toEqual([]);
+    await page.getByRole('searchbox').fill('streak');
+    await expect(page.locator('#progress [data-item]:visible')).toHaveCount(1);
+    await page.getByRole('searchbox').fill('');
+    await expect(page.locator('#progress [data-item]:visible')).toHaveCount(0);
+    await page.goto('/features/#library');
+    await expect(page.locator('#library [data-item]').first()).toBeVisible();
+    await expect(page.locator('#library')).toBeInViewport();
   });
 
   test('a link to one answer opens it', async ({ page }) => {
@@ -230,4 +373,13 @@ test.describe('finding things', () => {
     await expect(page.locator('#invite')).toHaveAttribute('open', '');
     await expect(page.locator('#invite')).toBeInViewport();
   });
+});
+
+test('the practice site hands out the website, and nothing else from this folder', async ({ request }, info) => {
+  desktopOnly(info.project.name);
+  // `npm run phone` opens it to the whole Wi-Fi. Windows knows a file by more than one name.
+  for (const path of ['/.git/config', '/GIT~1/config', '/package.json', '/PACKAGE.JSON', '/src/facts.ts', '/src./facts.ts', '/tests/help.ts', '/node_modules/sharp/package.json', '/_config.yml', '/..%2fpackage.json/']) {
+    expect((await request.get(path)).ok(), path).toBe(false);
+  }
+  expect((await request.get('/emails/invite.html')).ok()).toBe(true);
 });

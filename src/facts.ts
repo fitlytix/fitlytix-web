@@ -32,16 +32,16 @@ export interface Plan {
 // Prices are before GST.
 export const PLANS: Plan[] = [
   {
-    id: 'studio', name: 'Studio', who: 'A small studio, or a trainer going solo.', price: '₹999', per: 'a month', accounts: 'Up to 2 trainer accounts', preset: 'small',
-    extras: ['Sessions and attendance', 'Workouts and meal plans', 'Progress for every member', 'Help by email and WhatsApp'],
+    id: 'studio', name: 'Studio', who: 'You coach alone, or there are two of you.', price: '₹999', per: 'a month', accounts: 'Up to 2 trainers', preset: 'small',
+    extras: ['Booking and attendance', 'Workouts and meal plans', 'Progress charts for everyone', 'Answers by email and WhatsApp'],
   },
   {
-    id: 'gym', name: 'Gym', who: 'A team on the floor, and an owner who wants to see how it’s going.', price: '₹2,499', per: 'a month', accounts: 'Up to 10 trainer accounts', preset: 'gym',
-    extras: ['Everything in Studio', 'The owner’s view of the whole gym', 'Give and end trainer access', 'Hand members from one trainer to another', 'Attendance and trainer rankings', 'We set you up and train your team', 'Priority help on WhatsApp'],
+    id: 'gym', name: 'Gym', who: 'You have a team, and you want to know how it’s going.', price: '₹2,499', per: 'a month', accounts: 'Up to 10 trainers', preset: 'gym',
+    extras: ['All of Studio', 'Your whole gym on one screen', 'Let trainers in, and end their access', 'Move members to another trainer', 'Attendance, and how trainers rank', 'Setup, and a session for your team', 'Priority help on WhatsApp'],
   },
   {
-    id: 'multi', name: 'Multi site', who: 'More than one branch under the same name.', price: '₹1,999', per: 'a month for each location', accounts: 'Unlimited trainer accounts', preset: 'multi',
-    extras: ['Everything in Gym', 'Switch between branches with one sign-in', 'Setup at each location', 'One person you can call'],
+    id: 'multi', name: 'Multi site', who: 'One name, several places.', price: '₹1,999', per: 'a month for each location', accounts: 'Any number of trainers', preset: 'multi',
+    extras: ['All of Gym', 'Switch locations with one sign-in', 'Each location set up with you', 'Your own contact at Fitlytix'],
   },
 ];
 

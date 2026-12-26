@@ -1,13 +1,11 @@
-// Brings the app's 3D body to the site: packs it for the web, draws the still picture, and works out the muscle facts.
+// Brings the app's 3D body to the site: packs it for the web and works out the muscle facts. tools/figure.ts draws the pictures of it.
 //   node tools/body.ts "<the app's folder>"
 // See src/body/README.md.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
-import { chromium } from '@playwright/test';
 import * as esbuild from 'esbuild';
 import sharp from 'sharp';
-import { serve } from './serve.ts';
 
 const app = process.argv[2];
 if (!app) throw new Error('Say where the app is.');
@@ -75,43 +73,4 @@ export const MUSCLES: Muscle[] = [
 ${facts.map((f) => `  ${JSON.stringify(f).replace(/"(\w+)":/g, ' $1: ').replace(/^\{ /, '{ ').replace(/,\s{1,}(\w+: )/g, ', $1').replace(/'/g, '’').replace(/"/g, "'").replace(/\}$/, ' }')},`).join('\n')}
 ];
 `);
-
-// ── The still picture ───────────────────────────────────────────────────────
-// Drawn once on black and once on white. What differs between the two is how much shows through.
-const page = `<!doctype html><meta charset="utf-8"><style>html,body{margin:0}#box{position:relative;width:520px;height:720px}</style><div id="box"></div>`;
-const script = await esbuild.build({
-  stdin: { contents: "import { openBody } from './src/body/player.js'; import { META } from './src/body/meta.js'; window.start = (points, relief, back) => new Promise((ok, no) => { const box = document.getElementById('box'); openBody({ meta: META, points, relief }, { box, colours: { back, accent: [0.891, 0.523, 0.0657], rim: window.rim, shade: [0, 0, 0, 0.75], pale: 0 }, covered: { top: 0, bottom: 0 }, label: '', inPage: true, say: (n, d) => n === 'ready' ? ok() : n === 'fail' ? no(new Error(d)) : 0 }).then((p) => { window.p = p; }); });", resolveDir: '.', loader: 'js' },
-  bundle: true, write: false, define: { __DEV__: 'true' }, format: 'iife',
-});
-const server = await serve('.', 0), port = (server.address() as { port: number }).port, browser = await chromium.launch();
-const shots: Buffer[] = [];
-for (const back of [[0, 0, 0], [1, 1, 1]]) {
-  const tab = await browser.newPage({ viewport: { width: 520, height: 720 }, deviceScaleFactor: 2, reducedMotion: 'reduce' });
-  await tab.route('**/still', (r) => r.fulfill({ contentType: 'text/html', body: page }));
-  await tab.goto(`http://127.0.0.1:${port}/still`);
-  await tab.addScriptTag({ content: `window.rim = [0.52, 0.58, 0.68].map((x, i) => x + ([0.36, 0.33, 0.29][i] - x) * 0.4);${script.outputFiles[0].text}` });
-  await tab.evaluate(async ([points, under]) => {
-    const w = window as unknown as { start: (p: string, r: string, b: number[]) => Promise<void>; p: { pick: (k: string, s: null, stay: boolean) => void } };
-    await w.start(points, '/assets/body/relief.webp', under);
-    w.p.pick('chest', null, true);
-  }, [text('bodyData.js', 'POINTS'), back] as const);
-  await tab.waitForTimeout(1500);
-  shots.push(await tab.locator('#box').screenshot({ type: 'png' }));
-  await tab.close();
-}
-await browser.close();
-server.close();
-const [dark, light] = await Promise.all(shots.map((s) => sharp(s).removeAlpha().raw().toBuffer({ resolveWithObject: true })));
-const { width, height } = dark.info, clear = Buffer.alloc(width * height * 4);
-for (let i = 0; i < width * height; i++) {
-  const through = Math.max(0, Math.min(255, ((light.data[i * 3] - dark.data[i * 3]) + (light.data[i * 3 + 1] - dark.data[i * 3 + 1]) + (light.data[i * 3 + 2] - dark.data[i * 3 + 2])) / 3)), solid = 255 - through;
-  for (let c = 0; c < 3; c++) clear[i * 4 + c] = solid ? Math.min(255, Math.round((dark.data[i * 3 + c] * 255) / solid)) : 0;
-  clear[i * 4 + 3] = Math.round(solid);
-}
-const still = sharp(clear, { raw: { width, height, channels: 4 } });
-await Promise.all([
-  still.clone().avif({ quality: 62, effort: 6 }).toFile('assets/screens/figure.avif'),
-  still.clone().resize(640).avif({ quality: 60, effort: 6 }).toFile('assets/screens/figure-480.avif'),
-  still.clone().resize(640).webp({ quality: 84 }).toFile('assets/screens/figure.webp'),
-]);
 console.log(`${meta.points} points, ${facts.length} muscles, ${library.length} exercises.`);

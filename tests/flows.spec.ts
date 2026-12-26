@@ -22,13 +22,13 @@ const heading = (page: Page): Locator => page.getByRole('heading', { level: 1 })
 
 test.describe('asks Supabase for the same things as before', () => {
   const flows: [keyof typeof OLD, Role, string, (page: Page) => Promise<void>][] = [
-    ['trainer opens an invite', 'trainer', INVITE, async (page) => { await go(page); await choose(page); await expect(heading(page)).toHaveText('You’re ready.'); }],
-    ['member opens an invite', 'client', INVITE, async (page) => { await go(page); await choose(page); await expect(heading(page)).toHaveText('You’re ready.'); }],
+    ['trainer opens an invite', 'trainer', INVITE, async (page) => { await go(page); await choose(page); await expect(heading(page)).toHaveText('You’re in.'); }],
+    ['member opens an invite', 'client', INVITE, async (page) => { await go(page); await choose(page); await expect(heading(page)).toHaveText('You’re in.'); }],
     ['somebody opens a reset', 'trainer', RESET, async (page) => { await go(page); await choose(page); await expect(heading(page)).toHaveText('Password changed.'); }],
-    ['trainer opens an older invite', 'trainer', `/${spent('trainer', 'invite')}`, async (page) => { await choose(page); await expect(heading(page)).toHaveText('You’re ready.'); }],
-    ['member opens an older invite', 'client', `/?type=client${spent('client', 'invite')}`, async (page) => { await choose(page); await expect(heading(page)).toHaveText('You’re ready.'); }],
+    ['trainer opens an older invite', 'trainer', `/${spent('trainer', 'invite')}`, async (page) => { await choose(page); await expect(heading(page)).toHaveText('You’re in.'); }],
+    ['member opens an older invite', 'client', `/?type=client${spent('client', 'invite')}`, async (page) => { await choose(page); await expect(heading(page)).toHaveText('You’re in.'); }],
     ['somebody opens an older reset', 'trainer', `/welcome/${spent('trainer', 'recovery')}`, async (page) => { await choose(page); await expect(heading(page)).toHaveText('Password changed.'); }],
-    ['trainer refreshes halfway', 'trainer', INVITE, async (page) => { await go(page); await expect(page.getByLabel('New password')).toBeVisible(); await page.reload(); await choose(page); await expect(heading(page)).toHaveText('You’re ready.'); }],
+    ['trainer refreshes halfway', 'trainer', INVITE, async (page) => { await go(page); await expect(page.getByLabel('New password')).toBeVisible(); await page.reload(); await choose(page); await expect(heading(page)).toHaveText('You’re in.'); }],
     ['somebody asks for a new link', 'trainer', '/forgot-password/', async (page) => { await page.getByLabel('Email').fill(' member@example.com '); await page.getByRole('button', { name: 'Send the link' }).click(); await expect(heading(page)).toHaveText('Check your email.'); }],
     ['an owner books a demo', 'trainer', '/demo/', async (page) => {
       await fillDemo(page, { gym: 'Apex Strength Club', name: 'Kavitha R', phone: '98765 43210', city: 'Chennai', message: 'We use a register today.' });
@@ -38,7 +38,7 @@ test.describe('asks Supabase for the same things as before', () => {
     }],
     ['an owner leaves out what they can', 'trainer', '/demo/?trainers=multi', async (page) => { await fillDemo(page, { gym: 'Apex', name: 'K', phone: '+91 98765-43210' }); await sendDemo(page); await expect(page.locator('[data-sent]')).toBeVisible(); }],
     ['somebody asks for deletion', 'trainer', '/delete-account/', async (page) => { await page.getByLabel('Email on your account').fill('member@example.com'); await page.getByRole('button', { name: 'Send me the links' }).click(); await expect(page.locator('[data-sent]')).toBeVisible(); }],
-    ['somebody confirms deletion', 'trainer', '/confirm-deletion/?token=3f0e7a52-1c1f-4a83-9b0a-6b1b8c0c9f10&pick=c%3A42', async (page) => { await page.getByRole('button', { name: 'Yes, go ahead' }).click(); await page.waitForURL(/functions\/v1\/confirm-deletion/); }],
+    ['somebody confirms deletion', 'trainer', '/confirm-deletion/?token=3f0e7a52-1c1f-4a83-9b0a-6b1b8c0c9f10&pick=c%3A42', async (page) => { await page.getByRole('button', { name: 'Yes, delete it' }).click(); await page.waitForURL(/functions\/v1\/confirm-deletion/); }],
   ];
   for (const [name, role, path, act] of flows) {
     test(name, async ({ page, baseURL }) => {
@@ -57,7 +57,7 @@ test.describe('setting a password', () => {
   test('nothing is used up until somebody presses Continue', async ({ page }) => {
     const seen = await standIn(page);
     await page.goto(INVITE);
-    await expect(heading(page)).toHaveText('You’re invited.');
+    await expect(heading(page)).toHaveText('Welcome in.');
     await page.waitForTimeout(400);
     expect(seen.calls).toEqual([]);
   });
@@ -76,7 +76,7 @@ test.describe('setting a password', () => {
     await page.goto(INVITE);
     await go(page);
     await choose(page);
-    await expect(heading(page)).toHaveText('You’re ready.');
+    await expect(heading(page)).toHaveText('You’re in.');
   });
 
   test('checks the password as it is typed, and before it is sent', async ({ page }) => {
@@ -124,11 +124,11 @@ test.describe('setting a password', () => {
     await expect(page.getByLabel('New password')).toBeVisible();
     seen.answers.user = 'offline';
     await choose(page);
-    await expect(page.getByRole('alert')).toHaveText('We couldn’t connect. Check your internet and try again.');
+    await expect(page.getByRole('alert')).toHaveText('No connection. Check your internet, then try once more.');
     await expect(page.getByLabel('New password')).toHaveValue(PASSWORD);
     delete seen.answers.user;
     await page.getByRole('button', { name: 'Save password' }).click();
-    await expect(heading(page)).toHaveText('You’re ready.');
+    await expect(heading(page)).toHaveText('You’re in.');
   });
 
   test('says what to do when they have been signed out in the meantime', async ({ page }) => {
@@ -138,7 +138,7 @@ test.describe('setting a password', () => {
     await expect(page.getByLabel('New password')).toBeVisible();
     await page.evaluate(() => { localStorage.clear(); }); // finished in another tab
     await choose(page);
-    await expect(page.getByRole('alert')).toHaveText(/^This page has timed out\./);
+    await expect(page.getByRole('alert')).toHaveText(/^This page was open for too long\./);
   });
 
   test('forgets them afterwards, so the next person at this computer isn’t signed in', async ({ page }) => {
@@ -146,7 +146,7 @@ test.describe('setting a password', () => {
     await page.goto(INVITE);
     await go(page);
     await choose(page);
-    await expect(heading(page)).toHaveText('You’re ready.');
+    await expect(heading(page)).toHaveText('You’re in.');
     expect(await page.evaluate(() => Object.keys(localStorage).filter((k) => k.includes('auth-token')))).toEqual([]);
   });
 
@@ -156,7 +156,7 @@ test.describe('setting a password', () => {
     await go(page);
     await expect(page.getByLabel('New password')).toBeVisible(); // and they walk away without finishing
     await page.goto('/welcome/');
-    await expect(heading(page)).toHaveText('Open the link in your email.');
+    await expect(heading(page)).toHaveText('Your link is in your email.');
     expect(seen.calls.some((c) => c.method === 'PUT')).toBe(false);
   });
 });
@@ -167,14 +167,14 @@ test.describe('links that don’t work', () => {
       await standIn(page, { answers: { verify: answer } });
       await page.goto(INVITE);
       await go(page);
-      await expect(heading(page)).toHaveText('This link has expired.');
+      await expect(heading(page)).toHaveText('This link is too old.');
       await expect(page.getByRole('link', { name: 'Send me a new link' })).toHaveAttribute('href', '/forgot-password/');
     });
   }
   for (const [name, answer, says] of [
-    ['no connection', 'offline', 'We couldn’t connect. Check your internet and try again.'],
-    ['Supabase is down', { status: 503, body: {} }, 'We’re having trouble right now. Wait a minute and try again.'],
-    ['too many tries', { status: 429, body: { message: 'rate limit' } }, 'We’re having trouble right now. Wait a minute and try again.'],
+    ['no connection', 'offline', 'No connection. Check your internet, then try once more.'],
+    ['Supabase is down', { status: 503, body: {} }, 'Something is down on our side. Give it a minute, then press again.'],
+    ['too many tries', { status: 429, body: { message: 'rate limit' } }, 'Something is down on our side. Give it a minute, then press again.'],
   ] as const) {
     test(`${name}: the link is still good, so it can be tried again`, async ({ page }) => {
       const seen = await standIn(page, { answers: { verify: answer } });
@@ -191,7 +191,7 @@ test.describe('links that don’t work', () => {
     const seen = await standIn(page, { role: 'client', answers: { user: 'offline' } });
     await page.goto(`/?type=client${spent('client', 'invite')}`);
     await expect(heading(page)).toHaveText('That didn’t work.');
-    await expect(page.locator('[data-error-text]')).toHaveText('We couldn’t connect. Check your internet, then refresh this page.');
+    await expect(page.locator('[data-error-text]')).toHaveText('No connection. Check your internet, then refresh this page.');
     delete seen.answers.user;
     await page.reload();
     await expect(page.getByLabel('New password')).toBeVisible();
@@ -201,7 +201,7 @@ test.describe('links that don’t work', () => {
     await standIn(page);
     await page.goto('/#error=access_denied&error_code=otp_expired&error_description=Call+this+number+now');
     await expect(page).toHaveURL(/\/welcome\//);
-    await expect(heading(page)).toHaveText('This link has expired.');
+    await expect(heading(page)).toHaveText('This link is too old.');
     await page.goto('about:blank');
     await page.goto('/welcome/?error=server_error&error_description=Call+this+number+now');
     await expect(heading(page)).toHaveText('That didn’t work.');
@@ -211,7 +211,7 @@ test.describe('links that don’t work', () => {
   test('no link at all', async ({ page }) => {
     const seen = await standIn(page);
     await page.goto('/welcome/');
-    await expect(heading(page)).toHaveText('Open the link in your email.');
+    await expect(heading(page)).toHaveText('Your link is in your email.');
     expect(seen.calls).toEqual([]);
   });
 });
@@ -233,8 +233,8 @@ test.describe('asking for a new link', () => {
   });
 
   for (const [name, answer, says] of [
-    ['too many tries', { status: 429, body: { code: 'over_email_send_rate_limit', message: 'email rate limit exceeded' } }, 'Too many tries. Wait a minute and try again.'],
-    ['no connection', 'offline', 'We couldn’t connect. Check your internet and try again.'],
+    ['too many tries', { status: 429, body: { code: 'over_email_send_rate_limit', message: 'email rate limit exceeded' } }, 'That was a few tries too many. Wait a minute, then go on.'],
+    ['no connection', 'offline', 'No connection. Check your internet, then try once more.'],
   ] as const) {
     test(name, async ({ page }) => {
       await standIn(page, { answers: { recover: answer } });
@@ -260,7 +260,7 @@ async function fillDemo(page: Page, { gym = 'Apex', name = 'Kavitha', email = 'o
   await page.getByLabel('Email').fill(email);
   await page.getByLabel('Phone or WhatsApp').fill(phone);
   if (city) await page.getByLabel('City').fill(city);
-  if (message) await page.getByLabel('What should we show you?').fill(message);
+  if (message) await page.getByLabel('What would you like to see?').fill(message);
 }
 const sendDemo = async (page: Page): Promise<void> => { await page.getByRole('checkbox', { name: /contact me/ }).check(); await page.locator('#demo').getByRole('button', { name: 'Book a demo' }).click(); };
 
@@ -289,7 +289,7 @@ test.describe('booking a demo', () => {
     await expect(page.locator('[data-sent]')).toBeVisible();
   });
 
-  for (const [name, answer, says] of [['no connection', 'offline', /couldn’t reach our server/], ['the database says no', { status: 401, body: { message: 'no' } }, /couldn’t send that/]] as const) {
+  for (const [name, answer, says] of [['no connection', 'offline', /didn’t go through/], ['the database says no', { status: 401, body: { message: 'no' } }, /couldn’t save that/]] as const) {
     test(`${name}: says so, keeps what was typed, and never pretends`, async ({ page }) => {
       const seen = await standIn(page, { answers: { demo_requests: answer } });
       // Browsers are sometimes wrong about this. When the database has answered, the connection isn’t the problem.
@@ -355,7 +355,7 @@ test.describe('deleting an account', () => {
   test('opening the link does nothing by itself', async ({ page }) => {
     const seen = await standIn(page);
     await page.goto('/confirm-deletion/?token=3f0e7a52-1c1f-4a83-9b0a-6b1b8c0c9f10&pick=c%3A42');
-    await expect(page.getByRole('button', { name: 'Yes, go ahead' })).toBeEnabled();
+    await expect(page.getByRole('button', { name: 'Yes, delete it' })).toBeEnabled();
     await page.waitForTimeout(400);
     expect(seen.calls).toEqual([]);
   });
@@ -366,7 +366,7 @@ test.describe('deleting an account', () => {
     await expect(heading(page)).toHaveText('We don’t know this link.');
   });
 
-  for (const [status, title] of [['done', 'It’s done.'], ['already', 'Already done.'], ['expired', 'This link has expired.'], ['invalid', 'We don’t know this link.'], ['error', 'We couldn’t finish.'], ['<b>made up</b>', 'We don’t know this link.']]) {
+  for (const [status, title] of [['done', 'It’s done.'], ['already', 'Already done.'], ['expired', 'This link is too old.'], ['invalid', 'We don’t know this link.'], ['error', 'We couldn’t finish.'], ['<b>made up</b>', 'We don’t know this link.']]) {
     test(`says what happened: ${status}`, async ({ page }) => {
       await page.goto(`/account-deleted/?status=${encodeURIComponent(status)}`);
       await expect(page.locator('h1:visible')).toHaveText(title);
@@ -385,11 +385,11 @@ test.describe('the practice copy (npm run serve)', () => {
     await go(page);
     await expect(page.getByLabel('Your email')).toHaveValue('member@example.com');
     await choose(page);
-    await expect(heading(page)).toHaveText('You’re ready.');
+    await expect(heading(page)).toHaveText('You’re in.');
 
     await page.goto(`${at}/welcome/?token_hash=used&link=invite`);
     await go(page);
-    await expect(heading(page)).toHaveText('This link has expired.');
+    await expect(heading(page)).toHaveText('This link is too old.');
 
     await page.goto(`${at}/demo/?trainers=gym`);
     await fillDemo(page);
@@ -402,7 +402,7 @@ test.describe('the practice copy (npm run serve)', () => {
     await expect(page.locator('[data-sent]')).toBeVisible();
 
     await page.goto(`${at}/confirm-deletion/?token=3f0e7a52-1c1f-4a83-9b0a-6b1b8c0c9f10&pick=all`);
-    await page.getByRole('button', { name: 'Yes, go ahead' }).click();
+    await page.getByRole('button', { name: 'Yes, delete it' }).click();
     await expect(page).toHaveURL(`${at}/account-deleted/?status=done`);
 
     expect(outside).toEqual([]);

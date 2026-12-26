@@ -10,6 +10,7 @@
     "build": "node tools/build.ts",
     "check": "node tools/build.ts --check",
     "serve": "node tools/serve.ts --practice",
+    "phone": "node tools/serve.ts --phone",
     "types": "tsc --noEmit",
     "lint": "eslint . && html-validate index.html 404.html \"*/index.html\"",
     "test": "playwright test --project=desktop --project=android",

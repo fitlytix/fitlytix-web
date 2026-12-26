@@ -9,6 +9,7 @@ import { EMAILS, email } from '../src/emails.ts';
 import { ORIGIN } from '../src/facts.ts';
 import { render, type Files, type Page } from '../src/layout.ts';
 import { PAGES } from '../src/pages/all.ts';
+import { lookStyles } from '../src/wear.ts';
 
 const checking = process.argv.includes('--check');
 const out = new Map<string, Buffer>();
@@ -18,14 +19,15 @@ const short = (what: string | Uint8Array): string => createHash('sha256').update
 // Scripts and styles. Their contents are in the address, so a visitor never gets a new page with an old script.
 const scripts = readdirSync('src/client').filter((f) => f.endsWith('.ts')).map((f) => f.slice(0, -3)).filter((f) => PAGES.some((p) => p.scripts?.includes(f) || p.body.includes(`{{${f}.js}}`)) || f === 'site');
 const built = await esbuild.build({
-  entryPoints: scripts.map((s) => `src/client/${s}.ts`), bundle: true, minify: true, format: 'esm', define: { __DEV__: 'false' }, target: ['es2022', 'safari16'], legalComments: 'none', outdir: 'assets', write: false, charset: 'utf8',
+  entryPoints: scripts.map((s) => `src/client/${s}.ts`), bundle: true, minify: true, format: 'esm', define: { __DEV__: 'false' }, target: ['es2022', 'safari16.4'], legalComments: 'none', outdir: 'assets', write: false, charset: 'utf8',
 });
 const css = await esbuild.build({ entryPoints: ['src/styles/site.css'], bundle: true, minify: true, target: ['chrome111', 'safari16.4', 'firefox121'], external: ['/assets/*'], outfile: 'assets/site.css', write: false, charset: 'utf8' });
+// The colours come from src/looks.ts, so the styles, the 3D and the pictures can't drift apart.
+const colours = await esbuild.transform(lookStyles(), { loader: 'css', minify: true });
 const versions = new Map<string, string>();
-for (const file of [...built.outputFiles, ...css.outputFiles]) {
-  const name = file.path.replace(/\\/g, '/').split('/').pop() as string;
-  put(`assets/${name}`, file.contents);
-  versions.set(name, `/assets/${name}?v=${short(file.contents)}`);
+for (const [name, body] of [...built.outputFiles.map((f) => [f.path.replace(/\\/g, '/').split('/').pop() as string, f.text]), ['site.css', colours.code + css.outputFiles[0].text]]) {
+  put(`assets/${name}`, body);
+  versions.set(name, `/assets/${name}?v=${short(body)}`);
 }
 for (const f of readdirSync('src/fonts')) put(`assets/fonts/${f}`, readFileSync(`src/fonts/${f}`));
 

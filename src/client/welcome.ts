@@ -5,9 +5,9 @@ import { busy, check, complain, forgive, quiet } from './form.ts';
 
 type Mode = 'recovery' | 'client' | 'trainer';
 const WORDS: Record<Mode, { title: string; text: string; done: string; after: string }> = {
-  recovery: { title: 'Choose a new password.', text: 'You’ll use it to sign in to the app.', done: 'Password changed.', after: 'Sign in to the app with the new one.' },
-  client: { title: 'Choose a password.', text: 'You’ll use it to see your workouts, food and progress in the app.', done: 'You’re ready.', after: 'Your plan is in the app.' },
-  trainer: { title: 'Choose a password.', text: 'You’ll use it to sign in to the app and start with your clients.', done: 'You’re ready.', after: 'Your clients and your day are in the app.' },
+  recovery: { title: 'Choose a new password.', text: 'From now on you sign in to the app with this one.', done: 'Password changed.', after: 'You can use it straight away.' },
+  client: { title: 'Choose a password.', text: 'With it you open the app and see your workouts, food and progress.', done: 'You’re in.', after: 'Your trainer’s plan is waiting in the app.' },
+  trainer: { title: 'Choose a password.', text: 'With it you open the app and see your day and your members.', done: 'You’re in.', after: 'Your day is waiting in the app.' },
 };
 const say = (what: string, words: string): void => { need(`[data-${what}]`).textContent = words; };
 const show = (state: string): void => { for (const el of $$('[data-state]')) el.hidden = el.dataset.state !== state; };
@@ -18,8 +18,8 @@ async function openForm(link: Pick<Link, 'type'> & Partial<Link>, opened: Opened
   if (!opened.ok) {
     if (opened.reason === 'missing') {
       // Opened without a link. Nothing here says who this is, so the words fit everyone.
-      say('error-title', 'Open the link in your email.');
-      say('error-text', 'This page sets your password, and it needs the link from your invite or reset email. If that has stopped working, get a new one.');
+      say('error-title', 'Your link is in your email.');
+      say('error-text', 'You set your password here, but only with the link from your invite or reset email. If that link doesn’t work any more, get a new one.');
     } else {
       if (opened.reason === 'failed') say('error-title', 'That didn’t work.');
       say('error-text', opened.message);
@@ -46,8 +46,8 @@ const link = readLink();
 if (link.tokenHash) {
   // Our own emails. The link is only used up when a person presses the button.
   if (link.linkType === 'recovery') {
-    say('ready-title', 'Reset your password.');
-    say('ready-text', 'Continue to choose a new one.');
+    say('ready-title', 'Welcome back.');
+    say('ready-text', 'One press, and you choose a new password.');
   }
   const go = need<HTMLButtonElement>('#continue');
   go.addEventListener('click', async () => {

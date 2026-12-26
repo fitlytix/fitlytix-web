@@ -32,6 +32,6 @@ form.addEventListener('submit', async (e) => {
   if (answer === 'ok') { done(); return; }
   busy(send, false, 'Book a demo');
   complain(answer === 'offline'
-    ? `We couldn’t reach our server. Check your connection, and any ad blocker or VPN, then try again. If it keeps failing, email us at ${EMAIL}.`
-    : `We couldn’t send that just now. Email us at ${EMAIL} and we’ll pick it up.`);
+    ? `That didn’t go through. Is your internet on? An ad blocker or a VPN can stop it too. If it keeps happening, write to ${EMAIL}.`
+    : `We couldn’t save that just now. Write to ${EMAIL}, and a person takes it from there.`);
 });
