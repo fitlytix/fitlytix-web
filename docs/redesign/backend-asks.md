@@ -16,8 +16,8 @@ addresses in `emails/README.md`; check that they are in the dashboard too.
 
 ## 2. Give the other emails the new look
 
-The three emails Supabase sends are done (`emails/`). Five more are written inside functions in the app's repository and still
-look like the old brand: `confirm-deletion`, `request-account-exit`, `notify-client-transfer`, `notify-deletion-request` and
+The three emails Supabase sends are done (`emails/`), and changed again in this round. Five more are written inside functions in the
+app's repository and still look like the old brand: `confirm-deletion`, `request-account-exit`, `notify-client-transfer`, `notify-deletion-request` and
 `notify-demo-request`.
 
 **Ask:** move them to the same frame. `email()` in `src/emails.ts` can be copied as it is.
@@ -37,7 +37,7 @@ limited to five an hour for each address. Demo requests have no limit that I cou
 
 ## 5. Let an owner download everything
 
-The site says "your records are yours" and that we agree a handover before anything is deleted. Today a person does that by hand.
+The site says "The records are yours", and that we settle how a gym gets them before anything is deleted. Today a person does that by hand.
 
 **Ask:** an owner-only export of members, sessions, notes, measurements and plans. "Download it any day you like" is a much stronger
 promise than the one we can make now.

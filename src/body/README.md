@@ -1,7 +1,7 @@
 # The body in 3D
 
 The same body as in the app (`src/anatomy` in the app's repository, taken at commit `4eedb3c`). The home page shows a
-still picture of it. The body itself, about 1.1 MB, is only fetched when somebody touches the picture or picks a muscle.
+still picture of it, one for each look. The body itself, about 1.1 MB, is only fetched when somebody touches the picture or picks a muscle.
 
 | File | From the app | Changed here |
 |---|---|---|
@@ -11,7 +11,8 @@ still picture of it. The body itself, about 1.1 MB, is only fetched when somebod
 | `player.js` | `player.js` | `inPage`: one finger up or down and the wheel scroll the page instead of the body |
 | `assets/body/body.bin` | `bodyData.js` | the same numbers, packed for the web by `tools/body.ts` |
 | `assets/body/relief.webp` | `bodyRelief.js` | half the size |
-| `assets/screens/figure.*` | | the still picture, drawn by the same code |
+| `looks.ts` | `colours.js` | the colours the body and its background take from a look |
+| `assets/body/<look>-*.avif` | | the still pictures, drawn by the same code (`tools/figure.ts`) |
 
 Every change is marked `website:` in the code. After the body changes in the app, copy the files again, make the same
 changes, and run:

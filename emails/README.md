@@ -9,13 +9,13 @@ the copy**: change the words in `src/emails.ts`, build, and paste.
 |---|---|---|
 | `invite.html` | Invite user | `Your gym has invited you to Fitlytix` |
 | `recovery.html` | Reset password | `Choose a new Fitlytix password` |
-| `confirm-signup.html` | Confirm signup | `Confirm your email for Fitlytix` |
+| `confirm-signup.html` | Confirm signup | `Is this your email? One press to finish` |
 
 This folder isn't served on fitlytix.in (see `_config.yml`).
 
 ## Putting a change live
 
-1. Publish the site first. The emails show `assets/logo-email.png` from it and
+1. Publish the site first. The emails show pictures from it (`assets/mail/`) and
    link to its pages.
 2. Paste the files into the dashboard.
 3. Send yourself a real invite and a real reset, and press the button in both.
@@ -57,13 +57,15 @@ ask for `/welcome/` themselves.
 
 - Tables, and styles inside the tags. Gmail drops `<style>`, and Outlook ignores
   flexbox, grid and variables.
-- Colours are the Gold look's own: page `#F8F6F1`, panel `#2A241C`, button
+- Colours are the Gold look's own: page `#F8F6F1`, card `#FFFFFF`, button
   `#F2BE4A`, text `#1E1A15`, softer text `#625B50`, links `#7C5706`.
 - The address is printed under every button on purpose. Some company mail
   servers take buttons out.
-- The logos are pictures on their own dark tile (`tools/brand.ts`), so they can be
-  read whatever an inbox does to the background. Emails already sent point at
-  `assets/logo.png`: that name has to stay.
+- The pictures are in `assets/mail/`, drawn by `node tools/brand.ts`. The logo and
+  the little people sit on a background of their own, so they look right whatever
+  an inbox does with the colours. Every picture has words for people who don't see it.
+- Emails already sent point at `assets/logo.png` and `assets/logo-email.png`: those
+  names have to stay, and so do the ones in `assets/mail/` once these are in use.
 
 ## Getting delivered
 
