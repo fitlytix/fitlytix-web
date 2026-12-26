@@ -11,6 +11,7 @@ npm ci
 npx playwright install chromium webkit   # once, for the tests
 npm run build                            # src/ → the pages
 npm run serve                            # http://127.0.0.1:4180, with a practice Supabase
+npm run phone                            # the same, for a phone on the same Wi-Fi: it prints the address
 npm run verify                           # types, lint, pages match the source, tests on desktop and Android
 npm run test:iphone                      # the same tests on Safari's engine
 ```

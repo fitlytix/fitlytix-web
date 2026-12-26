@@ -6,6 +6,8 @@ branch is merged into `main`, not before.
 **To look at it:** run `npm run serve` in this folder and open http://localhost:4180. Click anything: that copy talks to a practice
 database on this computer, so no form, invite or password there touches the live one.
 
+**On your phone:** run `npm run phone` instead. It prints an address that opens on any phone on the same Wi-Fi, for as long as it runs.
+
 | To see | Open |
 |---|---|
 | A trainer's invite | http://localhost:4180/welcome/?token_hash=trainer&link=invite |

@@ -57,10 +57,11 @@ for (const [width, height] of [[1440, 900], [900, 800], [402, 874], [320, 640]])
   test(`takes over from the picture without a hop at ${width} pixels`, async ({ baseURL }) => {
     const page = await browser.newPage({ viewport: { width, height }, baseURL });
     try {
-      // Where the names are in the picture on every frame, from the first one until the gym has been moving for a moment.
+      // Where the middle of each name is in the picture on every frame, from the first one until the gym has been moving for a moment.
+      // The middle, because a name gets a few pixels wider or narrower when the font arrives.
       await page.addInitScript(() => {
         const all: [string, number, number][] = ((window as unknown as { all: [string, number, number][] }).all = []);
-        const look = (): void => { const box = document.querySelector('.gym-box')?.getBoundingClientRect(); for (const t of document.querySelectorAll<HTMLElement>('[data-call]')) { const { x, y, width: w } = t.getBoundingClientRect(); if (w && box) all.push([t.dataset.call as string, x - box.x, y - box.y]); } requestAnimationFrame(look); };
+        const look = (): void => { const box = document.querySelector('.gym-box')?.getBoundingClientRect(); for (const t of document.querySelectorAll<HTMLElement>('[data-call]')) { const { x, y, width: w } = t.getBoundingClientRect(); if (w && box) all.push([t.dataset.call as string, x + w / 2 - box.x, y - box.y]); } requestAnimationFrame(look); };
         requestAnimationFrame(look);
       });
       await page.goto('/');

@@ -374,3 +374,12 @@ test.describe('finding things', () => {
     await expect(page.locator('#invite')).toBeInViewport();
   });
 });
+
+test('the practice site hands out the website, and nothing else from this folder', async ({ request }, info) => {
+  desktopOnly(info.project.name);
+  // `npm run phone` opens it to the whole Wi-Fi. Windows knows a file by more than one name.
+  for (const path of ['/.git/config', '/GIT~1/config', '/package.json', '/PACKAGE.JSON', '/src/facts.ts', '/src./facts.ts', '/tests/help.ts', '/node_modules/sharp/package.json', '/_config.yml', '/..%2fpackage.json/']) {
+    expect((await request.get(path)).ok(), path).toBe(false);
+  }
+  expect((await request.get('/emails/invite.html')).ok()).toBe(true);
+});
