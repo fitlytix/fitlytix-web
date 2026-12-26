@@ -8,6 +8,7 @@ export interface Player {
   /** Front to back, and back again. */
   turn(): void;
   hello(): void;
+  colours(now: Colours): void;
   stop(): void;
 }
 export interface Start {

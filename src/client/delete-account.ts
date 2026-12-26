@@ -17,8 +17,8 @@ form.addEventListener('submit', async (e) => {
   if (answer === 'ok') { done(email); return; }
   busy(send, false, 'Send me the links');
   complain({
-    offline: `We couldn’t reach our server. Check your connection, and any ad blocker or VPN, then try again. If it keeps failing, email us at ${EMAIL}.`,
+    offline: `That didn’t go through. Is your internet on? An ad blocker or a VPN can stop it too. If it keeps happening, write to ${EMAIL}.`,
     'too many': 'There have been too many requests for this address in the last hour. Look for our newest email, in spam too, or try again later.',
-    refused: `We couldn’t send that just now. Email us at ${EMAIL} and we’ll handle it by hand.`,
+    refused: `We couldn’t save that just now. Write to ${EMAIL}, and we do it by hand.`,
   }[answer]);
 });

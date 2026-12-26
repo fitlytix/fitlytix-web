@@ -1,6 +1,8 @@
 // The app's 3D body, fetched the first time somebody touches the picture of it. src/client/home.ts asks for this file then.
+import { bodyColours } from '../body/looks.ts';
 import { META } from '../body/meta.js';
 import { openBody, type Player, type Touched } from '../body/player.js';
+import type { Look } from '../looks.ts';
 
 const STRIDE = 20;
 /** Turns the packed file back into the numbers the app draws from. tools/body.ts packs it. */
@@ -29,22 +31,22 @@ async function unpack(address: string): Promise<Uint8Array> {
   return out;
 }
 
-export interface Wanted { box: HTMLElement; points: string; relief: string; lit: string; onTouch: (hit: Touched | null) => void; onLost: () => void }
+export interface Wanted { box: HTMLElement; points: string; relief: string; lit: string; look: Look; onTouch: (hit: Touched | null) => void; onLost: () => void }
 export interface Body extends Player {
   /** The layer to look at a muscle in: the one on show if it can be seen there, or its own. */
   layerFor(key: string, now: number): number;
   shows(key: string, layer: number): boolean;
+  wear(look: Look): void;
 }
 const places = (META as { places: Record<string, { layer: number; layers: boolean[] }> }).places;
 
-export async function start({ box, points, relief, lit, onTouch, onLost }: Wanted): Promise<Body> {
+export async function start({ box, points, relief, lit, look, onTouch, onLost }: Wanted): Promise<Body> {
   const bytes = await unpack(points);
   let ready: () => void, failed: (why: Error) => void;
   const drawn = new Promise<void>((ok, no) => { ready = ok; failed = no; });
   const player = await openBody({ meta: META, points: bytes, relief }, {
     box, inPage: true, covered: { top: 0, bottom: 0 }, label: 'The muscles of the body, in 3D. Pick one from the list to see its exercises.',
-    // The Gold look, as colours.js in the app works it out. `back` is the colour of the panel round it.
-    colours: { back: [0x2a / 255, 0x24 / 255, 0x1c / 255], accent: [0.891, 0.523, 0.0657], rim: [0.456, 0.48, 0.524], shade: [0, 0, 0, 0.75], pale: 0 },
+    colours: bodyColours(look),
     say: (what, data?: Touched | string | null) => {
       if (what === 'ready') ready();
       else if (what === 'tap') onTouch(data as Touched | null);
@@ -54,5 +56,5 @@ export async function start({ box, points, relief, lit, onTouch, onLost }: Wante
   player.pick(lit, null, true);
   await drawn;
   const shows = (key: string, layer: number): boolean => places[key].layers[layer];
-  return Object.assign(player, { shows, layerFor: (key: string, now: number): number => (shows(key, now) ? now : places[key].layer) });
+  return Object.assign(player, { shows, wear: (to: Look) => player.colours(bodyColours(to)), layerFor: (key: string, now: number): number => (shows(key, now) ? now : places[key].layer) });
 }

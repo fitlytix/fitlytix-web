@@ -35,9 +35,9 @@ export function readLink(): Link {
 /** Takes the tokens out of the address bar, history and any screenshot. What kind of link it was stays, for a refresh. */
 const hideTokens = (type: LinkType): void => history.replaceState(null, '', `${location.pathname}?link=${type}`);
 
-const USED = 'Links work once and stop after a while, for safety. This one has been used or is too old.';
-const UNKNOWN = 'Something went wrong. Ask for a new link and try that.';
-export const OFFLINE = 'We couldn’t connect. Check your internet and try again.';
+const USED = 'Each link works once, and only for a while. This one is used up, or too old.';
+const UNKNOWN = 'This link didn’t work. Ask for a new one and use that.';
+export const OFFLINE = 'No connection. Check your internet, then try once more.';
 /** The request never got there, so nothing was used up and nothing was decided. */
 export const offline = (error: AuthError | null): boolean => error?.name === 'AuthRetryableFetchError' && (error.status ?? 0) < 500;
 /** Supabase's messages, in words that say what to do. Anything we don't recognise is passed on as it is. */
@@ -47,8 +47,8 @@ export function explain(message?: string): string {
   if (/expired|invalid/i.test(text)) return USED;
   if (/should be at least/i.test(text)) return `Use at least ${MIN_PASSWORD} characters.`;
   if (/same.*password|different from the old/i.test(text)) return 'That’s your old password. Choose a different one.';
-  if (/rate limit|too many/i.test(text)) return 'Too many tries. Wait a minute and try again.';
-  if (/session missing/i.test(text)) return 'This page has timed out. Get a new link at fitlytix.in/forgot-password and try again.';
+  if (/rate limit|too many/i.test(text)) return 'That was a few tries too many. Wait a minute, then go on.';
+  if (/session missing/i.test(text)) return 'This page was open for too long. Get a new link at fitlytix.in/forgot-password.';
   return text;
 }
 
@@ -66,7 +66,7 @@ export async function openSession(link: Link): Promise<Opened> {
   }
   const { data, error } = await client.auth.setSession({ access_token: link.accessToken, refresh_token: link.refreshToken ?? '' });
   // The tokens stay in the address until they have worked, so a refresh is all it takes.
-  if (offline(error)) return { ok: false, reason: 'failed', message: 'We couldn’t connect. Check your internet, then refresh this page.' };
+  if (offline(error)) return { ok: false, reason: 'failed', message: 'No connection. Check your internet, then refresh this page.' };
   if (error || !data.session) return { ok: false, reason: 'expired', message: explain(error?.message) };
   hideTokens(link.type === 'recovery' ? 'recovery' : 'invite');
   return { ok: true, user: data.session.user };
@@ -78,7 +78,7 @@ export async function redeem(link: Link): Promise<Opened> {
   if (error || !data.session) {
     const status = error?.status ?? 0;
     if (offline(error)) return { ok: false, reason: 'retry', message: OFFLINE };
-    if (status === 429 || status >= 500) return { ok: false, reason: 'retry', message: 'We’re having trouble right now. Wait a minute and try again.' };
+    if (status === 429 || status >= 500) return { ok: false, reason: 'retry', message: 'Something is down on our side. Give it a minute, then press again.' };
     return { ok: false, reason: 'expired', message: explain(error?.message) };
   }
   hideTokens(link.linkType);

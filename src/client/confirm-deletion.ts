@@ -13,5 +13,5 @@ if (!/^[0-9a-f-]{36}$/i.test(token)) {
   form.hidden = false;
   form.addEventListener('submit', () => { button.disabled = true; button.textContent = 'Working on it'; });
   // The browser's Back button brings the page back as it was left.
-  addEventListener('pageshow', () => { button.disabled = false; button.textContent = 'Yes, go ahead'; });
+  addEventListener('pageshow', () => { button.disabled = false; button.textContent = 'Yes, delete it'; });
 }

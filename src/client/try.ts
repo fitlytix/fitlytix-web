@@ -1,26 +1,31 @@
 // Handing members over, logging a set and picking a plan. The markup is in src/try.ts.
 import { $, $$, calm, need } from './dom.ts';
 
-const smoothly = (change: () => void): void => {
-  if (document.startViewTransition && !calm()) document.startViewTransition(change);
-  else change();
+const smoothly = (change: () => void): Promise<unknown> => {
+  if (!document.startViewTransition || calm()) { change(); return Promise.resolve(); }
+  return document.startViewTransition(change).finished;
 };
 
 function handover(root: HTMLElement): void {
-  const from = need('.hand-from .people', root), members = $$('[data-member]', root), go = need<HTMLButtonElement>('[data-hand-go]', root);
+  const from = need('.people', root), members = $$('[data-member]', root), go = need<HTMLButtonElement>('[data-hand-go]', root);
   const done = need('[data-hand-done]', root), left = need('[data-hand-left]', root), choices = $$<HTMLInputElement>('[name=hand-to]', root);
   const home = left.textContent;
-  const card = (input: HTMLInputElement): HTMLElement => input.closest('.who-one') as HTMLElement;
-  const counts = (input: HTMLInputElement, extra: number): void => { need('[data-n]', card(input)).textContent = String(Number(input.dataset.count) + extra); };
+  const taker = (input: HTMLInputElement): HTMLElement => input.closest('.taker') as HTMLElement;
+  const counts = (input: HTMLInputElement, extra: number): void => { need('[data-n]', taker(input)).textContent = String(Number(input.dataset.count) + extra); };
+  // Each face flies on its own. They only have names while they do, or they would float over the colours changing.
+  const fly = (change: () => void): void => {
+    members.forEach((m, i) => { m.style.viewTransitionName = `member-${i}`; });
+    void smoothly(change).finally(() => { for (const m of members) m.style.viewTransitionName = ''; });
+  };
 
   go.addEventListener('click', () => {
     const to = choices.find((c) => c.checked) ?? choices[0];
-    smoothly(() => {
-      const list = need('[data-gets]', card(to));
+    fly(() => {
+      const list = need('[data-gets]', taker(to));
       list.append(...members);
       list.hidden = false;
       counts(to, members.length);
-      left.textContent = 'Nobody is left behind.';
+      left.textContent = 'Nobody is left behind';
       go.hidden = true;
       done.hidden = false;
       for (const c of choices) c.disabled = true;
@@ -29,9 +34,9 @@ function handover(root: HTMLElement): void {
     done.focus({ preventScroll: true });
   });
   need('[data-hand-again]', root).addEventListener('click', () => {
-    smoothly(() => {
+    fly(() => {
       from.append(...members);
-      for (const c of choices) { c.disabled = false; counts(c, 0); need('[data-gets]', card(c)).hidden = true; }
+      for (const c of choices) { c.disabled = false; counts(c, 0); need('[data-gets]', taker(c)).hidden = true; }
       left.textContent = home;
       go.hidden = false;
       done.hidden = true;
@@ -81,8 +86,8 @@ function train(root: HTMLElement): void {
     stop();
     const reps = did.map((li) => need<HTMLOutputElement>('[data-reps]', li).value), same = reps.every((r) => r === reps[0]), more = kg - LAST.kg;
     need('[data-sum]', root).textContent = `Bench Press, ${same ? `${did.length} × ${reps[0]}` : reps.join(', ')} at ${kg} kg. ` +
-      (more > 0 ? `That’s ${more} kg more than last Monday.` : more < 0 ? `${-more} kg lighter than last Monday, and that’s on the record too.` : 'Same weight as last Monday.');
-    smoothly(() => { inside.hidden = foot.hidden = true; done.hidden = false; });
+      (more > 0 ? `That’s ${more} kg more than last Monday.` : more < 0 ? `That’s ${-more} kg less than last Monday. Some days are like that.` : 'The same weight as last Monday.');
+    void smoothly(() => { inside.hidden = foot.hidden = true; done.hidden = false; });
     done.focus({ preventScroll: true });
   });
   need('[data-again]', root).addEventListener('click', () => {
@@ -90,16 +95,20 @@ function train(root: HTMLElement): void {
     weight.value = String(kg);
     for (const li of sets) { need<HTMLOutputElement>('[data-reps]', li).value = String(LAST.reps); tickOf(li).setAttribute('aria-pressed', 'false'); }
     draw();
-    smoothly(() => { inside.hidden = foot.hidden = false; done.hidden = true; });
+    void smoothly(() => { inside.hidden = foot.hidden = false; done.hidden = true; });
     tickOf(sets[0]).focus({ preventScroll: true });
   });
 }
 
 function picker(root: HTMLElement): void {
   const range = need<HTMLInputElement>('input[type=range]', root), sites = need<HTMLInputElement>('[data-sites]', root), many = need<HTMLOutputElement>('[data-many]', root);
+  const label = need('.many label', root), faces = $$('.team .face', root), more = need('[data-team-more]', root);
   const draw = (): void => {
     const n = Number(range.value), most = n >= Number(range.max);
     many.value = most ? '10+' : String(n);
+    label.textContent = n === 1 ? 'trainer' : 'trainers';
+    faces.forEach((f, i) => f.classList.toggle('in', i < n));
+    more.hidden = !most;
     range.setAttribute('aria-valuetext', most ? 'More than 10 trainers' : `${n} ${n === 1 ? 'trainer' : 'trainers'}`);
     range.style.setProperty('--at', `${((n - 1) / (Number(range.max) - 1)) * 100}%`);
     const plan = sites.checked ? 'multi' : most ? 'more' : n > 2 ? 'gym' : 'studio';

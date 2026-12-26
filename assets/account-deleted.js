@@ -1,1 +1,1 @@
-var t=(e,s=document)=>[...s.querySelectorAll(e)];var o=t("[data-status]"),n=new URLSearchParams(location.search).get("status"),a=o.some(e=>e.dataset.status===n)?n:"invalid";for(let e of o)e.hidden=e.dataset.status!==a;
+var t=(e,c=document)=>[...c.querySelectorAll(e)];var n=t("[data-status]"),F=new URLSearchParams(location.search).get("status"),a=n.some(e=>e.dataset.status===F)?F:"invalid";for(let e of n)e.hidden=e.dataset.status!==a;

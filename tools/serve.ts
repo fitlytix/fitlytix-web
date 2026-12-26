@@ -4,7 +4,7 @@
 import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs';
 import { createServer, type Server } from 'node:http';
 import { extname, join, resolve, sep } from 'node:path';
-import { answer, practise } from './practice.ts';
+import { answer, practise, practiseEmail } from './practice.ts';
 
 const TYPES: Record<string, string> = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.avif': 'image/avif',
@@ -25,7 +25,7 @@ export const serve = (root: string, port: number, practice = false): Promise<Ser
     const found = existsSync(file);
     if (!found) file = join(base, '404.html');
     res.writeHead(found ? 200 : 404, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream', 'cache-control': 'no-store' });
-    if (practice && /\.(html|js)$/.test(file)) res.end(practise(readFileSync(file, 'utf8'), req.headers.host ?? ''));
+    if (practice && /\.(html|js)$/.test(file)) res.end((path.startsWith('/emails/') ? practiseEmail : practise)(readFileSync(file, 'utf8'), req.headers.host ?? ''));
     else createReadStream(file).pipe(res);
   });
   return new Promise((done) => { server.listen(port, '127.0.0.1', () => done(server)); });

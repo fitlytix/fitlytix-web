@@ -1,10 +1,12 @@
 // A practice Supabase for `npm run serve`. Forms, invites and resets can be tried from start to finish, and nothing leaves this computer.
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { SUPABASE_URL } from '../src/facts.ts';
+import { ORIGIN, SUPABASE_URL } from '../src/facts.ts';
 import { person, session, type Role } from '../tests/supabase.ts';
 
 /** Points a page or a script at this server instead of the real Supabase. */
 export const practise = (text: string, host: string): string => text.replaceAll(SUPABASE_URL, `http://${host}/practice`);
+/** An email as somebody gets it, with this copy's pictures and a button that opens this copy's pages. */
+export const practiseEmail = (text: string, host: string): string => text.replaceAll(ORIGIN, `http://${host}`).replaceAll(/\{\{ *\.TokenHash *\}\}/g, 'trainer').replaceAll(/\{\{ *\.ConfirmationURL *\}\}/g, `http://${host}/`);
 
 const read = async (req: IncomingMessage): Promise<string> => {
   let all = '';
