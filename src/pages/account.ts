@@ -16,7 +16,7 @@ export const signIn: Page = {
   body: `${opening(`<h1>Sign in on your phone.</h1><p class="lead">Fitlytix is an app. Open it and use the email your invite came to. There is nothing to sign in to on this website.</p>${stores()}
 <div class="help-lines"><h2 class="as-h3">Can’t get in?</h2>
 <div><p><b>I have an invite</b><br><span class="soft">Press the button in the email and choose a password. Then sign in to the app.</span></p></div>
-<div><p><b>I forgot my password, or my link doesn’t work</b><br><span class="soft">We email you a new link. It works for one hour.</span></p>${button('/forgot-password/', 'Send me a link')}</div>
+<div><p><b>I forgot my password, or my link doesn’t work</b><br><span class="soft">We email you a new link. It works for 24 hours.</span></p>${button('/forgot-password/', 'Send me a link')}</div>
 <div><p><b>My invite never came</b><br><span class="soft">Look in spam, then ask your gym to check your email address.</span></p>${button('/support/#invite', 'More help', { kind: 'soft' })}</div>
 <div><p><b>I don’t have an account</b><br><span class="soft">Your gym makes it for you. Do you run a gym? Let us show you around.</span></p>${button('/demo/', 'Book a demo', { kind: 'soft' })}</div></div>`, phone('signin', { eager: true }), 'signs')}`,
 };
@@ -40,7 +40,7 @@ export const forgot: Page = {
   path: '/forgot-password/', kind: 'account', title: 'Reset your password | Fitlytix', description: 'Forgot your Fitlytix password? We email you a link, and you choose another.', scripts: ['forgot'],
   body: job(`<div data-form><h1>Let’s get you back in.</h1><p>Forgot your password? Invite link not working? Type the email your invite came to, and we send you a fresh link.</p>${needsScript}
 <form class="form" id="reset" novalidate>${field('email', 'Email', { type: 'email', auto: 'username', mode: 'email', place: 'you@example.com' })}${problem()}${submit('Send the link')}</form></div>
-<div data-sent hidden tabindex="-1">${mark('mail', 'wait')}<h1>Check your email.</h1><p>We sent a link to <b data-email></b>, if there is an account on it. It works once, for one hour.</p>${steps(['Find our email', 'Choose a new password', 'Sign in to the app with it'])}<p class="small after">Not there yet? Look in spam too, or <button type="button" class="more" data-again>try another email</button></p></div>`),
+<div data-sent hidden tabindex="-1">${mark('mail', 'wait')}<h1>Check your email.</h1><p>We sent a link to <b data-email></b>, if there is an account on it. It works once, for 24 hours.</p>${steps(['Find our email', 'Choose a new password', 'Sign in to the app with it'])}<p class="small after">Not there yet? Look in spam too, or <button type="button" class="more" data-again>try another email</button></p></div>`),
 };
 
 export const expired: Page = {
