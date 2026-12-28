@@ -37,11 +37,11 @@ export const EMAILS: Email[] = [
   },
   {
     file: 'recovery', template: 'Reset password', subject: 'Choose a new Fitlytix password', picture: 'help',
-    peek: 'Here is your link. It works for one hour.',
+    peek: 'Here is your link. It works for 24 hours.',
     title: 'Let’s get you back in.', line: 'You asked for a new password. Press the button and choose one.',
     button: 'Choose a new password', href: `${ORIGIN}/welcome/?token_hash={{ .TokenHash }}&amp;link=recovery`,
     notes: [
-      'The link works once, for one hour.',
+      'The link works once, for 24 hours.',
       `<b style="color:#1E1A15;">Wasn’t you?</b> Then leave this alone, and nothing changes. A new password takes this link, and only you have it. If these emails keep coming, ${link(`${ORIGIN}/support/`, 'tell us')}.`,
     ],
   },
