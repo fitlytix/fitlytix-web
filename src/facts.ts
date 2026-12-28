@@ -46,9 +46,9 @@ export const PLANS: Plan[] = [
 ];
 
 /** The public Supabase address and key, as the app and the old site use them. Row level security guards every table. */
-export const SUPABASE_URL = 'https://fsbnfvjqndcevygqhxkt.supabase.co';
+export const SUPABASE_URL = 'https://kaodcjeljhfjzakctdum.supabase.co';
 export const SUPABASE_ANON_KEY =
-  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZzYm5mdmpxbmRjZXZ5Z3FoeGt0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzcxMTM3NTMsImV4cCI6MjA5MjY4OTc1M30.5GkQPCbaaD5SGBDmWjsp1bLQ8gZHnJ0Ez2xJN0neOgg';
+  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imthb2RjamVsamhmanpha2N0ZHVtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgzOTM4MDIsImV4cCI6MjExMzk2OTgwMn0.eO3xEM4cON5Z03C85wLQ1J4oRnCivmLh-llgN3G9y64';
 
 /** Same as Supabase, Authentication, Providers, Email. */
 export const MIN_PASSWORD = 8;
